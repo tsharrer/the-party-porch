@@ -61,7 +61,7 @@ Tip: if your WordPress theme already adds a header/footer, you can delete this f
 See **google-calendar.gs** — paste it into [script.google.com](https://script.google.com),
 deploy as a Web App (Execute as: Me · Access: Anyone), copy the `/exec` URL, and set:
 `var GCAL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfyc.../exec";`
-Every booking then creates a calendar event and (optionally) emails the customer an invite.
+Every booking then holds the date on the calendar (marked HOLD), and once the deposit is paid it becomes a confirmed event and (optionally) emails the customer an invite. Run `installBookingHoldTrigger` once after updating so payments are checked every hour.
 
 ## Online host and participant waivers
 

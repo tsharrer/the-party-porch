@@ -4,7 +4,7 @@
  * Paste this into a Google Apps Script project (script.google.com), deploy it
  * as a Web App, and put the resulting /exec URL into GCAL_WEBHOOK_URL in the
  * booking site. Every booking then creates an event on your Google Calendar
- * and (optionally) emails the customer a calendar invite.
+ * as a HOLD and, once the deposit is paid, emails the customer a calendar invite.
  * Online waivers also require waivers.gs and WaiverForm.html in this project;
  * see docs/online-waivers.md before enabling signing.
  *
@@ -26,7 +26,7 @@
 
 var CALENDAR_ID = "yourpartyporch@gmail.com";  // "" = default calendar; pinned to your Party Porch calendar
 var EVENT_HOURS = 3;            // calendar block for the scheduled party start/referee window
-var INVITE_CUSTOMER = true;     // email the customer a calendar invite too
+var INVITE_CUSTOMER = true;     // email the customer a calendar invite once their deposit is paid
 
 // --- Confirmation email + deposit --------------------------------------------
 var BUSINESS_NAME  = "The Party Porch";
@@ -270,14 +270,12 @@ function doPost(e) {
       "Notes: "    + (d.notes || "")
     ].join("\n");
 
+    // The date is held on our calendar right away (marked HOLD). The customer's
+    // calendar invite goes out only once the deposit is paid (confirmPaidBooking_).
     var opts = { description: desc, location: (d.address || d.zip || "") };
-    if (INVITE_CUSTOMER && d.email && /@/.test(d.email)) {
-      opts.guests = d.email;
-      opts.sendInvites = true;
-    }
-
-    var event = cal.createEvent(title, start, end, opts);
+    var event = cal.createEvent(HOLD_PREFIX + title, start, end, opts);
     booking.eventId = event.getId();
+    if (INVITE_CUSTOMER && d.email && /@/.test(d.email)) booking.inviteEmail = String(d.email).trim();
     saveBooking(bookingId, booking);
 
     var invoice = createDepositInvoice(d, bookingId, booking, depDollars);
@@ -479,6 +477,7 @@ function reconcileBookingHold(bookingId, checkPayment) {
     if (invoice.status === "paid") {
       booking.status = "paid";
       saveBooking(bookingId, booking);
+      confirmPaidBooking_(bookingId, booking);
       return true;
     }
     if (beforeDeadline) return true;
@@ -495,6 +494,36 @@ function reconcileBookingHold(bookingId, checkPayment) {
   return false;
 }
 
+var HOLD_PREFIX = "HOLD (deposit due) ";
+
+// Deposit paid: the HOLD becomes a confirmed booking on our calendar and the
+// customer gets the calendar invite. CalendarApp only emails guests when an event
+// is created, so the hold is replaced by a new event with the invite. Never
+// throws: a calendar hiccup must not undo the paid status; it retries next check.
+function confirmPaidBooking_(bookingId, booking) {
+  if (!booking.eventId || booking.confirmedEvent) return;
+  try {
+    var cal = CALENDAR_ID ? CalendarApp.getCalendarById(CALENDAR_ID) : CalendarApp.getDefaultCalendar();
+    var hold = cal.getEventById(booking.eventId);
+    if (!hold) { console.warn("Paid booking " + bookingId + " has no calendar event to confirm."); return; }
+    var title = String(hold.getTitle() || "");
+    if (title.indexOf(HOLD_PREFIX) === 0) title = title.slice(HOLD_PREFIX.length);
+    var opts = { description: hold.getDescription(), location: hold.getLocation ? hold.getLocation() : "" };
+    if (booking.inviteEmail && /@/.test(booking.inviteEmail)) {
+      opts.guests = booking.inviteEmail;
+      opts.sendInvites = true;
+    }
+    var confirmed = cal.createEvent(title, hold.getStartTime(), hold.getEndTime(), opts);
+    booking.eventId = confirmed.getId();
+    booking.confirmedEvent = true;
+    booking.invited = Boolean(opts.guests);
+    saveBooking(bookingId, booking);
+    hold.deleteEvent();
+  } catch (err) {
+    console.error("Could not confirm paid booking " + bookingId + " on the calendar: " + String(err));
+  }
+}
+
 function expireBookingHolds() {
   var props = PropertiesService.getScriptProperties().getProperties();
   var failures = [];
@@ -503,8 +532,11 @@ function expireBookingHolds() {
     try {
       var bookingId = key.slice(BOOKING_PREFIX.length);
       var notificationsEnabled = customerWaiverAutomationsReady_();
-      bookingHoldActive(bookingId, notificationsEnabled);
+      var before = loadBooking(bookingId);
+      var awaitingConfirm = Boolean(before && before.status === "pending" && before.invoiceId);
+      bookingHoldActive(bookingId, notificationsEnabled || awaitingConfirm);
       var booking = loadBooking(bookingId);
+      if (booking.status === "paid" && !booking.confirmedEvent) confirmPaidBooking_(bookingId, booking);
       if (notificationsEnabled && booking.status === "paid" && booking.eventId && !booking.waiverNoticeChecked) {
         var calendar = CALENDAR_ID ? CalendarApp.getCalendarById(CALENDAR_ID) : CalendarApp.getDefaultCalendar();
         var event = calendar.getEventById(booking.eventId);
@@ -527,9 +559,9 @@ function installBookingHoldTrigger() {
   var previous = ScriptApp.getProjectTriggers().filter(function(trigger) {
     return trigger.getHandlerFunction() === "expireBookingHolds";
   });
-  ScriptApp.newTrigger("expireBookingHolds").timeBased().everyHours(8).create();
+  ScriptApp.newTrigger("expireBookingHolds").timeBased().everyHours(1).create();
   previous.forEach(function(trigger) { ScriptApp.deleteTrigger(trigger); });
-  console.log("Booking hold reconciliation scheduled every 8 hours. Previous hold-check triggers replaced; other triggers unchanged. No bookings were processed by this installer.");
+  console.log("Booking hold reconciliation scheduled every hour (paid deposits confirm the booking and send the calendar invite). Previous hold-check triggers replaced; other triggers unchanged. No bookings were processed by this installer.");
 }
 
 /** Builds a Date from an <input type="date"> value + optional <input type="time">. */
