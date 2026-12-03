@@ -958,6 +958,7 @@ function onBookingDateChange(){
     fd.value = "";
     if(msg){ msg.textContent = "That date isn't available for your selected experiences - please choose another."; msg.style.display = ""; }
   } else if(msg){ msg.textContent = ""; msg.style.display = "none"; }
+  enforceDropOffOnly(); calcBaseEstimate(); enforceDropOffOnly();
 }
 
 function isBlocked(k){ return !!AVAIL.date && (AVAIL.closed || AVAIL.booked.indexOf(k) > -1 || leadBlockedOn(k, AVAIL.date)); }
@@ -1204,8 +1205,22 @@ function checkPromotionReady(){
   script.src = GCAL_WEBHOOK_URL + "?action=promotionStatus&callback=" + callback;
   document.body.appendChild(script);
 }
+/* Dates when the team is away: rentals are drop-off only (no referee, setup or teardown). */
+var DROP_OFF_ONLY_DATES = ["2026-12-24", "2026-12-25"];
+function enforceDropOffOnly(){
+  var fd = document.getElementById('f_date'), sel = document.getElementById('f_service');
+  if(!fd || !sel) return;
+  var only = DROP_OFF_ONLY_DATES.indexOf(fd.value) > -1;
+  var ref = sel.querySelector('option[value="referee"]');
+  if(ref) ref.disabled = only;
+  if(only && sel.value === "referee") sel.value = "rental";
+  var msg = document.getElementById('f_dateMsg');
+  if(only && msg){ msg.textContent = "Drop-off only on this date: no referee, setup or teardown."; msg.style.display = ""; }
+}
 function calcEstimate(){
+  enforceDropOffOnly();
   calcBaseEstimate();
+  enforceDropOffOnly();
   var input = document.getElementById('f_promo');
   var status = document.getElementById('promo_status');
   input.setCustomValidity(""); status.textContent = "";
