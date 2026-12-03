@@ -18,6 +18,7 @@ function harness(config = {}) {
   const emails = [];
   const logs = [];
   const events = [];
+  let nextEventId = 0;
   const invoices = new Map();
   const contacts = [];
   const contactCalls = [];
@@ -37,12 +38,16 @@ function harness(config = {}) {
     getEvents: (start, end) => events.filter(event => event.start < end && event.end > start),
     getEventById: id => events.find(event => event.getId() === id) || null,
     createEvent(title, start, end, opts) {
+      const id = `event-${nextEventId++}`;
       const event = {
-        start, end,
-        getId: () => `event-${events.length}`,
+        start, end, opts,
+        getId: () => id,
         getTitle: () => title,
         getStartTime: () => start,
-        getDescription: () => opts.description
+        getEndTime: () => end,
+        getLocation: () => opts.location || '',
+        getDescription: () => opts.description,
+        deleteEvent: () => { events.splice(events.indexOf(event), 1); }
       };
       events.push(event);
       return event;
@@ -416,12 +421,9 @@ test('enabled reconciliation detects payment before expiry and sends participant
   assert.equal(h.emails.filter(email => email.subject.includes('party waiver reminder')).length, 1);
 });
 
-test('customer waiver payment polling is gated by installation and never treats Stripe failure as paid', () => {
+test('customer waiver notices are gated by installation, and Stripe failure is never treated as paid', () => {
   const h = harness();
   h.post();
-  const gets = () => h.calls.filter(call => call.method === 'get');
-  h.context.expireBookingHolds();
-  assert.equal(gets().length, 0);
   h.properties.set('CUSTOMER_WAIVER_AUTOMATIONS', 'enabled');
   h.failStripe();
   assert.throws(() => h.context.expireBookingHolds(), /Could not reconcile/);
@@ -527,7 +529,7 @@ test('customer waiver installer adds only one payment and reminder trigger, vali
     newTrigger(handler) {
       return {
         timeBased() { return this; },
-        everyHours(hours) { assert.equal(hours, 8); return this; },
+        everyHours(hours) { assert.equal(hours, 1); return this; },
         atHour(hour) { assert.equal(hour, 9); return this; },
         nearMinute(minute) { assert.equal(minute, 0); return this; },
         everyDays(days) { assert.equal(days, 1); return this; },
@@ -783,7 +785,7 @@ test('event deadlines use Houston DST and reject a nonexistent spring-forward ti
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 
-test('hold trigger installer authorizes then replaces old and duplicate timers with one 8-hour timer, preserving other jobs', () => {
+test('hold trigger installer authorizes then replaces old and duplicate timers with one hourly timer, preserving other jobs', () => {
   const {context, calls, emails} = harness();
   const other = {getHandlerFunction: () => 'sendPostPartyEmails_'};
   const old = {getHandlerFunction: () => 'expireBookingHolds'};
@@ -803,7 +805,7 @@ test('hold trigger installer authorizes then replaces old and duplicate timers w
     newTrigger(handler) {
       return {
         timeBased() { return this; },
-        everyHours(hours) { assert.equal(hours, 8); return this; },
+        everyHours(hours) { assert.equal(hours, 1); return this; },
         create() { triggers.push({getHandlerFunction: () => handler}); }
       };
     }
@@ -911,4 +913,32 @@ test('frontend blocks simultaneous submits and retries an unchanged booking with
   assert.equal(h.posts.length, 2);
   assert.equal(h.posts[0].bookingId, h.posts[1].bookingId);
   h.respond({ok: false, error: 'invoice_failed'});
+});
+
+test('the date is held on our calendar at booking, and the customer invite goes out only once the deposit is paid', () => {
+  const h = harness();
+  h.post();
+  assert.equal(h.events.length, 1);
+  assert.match(h.events[0].getTitle(), /^HOLD \(deposit due\) /);
+  assert.equal(h.events[0].opts.guests, undefined, 'no invite before the deposit');
+  h.context.expireBookingHolds();
+  assert.equal(h.events.length, 1, 'still a hold while unpaid');
+  assert.equal(h.events[0].opts.guests, undefined);
+
+  h.invoices.get('in_test').status = 'paid';
+  h.context.expireBookingHolds();
+  assert.equal(h.events.length, 1, 'the hold is replaced, not duplicated');
+  const [confirmed] = h.events;
+  assert.doesNotMatch(confirmed.getTitle(), /HOLD/);
+  assert.equal(confirmed.opts.guests, 'customer@example.com');
+  assert.equal(confirmed.opts.sendInvites, true);
+  assert.match(confirmed.getDescription(), /Booking ID: /);
+  const saved = h.context.loadBooking(bookingId);
+  assert.equal(saved.status, 'paid');
+  assert.equal(saved.eventId, confirmed.getId());
+  assert.equal(saved.invited, true);
+
+  h.context.expireBookingHolds();
+  assert.equal(h.events.length, 1, 'a later check sends no second invite');
+  assert.deepEqual(Array.from(h.context.availability('2026-12-19').booked), ['nerf']);
 });
