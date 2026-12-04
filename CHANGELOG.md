@@ -3,6 +3,21 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-04
+
+### Added - Porchy flags fake bookings and tells the owner about every booking
+- Every booking is checked for signs of a fake request or sales pitch: ZIP outside
+  Greater Houston, pitch wording in the notes, an email domain that doesn't match the
+  company in the signature, impossible phone numbers and missing details. The owner
+  text starts with "⚠️ LIKELY FAKE/SPAM" and the reasons; the booking is otherwise
+  handled as before. Prompted by the Dec 4 "Sandra James" request (NYC address, sales
+  pitch in the notes).
+- Bookings the script rejects (such as no start time, which the form allows) now text
+  the owner instead of failing silently.
+- New `checkWebsiteBookingEmails` job (installed with `installWebsiteBookingCheck()`,
+  needs Gmail access) texts the owner about Formspree booking emails the booking script
+  never received, and labels likely fakes `Porchy-likely-fake`.
+
 ## 2026-11-22 (later)
 
 ### Added - City pages for the rest of the service area

@@ -184,6 +184,7 @@ function doPost(e) {
   try {
     lock.waitLock(30000);
     var d = JSON.parse(e.postData.contents);
+    var spamCheck = bookingRedFlags_(d);
     bookingId = d.bookingId || Utilities.getUuid();
     if (!validBookingId(bookingId)) throw new Error("Invalid booking ID");
     booking = loadBooking(bookingId);
@@ -267,7 +268,8 @@ function doPost(e) {
       "Area/ZIP: " + (d.zip   || ""),
       "Address: "  + (d.address || ""),
       "SMS/Email consent: " + (d.consent || "No"),
-      "Notes: "    + (d.notes || "")
+      "Notes: "    + (d.notes || ""),
+      (spamCheck.likely ? "\n⚠️ Porchy fake-booking check: " + spamCheck.reasons.join("; ") : "")
     ].join("\n");
 
     // The date is held on our calendar right away (marked HOLD). The customer's
@@ -302,7 +304,12 @@ function doPost(e) {
     if (bookingId && booking) {
       booking.status = "failed";
       saveBooking(bookingId, booking);
+    } else if (d && bookingId && validBookingId(bookingId) && !loadBooking(bookingId)) {
+      // Rejected before anything was held (e.g. no start time): remember it so the
+      // website-booking email check doesn't text about it a second time.
+      saveBooking(bookingId, { status: "failed" });
     }
+    if (d) { try { notifyOwnerFailedBooking_(d, err); } catch (alertErr) { console.error("Failed booking alert: " + String(alertErr)); } }
     return json({ ok: false, error: "Booking could not be completed. Please contact The Party Porch." });
   } finally {
     if (lock.hasLock()) lock.releaseLock();
@@ -909,7 +916,10 @@ function notifyOwnerBooking(d, deposit) {
     return;
   }
   var party = d.cart && d.cart !== "None" ? d.cart : (d.rental || "Party");
-  var body = BUSINESS_NAME + ": New " + (deposit ? "booking" : "quote") +
+  var check = bookingRedFlags_(d);
+  var body = (check.likely ? "⚠️ LIKELY FAKE/SPAM (" + check.reasons.slice(0, 3).join("; ") + "). " :
+    check.reasons.length ? "Heads-up: " + check.reasons.join("; ") + ". " : "") +
+    BUSINESS_NAME + ": New " + (deposit ? "booking" : "quote") +
     " request - " + (d.name || "Customer") + ". " + party + ". " + d.date +
     (d.time ? " " + d.time + " CT" : "") + ". " +
     (deposit ? "Estimate " + d.estimate + "; $" + deposit + " deposit pending." : "Pricing needed; no date held.") +
@@ -918,6 +928,191 @@ function notifyOwnerBooking(d, deposit) {
     try { sendTwilioText(to, body); }
     catch (err) { reportOwnerAutomationFailure("owner text alert", err, body); }
   });
+}
+
+// --- Porchy's fake-booking check ---------------------------------------------
+// Every booking (website form, Porchy chat/text, or a request that only reached
+// Formspree) is checked for signs of a fake booking or a sales pitch. A flagged
+// booking is still created exactly as before; the owner text just says why it
+// looks wrong so the owner can decide. Nothing is ever deleted or declined.
+var SERVICE_ZIP_PREFIXES = ["770", "771", "772", "773", "774", "775"]; // Greater Houston
+var LOCAL_AREA_CODES = ["713", "281", "832", "346", "621", "936", "979", "409"];
+var FREE_EMAIL_DOMAINS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "live.com",
+  "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "comcast.net", "att.net",
+  "sbcglobal.net", "proton.me", "protonmail.com", "ymail.com", "rocketmail.com"];
+var PITCH_PATTERNS = [
+  /not (a|an) (sales )?pitch/i, /right person to (talk|speak|reach|contact)/i,
+  /who('?s| is) the right person/i, /worth a (quick |short |brief )?(conversation|chat|call)/i,
+  /decision[- ]maker/i, /(quick|short|brief|15[- ]minute|10[- ]minute) (call|chat|meeting)/i,
+  /\b(seo|search engine|google ranking|rank (higher|on google))\b/i,
+  /\b(web ?site (design|redesign)|web design|marketing (services|agency))\b/i,
+  /\b(business (loan|funding|financing)|line of credit|working capital|merchant (services|cash))\b/i,
+  /\b(funding|financing) (options|for your business)\b/i, /\bpartnership opportunit/i,
+  /\b(came|come) across your (business|website|company|page|listing)\b/i,
+  /\b(book|schedule) a (demo|call|meeting)\b/i, /\bwe help (small )?businesses\b/i,
+  /\b(lead generation|more leads|grow your business)\b/i,
+  /\b(investor|investment opportunity|acquire your business|buy your business)\b/i
+];
+var COMPANY_WORDS = "LLC|Inc|Bank|Savings|Capital|Funding|Financial|Lending|Group|Solutions|Agency|Marketing|Media|Partners|Consulting|Ventures|Advisors|Holdings|Services";
+
+function zipsIn_(text) {
+  return String(text || "").match(/\b\d{5}(?=(-\d{4})?\b)/g) || [];
+}
+
+/** Returns {likely, reasons}. Any one strong sign, or three weak ones, marks it likely fake. */
+function bookingRedFlags_(d) {
+  d = d || {};
+  var strong = [], weak = [];
+  var notes = String(d.notes || "").replace(/^Heard about us:[^\n]*\n?/, "");
+  var zips = zipsIn_(d.zip);
+  var addressZip = String(d.address || "").match(/(?:,|\b[A-Za-z]{2})\s+(\d{5})(?:-\d{4})?\b/); // "TX 77018" or ", 77018", never a house number
+  if (addressZip) zips.push(addressZip[1]);
+  var outside = zips.filter(function(z) { return SERVICE_ZIP_PREFIXES.indexOf(z.slice(0, 3)) < 0; });
+  if (outside.length) strong.push("ZIP " + outside[0] + " is outside the Houston service area");
+  else if (!zips.length && /\b(NY|New York|CA|California|FL|Florida|IL|Illinois)\b/.test(String(d.address || "") + " " + String(d.zip || ""))) {
+    strong.push("address is outside Texas");
+  }
+  var pitch = PITCH_PATTERNS.filter(function(re) { return re.test(notes); });
+  if (pitch.length) strong.push("notes read like a sales pitch (\"" + String(notes.match(pitch[0])[0]) + "\")");
+
+  var email = String(d.email || "").trim().toLowerCase();
+  var domain = email.indexOf("@") > -1 ? email.split("@").pop() : "";
+  if (domain && FREE_EMAIL_DOMAINS.indexOf(domain) < 0) {
+    var company = notes.match(new RegExp("((?:[A-Z][\\w&'.-]*[ \\t]+){1,3}(?:" + COMPANY_WORDS + "))\\b"));
+    if (company) {
+      var squashed = domain.replace(/[^a-z]/g, "");
+      var words = company[1].toLowerCase().split(/[^a-z]+/).filter(function(w) {
+        return w.length >= 3 && ["the", "and"].indexOf(w) < 0;
+      });
+      var matches = words.some(function(w) { return squashed.indexOf(w) > -1; });
+      if (!matches) strong.push("email domain " + domain + " doesn't match \"" + company[1].trim() + "\"");
+    }
+  }
+  if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) strong.push("email address isn't valid");
+
+  var phone = tenDigits(d.phone);
+  if (d.phone && !phone) strong.push("phone number isn't a valid US number");
+  else if (phone && (/^[01]/.test(phone) || /^[2-9]\d\d[01]/.test(phone) || /^\d{3}55501\d\d$/.test(phone))) {
+    strong.push("phone number can't exist");
+  } else if (phone && LOCAL_AREA_CODES.indexOf(phone.slice(0, 3)) < 0) {
+    weak.push("out-of-area phone (" + phone.slice(0, 3) + ")");
+  }
+  if (!String(d.time || "").trim()) weak.push("no start time");
+  if (!String(d.address || "").trim()) weak.push("no party address");
+  if (!String(d.rental || "").trim() && !String(d.items || "").trim() && (!d.cart || d.cart === "None")) {
+    weak.push("nothing selected to rent");
+  }
+  var reasons = strong.concat(weak);
+  return { likely: strong.length > 0 || weak.length >= 3, reasons: reasons };
+}
+
+// --- Website bookings that only reached Formspree -------------------------------
+// Formspree emails every website booking to the business inbox. Bots (and any form
+// whose booking-system call failed) can reach Formspree without ever reaching this
+// script, so no owner text went out. This job reads those emails every 10 minutes
+// and texts the owner about any booking this script never saw, flagging fakes.
+var FORMSPREE_QUERY = 'from:noreply@formspree.io subject:"New booking" newer_than:3d';
+var FORMSPREE_CHECKED_LABEL = "Porchy-checked";
+var FORMSPREE_FAKE_LABEL = "Porchy-likely-fake";
+var FORMSPREE_SETTLE_MS = 3 * 60 * 1000; // let the booking system record the booking first
+
+/** Parses Formspree's "field:\nvalue" plain-text notification into a booking payload. */
+function parseFormspreeBooking_(body) {
+  var lines = String(body || "").replace(/\r/g, "").split("\n");
+  var out = {}, key = null;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    if (/^Submitted \d/.test(line) || /^---\s*$/.test(line)) break;
+    var m = line.match(/^([A-Za-z_]+):\s*$/);
+    if (m) { key = m[1]; out[key] = ""; continue; }
+    if (key && line.trim()) out[key] = out[key] ? out[key] + "\n" + line.trim() : line.trim();
+  }
+  if (out.booking_id && !out.bookingId) out.bookingId = out.booking_id;
+  return out;
+}
+
+function gmailLabel_(name) {
+  return GmailApp.getUserLabelByName(name) || GmailApp.createLabel(name);
+}
+
+/** A booking that reached this script but couldn't be completed still reaches the owner. */
+function notifyOwnerFailedBooking_(d, err) {
+  var check = bookingRedFlags_(d);
+  var party = d.cart && d.cart !== "None" ? d.cart : (d.rental || "Party");
+  var body = (check.likely ? "⚠️ LIKELY FAKE/SPAM (" + check.reasons.slice(0, 3).join("; ") + "). " : "") +
+    BUSINESS_NAME + ": Booking request from " + (d.name || "a customer") + " (" + party + ", " + (d.date || "no date") +
+    ") couldn't be completed: " + String(err && err.message || err).slice(0, 80) +
+    ". No date held, no deposit sent." + (check.likely ? "" : " Reach out to finish it. See email.");
+  var recipients;
+  try { recipients = ownerSmsRecipients(); }
+  catch (e) { reportOwnerAutomationFailure("failed booking alert", e, body); return; }
+  if (!recipients.length) return;
+  recipients.forEach(function(to) {
+    try { sendTwilioText(to, body); }
+    catch (e) { reportOwnerAutomationFailure("failed booking alert", e, body); }
+  });
+}
+
+/** Texts the owner about Formspree bookings this script never received. */
+function checkWebsiteBookingEmails() {
+  var checked = gmailLabel_(FORMSPREE_CHECKED_LABEL);
+  var threads = GmailApp.search(FORMSPREE_QUERY + " -label:" + FORMSPREE_CHECKED_LABEL, 0, 50);
+  var now = Date.now();
+  threads.forEach(function(thread) {
+    var messages = thread.getMessages();
+    var settled = messages.every(function(msg) { return now - msg.getDate().getTime() >= FORMSPREE_SETTLE_MS; });
+    if (!settled) return;
+    messages.forEach(function(msg) {
+      var d = parseFormspreeBooking_(msg.getPlainBody());
+      var known = d.bookingId && validBookingId(d.bookingId) && loadBooking(d.bookingId);
+      if (known) return; // the booking system already texted the owner about it
+      var check = bookingRedFlags_(d);
+      if (!d.bookingId) {
+        check.reasons.unshift("sent straight to Formspree, not through the website form");
+        check.likely = true;
+      }
+      if (check.likely) thread.addLabel(gmailLabel_(FORMSPREE_FAKE_LABEL));
+      notifyOwnerUnseenBooking_(d, check);
+    });
+    thread.addLabel(checked);
+  });
+}
+
+function notifyOwnerUnseenBooking_(d, check) {
+  var party = d.cart && d.cart !== "None" ? d.cart : (d.rental || "Party");
+  var body = check.likely ?
+    "⚠️ LIKELY FAKE/SPAM website booking: " + (d.name || "no name") + ", " + party + ", " + (d.date || "no date") +
+      ". Why: " + check.reasons.slice(0, 3).join("; ") + ". No date held, no deposit sent. Check the email before replying." :
+    BUSINESS_NAME + ": Website booking request - " + (d.name || "Customer") + ". " + party + ". " + (d.date || "no date") +
+      (d.time ? " " + d.time + " CT" : "") + ". " +
+      (check.reasons.length ? "Heads-up: " + check.reasons.join("; ") + ". " : "") + "It didn't reach the booking calendar, so no date is held and no deposit link went out. See email.";
+  var recipients;
+  try { recipients = ownerSmsRecipients(); }
+  catch (err) { reportOwnerAutomationFailure("website booking alert", err, body); return; }
+  if (!recipients.length) { reportOwnerAutomationFailure("website booking alert", new Error("OWNER_SMS_TO is not set"), body); return; }
+  recipients.forEach(function(to) {
+    try { sendTwilioText(to, body); }
+    catch (err) { reportOwnerAutomationFailure("website booking alert", err, body); }
+  });
+}
+
+/**
+ * Run once from the editor (needs Gmail permission). Marks the booking emails
+ * already in the inbox as checked without texting about them, then checks for new
+ * ones every 10 minutes.
+ */
+function installWebsiteBookingCheck() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  if (!ownerSmsRecipients().length) throw new Error("Set OWNER_SMS_TO to the owner mobile number(s) first.");
+  var checked = gmailLabel_(FORMSPREE_CHECKED_LABEL);
+  gmailLabel_(FORMSPREE_FAKE_LABEL);
+  GmailApp.search(FORMSPREE_QUERY + " -label:" + FORMSPREE_CHECKED_LABEL, 0, 100).forEach(function(thread) {
+    thread.addLabel(checked);
+  });
+  var exists = ScriptApp.getProjectTriggers().some(function(trigger) {
+    return trigger.getHandlerFunction() === "checkWebsiteBookingEmails";
+  });
+  if (!exists) ScriptApp.newTrigger("checkWebsiteBookingEmails").timeBased().everyMinutes(10).create();
 }
 
 function installBookingAutomations() {

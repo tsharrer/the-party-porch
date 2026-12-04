@@ -71,6 +71,9 @@ range. A closure does not cancel existing customer arrangements.
 Twilio credentials and sender values live in private Script Properties.
 `OWNER_SMS_TO` supports multiple privately configured owner/team recipients.
 Owner request alerts do not depend on whether the customer opted into SMS.
+Owner alerts flag likely fake or spam bookings with reasons, rejected bookings also
+text the owner, and an optional 10-minute Gmail job texts about Formspree booking
+emails the script never received (see website-setup.md).
 
 Owner reminders run around 9 AM America/Chicago at seven days before, one day
 before and day-of, including eligible manual/existing events. Per-recipient
