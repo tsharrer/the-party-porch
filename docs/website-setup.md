@@ -221,7 +221,8 @@ deposit payment.
      "https://www.googleapis.com/auth/script.send_mail",
      "https://www.googleapis.com/auth/script.external_request",
      "https://www.googleapis.com/auth/script.scriptapp",
-     "https://www.googleapis.com/auth/contacts"
+     "https://www.googleapis.com/auth/contacts",
+     "https://mail.google.com/"
    ]
    ```
 
@@ -252,3 +253,33 @@ Party addresses and notes remain in the booking, not in Contacts.
 
 SMS and Contacts failures do not undo a booking or create another invoice.
 Errors are logged and emailed to the business inbox for manual follow-up.
+
+### Porchy's fake-booking check and website bookings that miss the calendar
+
+Every booking the script receives (website form or Porchy) is checked for signs of a
+fake request or a sales pitch: a ZIP outside Greater Houston (770xx-775xx), sales
+wording in the notes ("not a pitch", "right person to talk to", "worth a conversation",
+loans, SEO and similar), an email domain that doesn't match a company named in the
+notes, an impossible phone number, and missing details (start time, address, rental).
+An out-of-area phone number alone is only a heads-up, since many locals keep old numbers.
+A flagged booking is handled exactly as before; the owner text starts with
+"⚠️ LIKELY FAKE/SPAM (reasons)" and the reasons are added to the calendar event.
+Nothing is declined or deleted automatically.
+
+A booking that reaches the script but can't be completed (for example, no start time,
+or Stripe is down) now texts the owner too, so it is never only in the Formspree email.
+
+Bots can also post straight to Formspree without touching the booking script. To be
+texted about those, and about any website booking the script never saw:
+
+1. Paste the updated `google-calendar.gs`. In `appsscript.json` add
+   `https://mail.google.com/` to `oauthScopes` (Gmail access for this account's own
+   Formspree emails: it reads them and adds two labels, nothing else).
+2. Run `installWebsiteBookingCheck()` once and approve Gmail access. It labels the
+   booking emails already in the inbox as checked without texting about them, then
+   checks every 10 minutes.
+
+Each Formspree "New booking" email is checked once (label `Porchy-checked`). If the
+booking script already handled it, nothing is sent. Otherwise the owner gets a text,
+and a likely fake is also labelled `Porchy-likely-fake`. Emails in Spam or Trash are
+not read.

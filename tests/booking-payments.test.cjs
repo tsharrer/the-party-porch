@@ -942,3 +942,157 @@ test('the date is held on our calendar at booking, and the customer invite goes 
   assert.equal(h.events.length, 1, 'a later check sends no second invite');
   assert.deepEqual(Array.from(h.context.availability('2026-12-19').booked), ['nerf']);
 });
+
+const sandraJames = {
+  rental: 'Nerf Battles', cart: 'None', name: 'Sandra James', phone: '(631) 315-0295',
+  email: 'sandra@team.stackalcott.co', zip: '10001', address: '228 Park Ave S, New York, NY 10001',
+  date: '2026-12-09', time: '', players: 'Up to 12', service: 'Rental only', items: 'nerf', estimate: '$180',
+  notes: 'Hi, not a pitch, just seeing if it\'s worth a conversation. Who\'s the right person to talk to?\nSandra James\nNew York Savings',
+  consent: 'No'
+};
+const realCustomer = {
+  rental: 'Nerf Battles', cart: 'None', name: 'Stacy H', phone: '3464681020', email: 'Stacy@Jonahsmovers.com',
+  zip: '77375', address: '13219 Theis Lane', date: '2026-12-16', time: '17:00', items: 'nerf', estimate: '$250',
+  notes: 'Heard about us: Google search\nThis is for a christmas party', consent: 'No'
+};
+
+test('the Dec 4 Sandra James request is flagged for every reason the owner spotted', () => {
+  const h = harness();
+  const check = h.context.bookingRedFlags_(sandraJames);
+  assert.equal(check.likely, true);
+  const why = check.reasons.join(' | ');
+  assert.match(why, /ZIP 10001 is outside the Houston service area/);
+  assert.match(why, /sales pitch/);
+  assert.match(why, /team\.stackalcott\.co doesn't match "New York Savings"/);
+  assert.match(why, /no start time/);
+  assert.match(why, /out-of-area phone \(631\)/);
+});
+
+test('ordinary Houston bookings are not flagged, including business emails and out-of-area cell numbers', () => {
+  const h = harness();
+  assert.deepEqual(JSON.parse(JSON.stringify(h.context.bookingRedFlags_(realCustomer))), {likely: false, reasons: []});
+  const movedHere = h.context.bookingRedFlags_({...realCustomer, phone: '(917) 555-2368', email: 'mom@gmail.com'});
+  assert.equal(movedHere.likely, false);
+  assert.deepEqual(Array.from(movedHere.reasons), ['out-of-area phone (917)']);
+  const optionalTime = h.context.bookingRedFlags_({...realCustomer, time: ''});
+  assert.equal(optionalTime.likely, false);
+});
+
+test('a booking with no start time is still texted to the owner, flagged when it looks fake, and only once', () => {
+  const h = harness();
+  configureOwnerSms(h);
+  assert.equal(h.post({...h.booking, ...sandraJames, bookingId}).ok, false);
+  assert.equal(h.events.length, 0);
+  const texts = () => h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).map(c => c.payload.Body);
+  assert.equal(texts().length, 1);
+  assert.match(texts()[0], /^⚠️ LIKELY FAKE\/SPAM \(ZIP 10001 is outside the Houston service area; notes read like a sales pitch/);
+  assert.match(texts()[0], /Booking request from Sandra James \(Nerf Battles, 2026-12-09\) couldn't be completed: An event date and start time are required/);
+  gmail(h, [formspreeBody({...sandraJames, booking_id: bookingId})]);
+  h.context.checkWebsiteBookingEmails();
+  assert.equal(texts().length, 1, 'the inbox check knows the owner was already told');
+
+  const real = harness();
+  configureOwnerSms(real);
+  assert.equal(real.post({...real.booking, ...realCustomer, time: ''}).ok, false);
+  const body = real.calls.find(call => call.url.startsWith('https://api.twilio.com/')).payload.Body;
+  assert.match(body, /^The Party Porch: Booking request from Stacy H .* Reach out to finish it\./);
+});
+
+test('a flagged booking still holds the date, and the owner text leads with why it looks fake', () => {
+  const h = harness();
+  configureOwnerSms(h);
+  assert.equal(h.post({...h.booking, ...sandraJames, time: '14:00', bookingId}).ok, true);
+  assert.equal(h.events.length, 1);
+  assert.match(h.events[0].getDescription(), /Porchy fake-booking check: ZIP 10001/);
+  const text = h.calls.find(call => call.url.startsWith('https://api.twilio.com/')).payload.Body;
+  assert.match(text, /^⚠️ LIKELY FAKE\/SPAM \(ZIP 10001 is outside the Houston service area; notes read like a sales pitch/);
+  assert.ok(text.includes('New booking request - Sandra James'));
+});
+
+function formspreeBody(fields) {
+  return 'Hey there,\r\n\r\nSomeone just submitted your form on yourpartyporch.com/. Here\'s what they had to say:\r\n\r\n\r\n' +
+    Object.entries(fields).map(([k, v]) => `${k}:\r\n${v}\r\n\r\n\r\n`).join('') +
+    '\r\nSubmitted 08:23 PM - 03 December 2026\r\n---\r\n\r\nYou are receiving this because you confirmed this email address on Formspree.';
+}
+
+function gmail(h, bodies, ageMinutes = 10) {
+  const labels = new Map();
+  const threads = bodies.map((body, i) => {
+    const thread = {
+      labels: new Set(),
+      getMessages: () => [{getPlainBody: () => body, getDate: () => new Date(startTime - ageMinutes * 60000)}],
+      addLabel(label) { this.labels.add(label.name); }
+    };
+    return thread;
+  });
+  h.context.GmailApp = {
+    getUserLabelByName: name => labels.get(name) || null,
+    createLabel: name => { const label = {name}; labels.set(name, label); return label; },
+    search: query => {
+      const m = query.match(/-label:(\S+)/);
+      return threads.filter(t => !m || !t.labels.has(m[1]));
+    }
+  };
+  return threads;
+}
+
+test('website bookings that never reached the booking system are texted to the owner once, with fakes flagged', () => {
+  const h = harness();
+  configureOwnerSms(h);
+  const threads = gmail(h, [
+    formspreeBody({...sandraJames}),
+    formspreeBody({...realCustomer, booking_id: '22345678-1234-4234-8234-123456789abc'})
+  ]);
+  h.context.checkWebsiteBookingEmails();
+  const texts = () => h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).map(c => c.payload.Body);
+  assert.equal(texts().length, 2);
+  assert.match(texts()[0], /^⚠️ LIKELY FAKE\/SPAM website booking: Sandra James, Nerf Battles, 2026-12-09\. Why: sent straight to Formspree/);
+  assert.match(texts()[1], /Website booking request - Stacy H\. Nerf Battles\. 2026-12-16 17:00 CT\. It didn't reach the booking calendar/);
+  assert.ok(threads[0].labels.has('Porchy-likely-fake'));
+  assert.ok(!threads[1].labels.has('Porchy-likely-fake'));
+  assert.ok(threads.every(t => t.labels.has('Porchy-checked')));
+  h.context.checkWebsiteBookingEmails();
+  assert.equal(texts().length, 2, 'never texts twice about the same email');
+});
+
+test('bookings the booking system already handled are not texted twice, and fresh emails wait for it', () => {
+  const h = harness();
+  configureOwnerSms(h);
+  assert.equal(h.post({...h.booking, ...realCustomer, bookingId}).ok, true);
+  const before = h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).length;
+  assert.equal(before, 1);
+  const threads = gmail(h, [formspreeBody({...realCustomer, booking_id: bookingId})]);
+  h.context.checkWebsiteBookingEmails();
+  assert.equal(h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).length, 1);
+  assert.ok(threads[0].labels.has('Porchy-checked'));
+
+  const fresh = gmail(h, [formspreeBody(sandraJames)], 1);
+  h.context.checkWebsiteBookingEmails();
+  assert.equal(h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).length, 1);
+  assert.ok(!fresh[0].labels.has('Porchy-checked'), 'checked again on the next run');
+});
+
+test('installing the website booking check marks old emails without texting and adds one 10-minute trigger', () => {
+  const h = harness();
+  const threads = gmail(h, [formspreeBody(sandraJames)]);
+  const triggers = [];
+  h.context.ScriptApp = {
+    AuthMode: {FULL: 'FULL'},
+    requireAllScopes() {},
+    getProjectTriggers: () => triggers,
+    newTrigger(handler) {
+      return {
+        timeBased() { return this; },
+        everyMinutes(n) { assert.equal(n, 10); return this; },
+        create() { triggers.push({getHandlerFunction: () => handler}); }
+      };
+    }
+  };
+  assert.throws(() => h.context.installWebsiteBookingCheck(), /Set OWNER_SMS_TO/);
+  configureOwnerSms(h);
+  h.context.installWebsiteBookingCheck();
+  h.context.installWebsiteBookingCheck();
+  assert.deepEqual(triggers.map(t => t.getHandlerFunction()), ['checkWebsiteBookingEmails']);
+  assert.ok(threads[0].labels.has('Porchy-checked'));
+  assert.equal(h.calls.filter(call => call.url.startsWith('https://api.twilio.com/')).length, 0);
+});
