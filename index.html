@@ -713,6 +713,12 @@
         </label>
         <div class="form-note" style="margin-top:8px">By submitting this request you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</div>
 
+        <!-- Spam trap: hidden from people, filled in by bots. Formspree drops anything with _gotcha set. -->
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label for="f_hp">Leave this field empty</label>
+          <input type="text" id="f_hp" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
         <button class="btn big" type="submit" style="width:100%;margin-top:14px">📩 Send My Booking Request</button>
         <div class="form-note">We'll reply within a few hours to confirm your date. No payment is taken here.</div>
         <div class="form-note">Prefer to talk? Call or text us at <a href="tel:+13466807603" style="font-weight:700;color:#ff5a5f">(346) 680-7603</a> or email <a href="mailto:yourpartyporch@gmail.com" style="font-weight:700;color:#ff5a5f">yourpartyporch@gmail.com</a>.</div>
@@ -1272,7 +1278,8 @@ function bookingSummary(){
     estimate: document.getElementById('est_amt').textContent,
     promoCode: val('f_promo'),
     discountSummary: document.getElementById('promo_status').textContent,
-    pricingSelection: promotionSelection()
+    pricingSelection: promotionSelection(),
+    website: val('f_hp')
   };
 }
 
