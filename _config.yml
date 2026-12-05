@@ -1,0 +1,15 @@
+# GitHub Pages settings for yourpartyporch.com.
+# Internal notes, backend code and tests stay in this repository but are not
+# published on the website. Add any new internal folder or file here.
+exclude:
+  - docs/
+  - tests/
+  - staff/text-inbox/
+  - google-calendar.gs
+  - waivers.gs
+  - post-party-email.gs
+  - WaiverForm.html
+  - PostPartyEmail.html
+  - README.md
+  - CHANGELOG.md
+  - TRACKER.md
