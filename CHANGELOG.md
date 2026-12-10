@@ -3,6 +3,16 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-10
+
+### Fixed - Booking form now says "Date not available"
+- Picking a date that's too soon for the selected experience (for example the White Bounce
+  House inside its 42-day lead time) used to clear the date silently, because the warning
+  was hidden again a moment later. The date now stays in the field with a red
+  "Date not available" message naming the experience, and the form won't submit until a
+  later date is picked. The quick availability checker also warns when the booking form's
+  experience can't be ready on the checked date.
+
 ## 2026-11-22 (later)
 
 ### Added - City pages for the rest of the service area

@@ -940,24 +940,30 @@ function bookingMinDate(){
   orderItemKeys().forEach(function(k){ var l = leadOf(k); if(l > maxLead) maxLead = l; });
   var d = todayMid(); d.setDate(d.getDate() + maxLead); return isoLocal(d);
 }
-/* Keep the booking date field constrained to fulfillable dates. Clears an
-   already-picked date that becomes too soon after adding a longer-lead item. */
+/* Message for a booking date that is too soon for the current selection, or ""
+   when the date is fine. Names the experiences that can't be ready that day. */
+function bookingDateProblem(dateStr){
+  if(!dateStr || dateStr >= bookingMinDate()) return "";
+  var names = orderItemKeys().filter(function(k){ return leadBlockedOn(k, dateStr); })
+    .map(function(k){ return CATALOG[k] ? CATALOG[k].name : k; });
+  var nice = dateStr;
+  try{ nice = new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'}); }catch(_){}
+  return "Date not available: " + nice + " isn't available for " +
+    (names.length ? names.join(", ") : "your selected experiences") + ". Please choose a later date.";
+}
+/* Keep the booking date field constrained to fulfillable dates. A date that is
+   too soon stays in the field with a clear "Date not available" message (and
+   blocks submit) instead of being silently cleared. */
 function refreshBookingDate(){
   var fd = document.getElementById('f_date'); if(!fd) return;
-  var minStr = bookingMinDate();
-  fd.min = minStr;
+  fd.min = bookingMinDate();
   var msg = document.getElementById('f_dateMsg');
-  if(fd.value && fd.value < minStr){
-    fd.value = "";
-    if(msg){ msg.textContent = "That date isn't available for your selected experiences - please choose another."; msg.style.display = ""; }
-  } else if(msg){ msg.textContent = ""; msg.style.display = "none"; }
+  var problem = bookingDateProblem(fd.value);
+  fd.setCustomValidity(problem);
+  if(fd.setAttribute) fd.setAttribute('aria-invalid', problem ? 'true' : 'false');
+  if(msg){ msg.textContent = problem; msg.style.display = problem ? "" : "none"; }
 }
 function onBookingDateChange(){
-  var fd = document.getElementById('f_date'); var msg = document.getElementById('f_dateMsg');
-  if(fd && fd.value && fd.value < bookingMinDate()){
-    fd.value = "";
-    if(msg){ msg.textContent = "That date isn't available for your selected experiences - please choose another."; msg.style.display = ""; }
-  } else if(msg){ msg.textContent = ""; msg.style.display = "none"; }
   enforceDropOffOnly(); calcBaseEstimate(); enforceDropOffOnly();
 }
 
@@ -1087,7 +1093,7 @@ function runAvailability(){
     if(AVAIL.closed){
       st.className="avail-status bad"; st.textContent="Sorry - we're unavailable on " + d + ". Please choose another date."; return;
     }
-    var conflicts = cartGet().filter(function(k){ return AVAIL.booked.indexOf(k) > -1 || leadBlockedOn(k, d); });
+    var conflicts = orderItemKeys().filter(function(k){ return AVAIL.booked.indexOf(k) > -1 || leadBlockedOn(k, d); });
     if(conflicts.length){
       var cn = conflicts.map(function(k){ return CATALOG[k]?CATALOG[k].name:k; });
       st.className="avail-status bad";
@@ -1215,7 +1221,7 @@ function enforceDropOffOnly(){
   if(ref) ref.disabled = only;
   if(only && sel.value === "referee") sel.value = "rental";
   var msg = document.getElementById('f_dateMsg');
-  if(only && msg){ msg.textContent = "Drop-off only on this date: no referee, setup or teardown."; msg.style.display = ""; }
+  if(only && msg && !bookingDateProblem(fd.value)){ msg.textContent = "Drop-off only on this date: no referee, setup or teardown."; msg.style.display = ""; }
 }
 function calcEstimate(){
   enforceDropOffOnly();
@@ -1298,8 +1304,7 @@ function submitBooking(e){
   if(dateEl && (!dateEl.value || dateEl.value < minStr)){
     var msg = document.getElementById('f_dateMsg');
     if(dateEl.value && dateEl.value < minStr){
-      dateEl.value = "";
-      if(msg){ msg.textContent = "That date isn't available for your selected experiences - please choose another."; msg.style.display = ""; }
+      refreshBookingDate();
     } else if(msg){ msg.textContent = "Please choose your event date."; msg.style.display = ""; }
     dateEl.min = minStr;
     try{ dateEl.focus(); dateEl.scrollIntoView({behavior:"smooth", block:"center"}); }catch(_){}
