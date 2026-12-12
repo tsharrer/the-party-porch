@@ -51,6 +51,11 @@ bounce slate blue, movie night deep purple, custom packages navy), white text. W
 coral, sky, gold and mint tints; the 3 steps are solid coral, blue and purple. No gradient text,
 no colored glow shadows, no radial "party lights".
 
+Party shapes (owner's references: bonjourfete.com, jahwow.com): scalloped top edges on the
+intro, Nerf, "More than just birthdays", booking and follow-us sections, and a light confetti
+pattern (coral, gold, aqua, purple, green, pink bits) on the pink and gold sections.
+Use the `.scallop` and `.confetti` classes; don't invent new decorations.
+
 ## 3. Typography Rules
 
 - **Headings: Fredoka** (Google Fonts, weights 500-700). Round and playful, it matches the
