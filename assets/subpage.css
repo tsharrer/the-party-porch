@@ -1,0 +1,56 @@
+/* Shared design layer for the experience and city pages.
+   Loaded after each page's own <style>, so these rules win. See DESIGN.md. */
+:root{--coral-d:#d6363c;--coral-dd:#bd2c32;--coral-text:#c9363b;--coral-soft:#ffe9e6;--radius:12px;--ease-out:cubic-bezier(.23,1,.32,1)}
+body{line-height:1.6;font-size:1.0625rem}
+a{color:var(--coral-text)}
+h1,h2,h3{text-wrap:balance;font-family:"Fredoka",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+p,li{text-wrap:pretty}
+h1{font-weight:700;letter-spacing:-.01em}
+h2{font-weight:600;letter-spacing:-.005em}
+.wrap{max-width:1040px;padding:0 24px}
+.nav{max-width:1040px;padding:10px 24px}
+.brand img{height:50px}
+
+/* One button style: 12px radius, plain label, press on click */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--coral-d);border-radius:var(--radius);font-weight:700;
+  box-shadow:0 1px 2px rgba(18,38,58,.12),0 6px 16px rgba(214,54,60,.22);transition:background-color .16s var(--ease-out),transform .12s var(--ease-out)}
+.btn:hover{background:var(--coral-dd);transform:none}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.alt{background:var(--navy)}
+.nav .btn{min-height:44px}
+.text-link{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;margin-left:18px}
+
+/* Hero: title, one line, one button. Flat navy scrim over a real photo, no glow. */
+.hero{min-height:440px;padding:72px 24px 80px;background-color:var(--navy);background-image:none!important}
+.hero:after,.hero:before{background:rgba(18,38,58,.78)!important}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);color:#fff}
+.hero p{color:#e6edf4}
+@media (prefers-reduced-motion:no-preference){.hero .wrap{animation:rise .32s var(--ease-out) both}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero{min-height:0;padding:56px 20px 64px}}
+@media(max-width:420px){.hero{padding:48px 0 56px}.hero h1{font-size:clamp(2.1rem,10vw,2.5rem)}}
+
+/* Lists use drawn markers, not glyphs */
+ul.inc li{border-radius:var(--radius);display:flex;gap:12px;align-items:baseline}
+ul.inc li:before{content:""!important;flex:0 0 8px;height:8px;border-radius:50%;background:var(--coral-d);margin:0!important;transform:translateY(-2px)}
+.price-note{border:1px solid var(--line);background:#fff;border-radius:var(--radius);text-align:left;font-variant-numeric:tabular-nums}
+.shot{border-radius:16px}
+.cta-band{background:var(--navy)!important}
+.cta-band .btn{margin-top:6px}
+footer a{text-decoration:none;font-weight:700}
+footer a:hover{color:var(--gold)}
+.hero{display:grid;align-items:center}
+.hero:not(:has(.hero-slides)){min-height:0;padding-top:64px;padding-bottom:64px}
+.hero .btn,.cta-band .btn{box-shadow:0 1px 2px rgba(0,0,0,.25)}
+section .wrap > p,section .wrap li,.price-note,.cta-band p{max-width:62ch}
+.cta-band p{margin-left:auto;margin-right:auto}
+ul.inc{max-width:62ch}
+:focus-visible{outline:2px solid var(--coral-d);outline-offset:3px}
+.hero :focus-visible,.cta-band :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+@media(min-width:640px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.hero h1{font-size:clamp(2.4rem,5.4vw,3.8rem)}
+.hero:after,.hero:before{background:linear-gradient(to top,rgba(18,38,58,.85),rgba(18,38,58,.45))!important}
