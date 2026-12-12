@@ -230,15 +230,7 @@
   .perfect li .emo{font-size:1.4rem}
   .perfect li:has(.emo):before{display:none}
   .addon .emo{font-size:1.1rem}
-  /* Party shapes: scalloped section edges + confetti (owner: make it fun) */
-  .scallop{position:relative}
-  .scallop:before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;pointer-events:none;
-    background:radial-gradient(circle at 18px 18px,var(--sc) 17px,transparent 18px) repeat-x;background-size:36px 18px}
-  .intro.scallop{--sc:#fff}
-  .pinky.scallop{--sc:var(--coral-soft)}
-  .sunny.scallop{--sc:var(--gold-soft)}
-  .book.scallop{--sc:var(--navy)}
-  .follow.scallop{--sc:var(--gold-soft)}
+  /* Confetti pattern on the pink and gold sections (owner: make it fun) */
   section.confetti{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Crect x='20' y='30' width='10' height='4' rx='2' fill='%23ff5a5f' transform='rotate(25 25 32)'/%3E%3Ccircle cx='150' cy='40' r='4' fill='%23ffb703'/%3E%3Crect x='90' y='110' width='10' height='4' rx='2' fill='%2300b4d8' transform='rotate(-30 95 112)'/%3E%3Ccircle cx='40' cy='160' r='3.5' fill='%237a5cff'/%3E%3Crect x='170' y='170' width='10' height='4' rx='2' fill='%2316a34a' transform='rotate(60 175 172)'/%3E%3Ccircle cx='190' cy='100' r='3' fill='%23ff7eb3'/%3E%3C/svg%3E");background-size:220px 220px}
   section.pinky.confetti{background-color:var(--coral-soft)}
   section.sunny.confetti,section.follow.confetti{background-color:var(--gold-soft)}
@@ -505,7 +497,7 @@
   </div>
 </section>
 
-<section class="intro scallop">
+<section class="intro">
   <div class="wrap intro-grid">
     <div>
       <h2>We bring the party to you.</h2>
@@ -519,7 +511,7 @@
   </div>
 </section>
 
-<section class="pinky scallop confetti">
+<section class="pinky confetti">
   <div class="wrap included">
     <div>
       <h2>Everything for an epic Nerf battle</h2>
@@ -635,7 +627,7 @@
   </div>
 </section>
 
-<section class="sunny scallop confetti">
+<section class="sunny confetti">
   <div class="wrap">
     <div class="section-head">
       <h2>More than just birthdays</h2>
@@ -693,7 +685,7 @@
   </div>
 </section>
 
-<section class="book scallop" id="book">
+<section class="book" id="book">
   <div class="wrap">
     <div class="section-head">
       <h2>Request your Houston party date</h2>
@@ -867,7 +859,7 @@
 </section>
 
 
-<section class="follow scallop confetti">
+<section class="follow confetti">
   <div class="wrap">
     <h2>See real Houston parties on our feed</h2>
     <p>Tag us in your party pics and follow along for game ideas, behind-the-scenes and booking drops.</p>
