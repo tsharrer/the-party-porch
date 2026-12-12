@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<meta name="theme-color" content="#ff5a5f">
+<meta name="theme-color" content="#fff8f0">
 
 <!-- ============ SEO: PRIMARY META ============ -->
 <title>Nerf Party Houston, TX | Nerf War Birthday Parties | The Party Porch</title>
@@ -98,199 +98,234 @@
 </script>
 
 <style>
+  /* Design rules: see DESIGN.md at the repo root. */
   :root{
-    --navy:#12263a; --navy2:#1b3652; --coral:#ff5a5f; --coral-d:#e04347;
-    --gold:#ffb703; --cream:#fff8f0; --ink:#1d2733; --muted:#5c6b7a; --line:#e7ded3;
-    --good:#16a34a;
+    --navy:#12263a; --navy2:#1b3652; --coral:#ff5a5f; --coral-d:#d6363c; --coral-dd:#bd2c32; --coral-text:#c9363b;
+    --coral-soft:#ffe9e6; --gold:#ffb703; --gold-soft:#fff1cc; --cream:#fff8f0; --ink:#1d2733; --muted:#5c6b7a;
+    --line:#e7ded3; --good:#16a34a; --radius:12px; --card-radius:18px;
+    --ease-out:cubic-bezier(.23,1,.32,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);background:var(--cream);line-height:1.55;-webkit-text-size-adjust:100%}
-  img{max-width:100%}
-  h1,h2,h3{line-height:1.15;margin:0 0 .4em}
-  h1{font-size:2.2rem;font-weight:900}
-  h2{font-size:1.6rem;font-weight:800}
+    color:var(--ink);background:var(--cream);line-height:1.6;font-size:1.0625rem;-webkit-text-size-adjust:100%}
+  img{max-width:100%;display:block}
+  h1,h2,h3{line-height:1.12;margin:0 0 .45em;color:var(--navy);text-wrap:balance}
+  h1{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:800;letter-spacing:-.035em}
+  h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;letter-spacing:-.03em}
+  h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+  p,li{text-wrap:pretty}
   p{margin:0 0 1em}
-  a{color:var(--coral-d)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
-  .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;
-    padding:14px 26px;border-radius:40px;border:none;cursor:pointer;font-size:1rem;box-shadow:0 6px 18px rgba(255,90,95,.35);
-    transition:transform .1s,box-shadow .1s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,90,95,.45)}
-  .btn.alt{background:var(--navy);box-shadow:0 6px 18px rgba(18,38,58,.3)}
-  .btn.big{font-size:1.15rem;padding:16px 34px}
+  a{color:var(--coral-text)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--coral-d);outline-offset:3px}
+  .book :focus-visible,.areas :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.92);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;max-width:960px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.15rem;color:var(--navy);text-decoration:none}
-  .brand img{height:46px;width:auto;display:block}
-  .brand .dot{font-size:1.4rem}
-  .hero-logo{height:150px;width:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}
-  @media(max-width:560px){.hero-logo{height:112px}}
-  .nav .btn{padding:10px 20px;font-size:.9rem}
+  /* One button style. Plain labels, no emoji or arrows. */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--coral-d);color:#fff;font-weight:700;
+    text-decoration:none;padding:13px 26px;border-radius:var(--radius);border:none;cursor:pointer;font-size:1.0625rem;font-family:inherit;
+    box-shadow:0 1px 2px rgba(18,38,58,.12),0 6px 16px rgba(214,54,60,.22);
+    transition:background-color .16s var(--ease-out),transform .12s var(--ease-out)}
+  .btn:hover{background:var(--coral-dd)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible{outline-color:var(--navy)}
+  .book .btn:focus-visible{outline-color:var(--gold)}
+  .btn.alt{background:var(--navy);box-shadow:0 1px 2px rgba(18,38,58,.2)}
+  .btn.alt:hover{background:var(--navy2)}
+  .btn.big{font-size:1.125rem;padding:15px 32px}
+  .text-link{font-weight:700;color:var(--coral-text);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+  .text-link:hover{color:var(--coral-dd)}
 
-  .hero{display:grid;align-items:center;min-height:560px;background-color:var(--navy);color:#fff;padding:56px clamp(72px,8vw,112px) 76px;text-align:center;position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y}
-  .hero-slides,.hero-slide,.hero-slide img{position:absolute;inset:0;width:100%;height:100%}
-  .hero-slide{opacity:0;transition:opacity .8s ease}
-  .hero-slide.active{opacity:1}
-  .hero-slide img{display:block;object-fit:cover;object-position:center}
-  .hero-slide:first-child img{object-position:center 35%}
-  .hero:before{content:"";position:absolute;z-index:1;inset:0;background:
-    linear-gradient(160deg,rgba(18,38,58,.84),rgba(27,54,82,.84)),
-    radial-gradient(circle at 15% 20%,rgba(255,183,3,.18),transparent 40%),
-    radial-gradient(circle at 85% 30%,rgba(255,90,95,.22),transparent 45%)}
-  .hero .wrap{position:relative;z-index:2;width:100%}
-  .hero-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(18,38,58,.5);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
-  .hero-arrow:hover,.hero-arrow:focus-visible{background:rgba(18,38,58,.85)}
-  .hero-arrow.prev{left:clamp(12px,2vw,28px)}.hero-arrow.next{right:clamp(12px,2vw,28px)}
-  .hero-dots{position:absolute;z-index:3;left:50%;bottom:4px;transform:translateX(-50%);display:flex}
-  .hero-dot{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer}
-  .hero-dot:before{content:"";width:9px;height:9px;border:1px solid #fff;border-radius:50%;background:transparent}
-  .hero-dot[aria-current="true"]:before{background:#fff}
-  .hero-dot:focus-visible{outline:2px solid #fff;outline-offset:0;border-radius:50%}
-  @media(max-width:900px){.hero{padding-inline:20px;padding-bottom:104px}.hero-arrow{top:auto;bottom:16px;transform:none;font-size:1.5rem}.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}.hero-dots{bottom:16px}}
-  @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
-  .hero h1{color:#fff;font-size:2.5rem}
-  .hero .tag{display:inline-block;background:rgba(255,255,255,.14);color:#ffe;padding:6px 14px;border-radius:20px;
-    font-weight:700;font-size:.85rem;margin-bottom:16px;letter-spacing:.3px}
-  .hero p.lead{font-size:1.2rem;color:#d9e4ef;max-width:640px;margin:0 auto 26px}
-  .hero .promise{font-size:1.35rem;font-weight:800;color:#fff;margin:2px auto 14px;max-width:640px}
-  .hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .trust{margin-top:22px;color:#aebfcf;font-size:.9rem}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:1120px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--navy);text-decoration:none}
+  .brand img{height:58px;width:auto}
+  .nav .btn{min-height:44px;padding:9px 18px;font-size:.95rem}
 
-  section{padding:52px 0}
-  .section-head{text-align:center;max-width:680px;margin:0 auto 34px}
-  .section-head h2{color:var(--navy)}
-  .section-head p{color:var(--muted);font-size:1.05rem}
-  .kicker{color:var(--coral-d);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:.8rem;margin-bottom:6px}
+  /* Hero: one line and one button. Real party photo. */
+  .hero{min-height:min(78svh,720px);display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 48px}
+  .hero-copy h1{margin-bottom:28px;max-width:13ch}
+  .hero-copy h1 em{font-style:normal;color:var(--coral-d)}
+  .hero-photo{position:relative;height:min(64svh,600px);border-radius:24px;overflow:hidden;background:var(--navy)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  @media (prefers-reduced-motion:no-preference){
+    .hero-copy{animation:rise .32s var(--ease-out) both}
+    .hero-photo{animation:fade .3s var(--ease-out) .06s both}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
 
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(18,38,58,.05)}
-  .step .num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;
-    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem}
-  .step h3{color:var(--navy);font-size:1.1rem}
-  .step p{color:var(--muted);margin:0;font-size:.95rem}
+  section{padding:80px 0}
+  .alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{max-width:680px;margin:0 0 36px}
+  .section-head.center{text-align:center;margin-inline:auto}
+  .section-head p{color:var(--muted);font-size:1.0625rem;max-width:62ch}
+  .section-head.center p{margin-inline:auto}
 
-  .incl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;display:grid;
-    grid-template-columns:repeat(2,1fr);gap:8px 22px}
-  .incl div{display:flex;gap:9px;align-items:flex-start;font-weight:600}
-  .incl .ck{color:var(--good);font-weight:900}
+  /* Intro below the hero */
+  .intro{padding:56px 0 64px;border-top:1px solid var(--line);background:#fff}
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .intro h2{margin-bottom:.35em}
+  .intro p{color:var(--muted);max-width:62ch;margin:0}
+  .facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+  .facts li{display:flex;gap:12px;align-items:baseline;font-weight:600;color:var(--navy)}
+  .facts li:before{content:"";flex:0 0 8px;height:8px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
 
-  .perfect{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .perfect .p{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-weight:700;color:var(--navy)}
-  .perfect .p span{display:block;font-size:1.6rem;margin-bottom:4px}
-  .perfect .p.soon{background:var(--cream);border-style:dashed}
-  .tag-soon{display:inline-block;margin-top:8px;font-size:.66rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--coral-d);background:#fff;border:1px solid #ffd9cf;border-radius:999px;padding:2px 9px}
+  /* What's included, with real photos */
+  .included{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .incl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+  .incl li{display:flex;gap:12px;align-items:baseline;font-weight:600}
+  .incl li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--coral-d);transform:translateY(-2px)}
+  .mosaic{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;height:500px}
+  .mosaic figure{margin:0;border-radius:var(--card-radius);overflow:hidden;background:var(--line)}
+  .mosaic img{width:100%;height:100%;object-fit:cover}
 
-  /* Experiences grid (image-forward tiles) */
-  .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .exp{position:relative;border-radius:18px;overflow:hidden;color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;
-    padding:22px;text-decoration:none;box-shadow:0 10px 26px rgba(18,38,58,.16);transition:transform .15s ease, box-shadow .15s ease;
-    background-color:var(--navy);background-size:cover;background-position:center;background-repeat:no-repeat}
-  .exp:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(18,38,58,.24)}
-  .exp .exp-emoji{position:absolute;top:16px;left:18px;font-size:2.6rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-  .exp h3{color:#fff;margin:0 0 4px;font-size:1.28rem}
-  .exp p{color:rgba(255,255,255,.92);font-size:.9rem;margin:0;line-height:1.4}
-  .exp .badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--navy);font-weight:800;font-size:.66rem;text-transform:uppercase;letter-spacing:.5px;padding:4px 10px;border-radius:999px}
-  .exp.avail .badge{background:var(--gold);color:var(--navy)}
-  .exp .go{display:inline-block;margin-top:10px;font-weight:800;font-size:.85rem;color:#fff}
-  @media(max-width:820px){.exp-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:520px){.exp-grid{grid-template-columns:1fr}}
+  /* Experiences: one card style */
+  .exp-feature{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);
+    overflow:hidden;text-decoration:none;color:inherit;margin-bottom:20px;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+  .exp-feature .ph{overflow:hidden;min-height:300px}
+  .exp-feature .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease-out)}
+  .exp-feature .bd{padding:36px;display:flex;flex-direction:column;justify-content:center}
+  .exp-feature h3{font-size:1.6rem}
+  .exp-feature p{color:var(--muted)}
+  .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .exp{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:26px;
+    text-decoration:none;color:inherit;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+  .exp-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .exp-top .ico{width:26px;height:26px;flex:0 0 26px;color:var(--coral-d)}
+  .exp-top h3{margin:0}
+  .exp p{color:var(--muted);font-size:.98rem;margin:0 0 14px;flex:1}
+  .exp .meta{font-size:.85rem;font-weight:600;color:var(--coral-text);flex:0;margin:-2px 0 10px}
+  .go{font-weight:700;color:var(--coral-text);font-size:.95rem}
+  @media (hover:hover){
+    .exp:hover,.exp-feature:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,38,58,.10)}
+    .exp-feature:hover .ph img{transform:scale(1.02)}
+  }
 
-  /* Benefit / trust cards */
-  .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .benefit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center}
-  .benefit .bi{font-size:2rem;display:block;margin-bottom:10px}
-  .benefit h3{font-size:1.02rem;margin:0 0 6px;color:var(--navy)}
-  .benefit p{font-size:.86rem;color:var(--muted);margin:0;line-height:1.45}
-  @media(max-width:820px){.benefits{grid-template-columns:1fr 1fr}}
+  /* Why us */
+  .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .benefit{padding:4px 0}
+  .benefit .ico{width:40px;height:40px;color:var(--coral-d);margin-bottom:14px}
+  .benefit .ico svg{width:30px;height:30px}
+  .benefit h3{font-size:1.08rem;margin:0 0 6px}
+  .benefit p{font-size:.95rem;color:var(--muted);margin:0}
 
-  /* Social follow strip */
-  .follow{background:var(--cream);text-align:center;padding:34px 18px}
-  .follow h2{margin:0 0 6px}
-  .follow .handles{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .follow .handles a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;
-    padding:10px 18px;font-weight:800;color:var(--navy);text-decoration:none}
-  .follow .handles a:hover{border-color:var(--coral)}
+  /* How it works: a real sequence, so it is numbered */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:28px}
+  .step .num{font-weight:800;font-size:1.05rem;color:var(--coral-d);font-variant-numeric:tabular-nums;margin-bottom:12px;display:block}
+  .step h3{font-size:1.12rem}
+  .step p{color:var(--muted);margin:0;font-size:.97rem}
 
-  .alt-bg{background:#fff}
-  table.price{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;
-    box-shadow:0 4px 14px rgba(18,38,58,.06);border:1px solid var(--line)}
-  table.price th,table.price td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}
-  table.price th{background:var(--navy);color:#fff;font-size:.9rem}
+  /* Perfect for: a plain list, no tiles */
+  .perfect{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px}
+  .perfect li{display:flex;gap:12px;align-items:baseline;font-weight:600;color:var(--navy);padding:14px 0;border-bottom:1px solid var(--line)}
+  .perfect li:before{content:"";flex:0 0 8px;height:8px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
+
+  /* Pricing */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--card-radius);background:#fff}
+  table.price{width:100%;border-collapse:collapse;min-width:560px}
+  table.price th,table.price td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  table.price th{background:var(--navy);color:#fff;font-size:.9rem;font-weight:700}
   table.price tr:last-child td{border-bottom:none}
-  table.price .full{font-weight:900;color:var(--coral-d)}
-  .note{color:var(--muted);font-size:.9rem;margin-top:10px;text-align:center}
-  .addons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
-  .addon{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;
-    justify-content:space-between;font-weight:600}
-  .addon b{color:var(--coral-d)}
+  table.price td{font-variant-numeric:tabular-nums}
+  table.price .full{font-weight:800;color:var(--coral-text)}
+  .note{color:var(--muted);font-size:.92rem;margin-top:14px;max-width:70ch}
+  .addons-head{margin:56px 0 18px}
+  .addons-head h3{font-size:1.35rem}
+  .addons{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;list-style:none;margin:0;padding:0}
+  .addon{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .addon em{color:var(--muted);font-style:normal;font-weight:500}
+  .addon b{color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 
+  /* Areas: plain link columns, no chips */
   .areas{background:var(--navy);color:#d9e4ef}
-  .areas .section-head h2{color:#fff}
-  .areas .section-head p{color:#aebfcf}
-  .area-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .area-list a{background:rgba(255,183,3,.18);border:1px solid var(--gold);border-radius:20px;padding:7px 15px;font-weight:600;font-size:.9rem;color:#fff;text-decoration:none}
-  .area-list a.far{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#c3d2e0}
-  .area-list span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;
-    padding:8px 16px;font-weight:600;font-size:.92rem}
+  .areas h2,.areas h3{color:#fff}
+  .areas .section-head p{color:#c3d2e0}
+  .area-cols{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+  .area-cols h3{font-size:1rem;color:var(--gold);margin-bottom:14px}
+  .area-list{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+  .area-cols > div:last-child .area-list{columns:3}
+  .area-list li{break-inside:avoid;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .area-list a{color:#fff;text-decoration:none;font-weight:600}
+  .area-list a:hover{color:var(--gold)}
 
-  .book{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+  /* Booking */
+  .book{background:var(--navy);color:#fff}
   .book .section-head h2{color:#fff}
   .book .section-head p{color:#c3d2e0}
-  .form-card{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
+  .form-card{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:680px;margin:0 auto}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  label.f{display:block;font-weight:700;margin:12px 0 5px;font-size:.92rem}
-  input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;
-    font-size:1rem;font-family:inherit;background:#fdfbf8;color:#2a2036;color-scheme:light}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
-  textarea{min-height:74px;resize:vertical}
+  label.f{display:block;font-weight:700;margin:14px 0 6px;font-size:.92rem;color:var(--navy)}
+  input,select,textarea{width:100%;min-height:46px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;
+    font-size:1rem;font-family:inherit;background:#fdfbf8;color:var(--ink);color-scheme:light}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral-d);box-shadow:0 0 0 3px var(--coral-soft)}
+  textarea{min-height:80px;resize:vertical}
   .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-  .chk{display:flex;align-items:center;gap:8px;background:#fdfbf8;border:1.5px solid var(--line);border-radius:10px;
-    padding:9px 11px;font-size:.9rem;font-weight:600;cursor:pointer}
-  .chk input{width:auto}
-  .estimate{margin:20px 0 6px;background:var(--cream);border:1.5px dashed var(--coral);border-radius:14px;padding:16px;text-align:center}
-  .estimate .amt{font-size:2rem;font-weight:900;color:var(--navy)}
+  .chk{display:flex;align-items:center;gap:10px;background:#fdfbf8;border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:.92rem;font-weight:600;cursor:pointer;min-height:46px}
+  .chk input{width:18px;min-height:0;height:18px;accent-color:var(--coral-d);flex:0 0 auto}
+  .chk:has(input:checked){border-color:var(--coral-d);background:var(--coral-soft)}
+  .chk:has(input:disabled){opacity:.55;cursor:not-allowed}
+  .estimate{margin:22px 0 6px;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px;text-align:center}
+  .estimate .amt{font-size:2.1rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .estimate small{color:var(--muted)}
-  .form-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
-  .req{color:var(--coral-d)}
+  .form-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+  .req{color:var(--coral-text)}
 
-  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
-  details summary{font-weight:800;cursor:pointer;padding:15px 0;list-style:none;color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+  details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:0 20px;margin-bottom:10px}
+  details summary{font-weight:700;cursor:pointer;padding:16px 0;list-style:none;color:var(--navy);display:flex;justify-content:space-between;gap:10px;align-items:center}
   details summary::-webkit-details-marker{display:none}
-  details summary:after{content:"+";color:var(--coral);font-weight:900;font-size:1.3rem}
-  details[open] summary:after{content:"\2013"}
-  details p{color:var(--muted);padding-bottom:15px;margin:0}
+  details summary:after{content:"";flex:0 0 10px;height:10px;border-right:2px solid var(--coral-d);border-bottom:2px solid var(--coral-d);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease-out)}
+  details[open] summary:after{transform:rotate(-135deg) translateY(-3px)}
+  details p{color:var(--muted);padding-bottom:16px;margin:0;max-width:68ch}
+  .faq{max-width:740px;margin:0 auto}
 
-  footer{background:var(--navy);color:#c3d2e0;text-align:center;padding:40px 18px}
-  footer .brand{color:#fff;justify-content:center;margin-bottom:10px}
-  footer a{color:var(--gold);text-decoration:none;font-weight:700}
-  .socials{margin:12px 0;font-size:1rem}
-  footer small{display:block;margin-top:14px;color:#7d93a8}
+  .follow{background:#fff;text-align:center;border-top:1px solid var(--line)}
+  .follow p{color:var(--muted);max-width:520px;margin:6px auto 0}
+  .follow .handles{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+  footer{background:var(--navy);color:#c3d2e0;text-align:center;padding:48px 24px}
+  footer p,footer small{max-width:70ch;margin-left:auto;margin-right:auto}
+  footer .brand{color:#fff;justify-content:center;margin-bottom:10px;font-size:1.2rem}
+  footer a{color:#fff;text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--gold)}
+  footer .socials{margin:12px 0}
+  footer small{display:block;margin-top:16px;color:#9fb2c4}
   footer .footContact{margin:8px 0 2px;font-size:1.05rem;font-weight:700;color:#fff}
-  footer .footContact a{color:#fff}
 
-  @media(max-width:680px){
-    h1{font-size:1.9rem}.hero h1{font-size:2rem}.hero{min-height:0;padding:44px 0 104px}
-    .steps{grid-template-columns:1fr}.incl{grid-template-columns:1fr}
-    .grid2{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.addons{grid-template-columns:1fr}
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;gap:28px;min-height:0;padding:32px 0 40px}
+    .hero-copy h1{max-width:16ch}
+    .hero-photo{height:min(44svh,420px)}
+    .intro-grid,.included,.area-cols{grid-template-columns:1fr;gap:32px}
+    .mosaic{height:440px}
+    .exp-grid{grid-template-columns:1fr 1fr}
+    .exp-feature{grid-template-columns:1fr}
+    .exp-feature .ph{min-height:0;aspect-ratio:16/10}
+    .benefits{grid-template-columns:1fr 1fr;gap:28px 20px}
     .perfect{grid-template-columns:1fr 1fr}
-    section{padding:40px 0}
-    .shop-grid{grid-template-columns:1fr 1fr}
-    .cart-drawer{width:100%}
   }
-  @media(max-width:420px){
-    .hero-logo{height:92px;margin-bottom:14px}
-    .hero h1{font-size:1.75rem}
-    .hero .tag{font-size:.75rem;margin-bottom:13px}
-    .hero .promise{font-size:1.08rem}
-    .hero p.lead{font-size:1rem;line-height:1.45;margin-bottom:20px}
-    .hero .cta-row{display:grid;grid-template-columns:1fr}
-    .hero .btn.big{width:100%;padding:14px 18px}
-    .trust{font-size:.8rem}
+  @media(max-width:680px){
+    body{font-size:1rem}
+    section{padding:56px 0}
+    .wrap,.nav{padding-left:20px;padding-right:20px}
+    .hero-copy h1{font-size:clamp(2.2rem,10.5vw,2.7rem);margin-bottom:22px}
+    .hero .btn.big{width:100%}
+    .nav .btn{display:none}
+    .hero-photo{height:300px;border-radius:18px}
+    .mosaic{height:360px}
+    .exp-grid,.steps,.benefits,.grid2,.checks,.addons{grid-template-columns:1fr}
+    .perfect{grid-template-columns:1fr}
+    .area-list,.area-cols > div:last-child .area-list{columns:2}
+    .exp-feature .bd{padding:24px}
+    .form-card{padding:22px}
   }
+
 
   /* ---------- Build-your-party shop + cart ---------- */
   .avail-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:640px;margin:0 auto 24px}
@@ -340,7 +375,7 @@
   .order-box h4{margin:0 0 8px;font-size:14px}
   .order-box .ob-line{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
   .order-box .ob-total{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:800}
-  .paid-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:linear-gradient(90deg,#1f7a4d,#2ecc71);color:#fff;text-align:center;padding:14px 44px 14px 16px;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .paid-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#1f7a4d;color:#fff;text-align:center;padding:14px 44px 14px 16px;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
   .paid-banner.show{display:block}
   .paid-banner .pb-x{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:0;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;opacity:.9}
   .paid-banner .pb-x:hover{opacity:1}
@@ -356,18 +391,37 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-popcorn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.6 11.2a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M10 9l.5 12M14 9l-.5 12"/><path d="M6.5 9a2.5 2.5 0 0 1 2-4 3 3 0 0 1 5.5-.5A2.5 2.5 0 0 1 17.5 9"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2"/><path d="M12 7a2.5 2.5 0 1 1 2.4-3.2M14 9a2.5 2.5 0 1 1 1.2 4.6M12 11a2.5 2.5 0 1 1-3.6 2.2M10 9a2.5 2.5 0 1 1-.6-4.8"/><path d="M12 11v10M12 17c-2 0-3.5-1-4-3M12 18c2 0 3.5-1 4-3"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/><path d="M12 3.5l4 6.5H8z"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l2.5-2L9 9V6l3-2.5L15 6v3l2.5-2L20 9v11z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10.5 8.5v5l4-2.5z"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8a1 1 0 0 1 0 1.4l-7.6 7.6a1 1 0 0 1-1.4 0z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></symbol>
+  </defs>
+</svg>
 
 <div class="paid-banner" id="paidBanner" role="status">
-  🎉 Payment received - your deposit is in and your date is reserved! We'll be in touch shortly to finalize the details.
+  Payment received. Your deposit is in and your date is reserved. We'll be in touch shortly to finalize the details.
   <button class="pb-x" type="button" aria-label="Dismiss" onclick="document.getElementById('paidBanner').classList.remove('show')">&times;</button>
 </div>
 
 <header>
   <div class="nav">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt="The Party Porch - Events Rental Company"></a>
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="The Party Porch - Events Rental Company" width="66" height="58"></a>
     <div style="display:flex;gap:10px;align-items:center">
-      <button class="btn" id="navCartBtn" type="button" onclick="openCart()" style="cursor:pointer">🛒 Cart <span id="navCount">(0)</span></button>
-      <a class="btn" href="#book">Book Now</a>
+      <button class="btn" id="navCartBtn" type="button" onclick="openCart()" style="cursor:pointer">Cart <span id="navCount">(0)</span></button>
+      <a class="btn" href="#book">Book a party</a>
     </div>
   </div>
 </header>
@@ -376,115 +430,128 @@
 <div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Your cart">
   <div class="cart-head">
-    <h3>🛒 Your party cart</h3>
+    <h3>Your party cart</h3>
     <button class="cart-x" type="button" onclick="closeCart()" aria-label="Close">×</button>
   </div>
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot">
     <div class="row"><span>Subtotal</span><span id="cartTotal">$0</span></div>
     <div class="form-note" style="margin:0 0 10px">Delivery, taxes &amp; options confirmed at booking. A 50% deposit reserves your date.</div>
-    <button class="btn big" type="button" onclick="cartCheckout()">Reserve my date →</button>
+    <button class="btn big" type="button" onclick="cartCheckout()">Reserve my date</button>
   </div>
 </aside>
-<button class="cart-fab" id="cartFab" type="button" onclick="openCart()" style="display:none">🛒 Cart <span class="cc" id="fabCount">0</span></button>
+<button class="cart-fab" id="cartFab" type="button" onclick="openCart()" style="display:none">Cart <span class="cc" id="fabCount">0</span></button>
 
 <a id="top"></a>
-<section class="hero" data-hero-carousel>
-  <div class="hero-slides" aria-hidden="true">
-    <div class="hero-slide active"><img src="assets/gallery/nerf-battles-1.jpg" alt="" fetchpriority="high"></div>
-    <div class="hero-slide"><img src="assets/gallery/nerf-battles-2.jpg" alt="" loading="lazy"></div>
-    <div class="hero-slide"><img src="assets/gallery/nerf-battles-3.jpg" alt="" loading="lazy"></div>
-    <div class="hero-slide"><img src="assets/gallery/nerf-battles-4.jpg" alt="" loading="lazy"></div>
-  </div>
-  <button class="hero-arrow prev" type="button" aria-label="Show previous banner photo">&#8249;</button>
-  <button class="hero-arrow next" type="button" aria-label="Show next banner photo">&#8250;</button>
-  <div class="hero-dots" aria-label="Choose banner photo">
-    <button class="hero-dot" type="button" aria-label="Show banner photo 1" aria-current="true"></button>
-    <button class="hero-dot" type="button" aria-label="Show banner photo 2" aria-current="false"></button>
-    <button class="hero-dot" type="button" aria-label="Show banner photo 3" aria-current="false"></button>
-    <button class="hero-dot" type="button" aria-label="Show banner photo 4" aria-current="false"></button>
-  </div>
-  <div class="wrap">
-    <img class="hero-logo" src="assets/logo.png" alt="The Party Porch logo">
-    <span class="tag">📍 Serving Greater Houston, Katy, Sugar Land, The Woodlands &amp; beyond</span>
-    <h1>Nerf Parties in Houston</h1>
-    <p class="promise">🎉 We bring the party to you - the most affordable rentals in Houston.</p>
-    <p class="lead">The Party Porch brings Nerf parties to Greater Houston from our home base in Oak Forest. Choose an overnight rental or a refereed party with setup, two hours of games, and teardown with equipment removal afterward.</p>
-    <div class="cta-row">
-      <a class="btn big" href="#experiences">🎈 See What We Offer</a>
-      <a class="btn big alt" href="#book">Book a Party</a>
+<main id="main">
+<div class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
+      <a class="btn big" href="#book">Book a party</a>
     </div>
-    <div class="trust">Delivered &amp; picked up · Serving Greater Houston · Easy online booking</div>
+    <div class="hero-photo">
+      <img src="assets/gallery/nerf-battles-1.jpg" alt="A child in safety glasses running with a Nerf blaster at a Party Porch backyard battle" fetchpriority="high" width="900" height="1200">
+    </div>
+  </section>
+</div>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <h2>We bring the party to you.</h2>
+      <p>The Party Porch brings Nerf parties to Greater Houston from our home base in Oak Forest. Choose an overnight rental or a refereed party with setup, two hours of games, and teardown with equipment removal afterward.</p>
+    </div>
+    <ul class="facts">
+      <li>Delivered and picked up</li>
+      <li>Serving Greater Houston, Katy, Sugar Land, The Woodlands and beyond</li>
+      <li>Easy online booking</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap included">
+    <div>
+      <h2>Everything for an epic Nerf battle</h2>
+      <ul class="incl">
+        <li>Premium blasters for up to 12 players</li>
+        <li>Hundreds of darts</li>
+        <li>Safety glasses for every player</li>
+        <li>Inflatable bunkers &amp; obstacle course</li>
+        <li>Free delivery + pickup (within 12 miles of 77018)</li>
+        <li>Multiple game modes &amp; team formats</li>
+      </ul>
+      <a class="text-link" href="#pricing">See Nerf party pricing</a>
+    </div>
+    <div class="mosaic">
+      <figure><img src="assets/gallery/nerf-battles-3.jpg" alt="Inflatable bunkers, blasters and vests set up in a Houston backyard" loading="lazy" decoding="async" width="1200" height="900" style="object-position:30% center"></figure>
+      <figure><img src="assets/gallery/nerf-battles-2.jpg" alt="A bin full of Nerf blasters ready for party guests" loading="lazy" decoding="async" width="1200" height="900"></figure>
+    </div>
   </div>
 </section>
 
 <section class="alt-bg" id="experiences">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Our experiences</div>
       <h2>Everything The Party Porch brings to your door</h2>
       <p>Start with a Nerf party or bundle any of our experiences to build the perfect event.</p>
     </div>
-    <div class="exp-grid">
-      <a class="exp avail" href="experiences/nerf-battles.html" style="background-image:linear-gradient(150deg,rgba(27,54,82,.62),rgba(255,90,95,.66)),url('assets/exp-nerf.jpg')">
-        <span class="exp-emoji">🎯</span><span class="badge">Available now</span>
+    <a class="exp-feature" href="experiences/nerf-battles.html">
+      <div class="ph"><img src="assets/gallery/nerf-battles-4.jpg" alt="Nerf blasters resting on inflatable battlefield obstacles" loading="lazy" decoding="async" width="1200" height="900"></div>
+      <div class="bd">
         <h3>Nerf Battles</h3>
         <p>Overnight rental or a refereed party with setup, two hours of games, and teardown with equipment removal.</p>
-        <span class="go">Learn more →</span>
-      </a>
-      <a class="exp avail" href="experiences/snack-bar.html" style="background-image:linear-gradient(150deg,rgba(224,67,71,.66),rgba(255,183,3,.66)),url('assets/exp-snackbar.jpg')">
-        <span class="exp-emoji">🍿</span><span class="badge">Add-on</span>
-        <h3>Snack Bar</h3>
+        <span class="go">Learn more</span>
+      </div>
+    </a>
+    <div class="exp-grid">
+      <a class="exp" href="experiences/snack-bar.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-popcorn"/></svg><h3>Snack Bar</h3></div>
+        <p class="meta">Add-on</p>
         <p>Popcorn, cotton candy &amp; shaved ice machines. Add a $20 supply pack for up to 45 servings.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/water-battles.html" style="background-image:linear-gradient(150deg,rgba(0,180,216,.62),rgba(0,119,182,.7)),url('assets/exp-water.jpg')">
-        <span class="exp-emoji">💦</span><span class="badge">Available now</span>
-        <h3>Water Battles</h3>
+      <a class="exp" href="experiences/water-battles.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg><h3>Water Battles</h3></div>
         <p>Beat the Houston heat with a splashy summer showdown for all ages.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/photo-booth.html" style="background-image:linear-gradient(150deg,rgba(122,92,255,.62),rgba(176,106,179,.66)),url('assets/exp-photobooth.jpg')">
-        <span class="exp-emoji">📸</span><span class="badge">Available now</span>
-        <h3>Photo Booth</h3>
-        <p>Props, prints &amp; instant memories - a hit with kids and parents alike.</p>
-        <span class="go">Learn more →</span>
+      <a class="exp" href="experiences/photo-booth.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><h3>Photo Booth</h3></div>
+        <p>Props, prints &amp; instant memories, a hit with kids and parents alike.</p>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/flower-backdrop.html" style="background-image:linear-gradient(150deg,rgba(255,126,179,.62),rgba(255,90,95,.66)),url('assets/exp-backdrop.jpg')">
-        <span class="exp-emoji">🌸</span><span class="badge">Available now</span>
-        <h3>Flower Backdrop</h3>
+      <a class="exp" href="experiences/flower-backdrop.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg><h3>Flower Backdrop</h3></div>
         <p>A gorgeous floral wall for photos, dessert tables &amp; that perfect party moment.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/yard-games.html" style="background-image:linear-gradient(150deg,rgba(22,163,74,.6),rgba(255,183,3,.62)),url('assets/exp-yardgames.jpg')">
-        <span class="exp-emoji">🎲</span><span class="badge">Available now</span>
-        <h3>Yard Games</h3>
-        <p>Giant Connect Four, Jenga, cornhole &amp; more - laid-back fun for all ages.</p>
-        <span class="go">Learn more →</span>
+      <a class="exp" href="experiences/yard-games.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-dice"/></svg><h3>Yard Games</h3></div>
+        <p>Giant Connect Four, Jenga, cornhole &amp; more. Laid-back fun for all ages.</p>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/soft-play.html" style="background-image:linear-gradient(150deg,rgba(255,183,3,.55),rgba(255,126,179,.62)),url('assets/exp-softplay.jpg')">
-        <span class="exp-emoji">🧸</span><span class="badge">Available now</span>
-        <h3>Soft Play</h3>
-        <p>Safe, padded play sets for toddlers &amp; little ones - perfect for first birthdays and indoor fun.</p>
-        <span class="go">Learn more →</span>
+      <a class="exp" href="experiences/soft-play.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-blocks"/></svg><h3>Soft Play</h3></div>
+        <p>Safe, padded play sets for toddlers &amp; little ones. Perfect for first birthdays and indoor fun.</p>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/white-bounce-houses.html" style="background-image:linear-gradient(150deg,rgba(160,180,210,.5),rgba(120,140,175,.62)),url('assets/exp-bounce.jpg')">
-        <span class="exp-emoji">🏰</span><span class="badge">Available now</span>
-        <h3>White Bounce Houses</h3>
+      <a class="exp" href="experiences/white-bounce-houses.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-castle"/></svg><h3>White Bounce Houses</h3></div>
         <p>Clean, modern white bounce houses that match any theme and photograph beautifully.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp avail" href="experiences/movie-night.html" style="background-image:linear-gradient(150deg,rgba(30,20,60,.66),rgba(122,92,255,.62)),url('assets/exp-movie.jpg')">
-        <span class="exp-emoji">🎬</span><span class="badge">Available now</span>
-        <h3>Movie Night</h3>
+      <a class="exp" href="experiences/movie-night.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><h3>Movie Night</h3></div>
         <p>Projector + 15ft screen for an outdoor movie under the stars. Evenings / after dark only.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/custom-packages.html" style="background-image:linear-gradient(150deg,rgba(27,54,82,.72),rgba(18,38,58,.82)),url('assets/exp-custom.jpg')">
-        <span class="exp-emoji">🎉</span><span class="badge">Bundle &amp; save</span>
-        <h3>Custom Packages</h3>
+      <a class="exp" href="experiences/custom-packages.html">
+        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><h3>Custom Packages</h3></div>
+        <p class="meta">Bundle &amp; save</p>
         <p>Mix experiences into one unforgettable event. Big group? We'll build a custom quote.</p>
-        <span class="go">Learn more →</span>
+        <span class="go">Learn more</span>
       </a>
     </div>
   </div>
@@ -493,47 +560,14 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Why families choose us</div>
       <h2>All the fun, none of the hassle</h2>
       <p>We handle delivery and pickup so you can focus on the party.</p>
     </div>
     <div class="benefits">
-      <div class="benefit"><span class="bi">🚚</span><h3>We come to you</h3><p>Rental-only bookings include delivery and next-day pickup, with setup service available for +$40. For refereed parties, the referee handles setup and teardown and removes the gear after the games.</p></div>
-      <div class="benefit"><span class="bi">🛡️</span><h3>Safety first</h3><p>Every rental is cleaned, sanitized and set up safely - whatever you book.</p></div>
-      <div class="benefit"><span class="bi">⭐</span><h3>All-inclusive</h3><p>Transparent pricing starting at a great rate covers everything for your experience. No surprises.</p></div>
-      <div class="benefit"><span class="bi">📆</span><h3>Book in minutes</h3><p>Reserve online, pay a 50% deposit, and your date is locked in. Easy.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">How it works</div>
-      <h2>Booking your party in 3 easy steps</h2>
-      <p>No shopping trips and no last-minute scrambling. We deliver everything you need, and you enjoy the party.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Book online</h3><p>Pick your date and what you'd like to rent - Nerf, snacks, a photo booth, a bounce house and more. Get an instant estimate.</p></div>
-      <div class="step"><div class="num">2</div><h3>We deliver</h3><p>We bring everything right to your backyard, park or venue. Set it up yourself, or add our setup + tear down service for +$40.</p></div>
-      <div class="step"><div class="num">3</div><h3>Enjoy your party</h3><p>Rental-only: keep the gear overnight, then return it clean, dry and in its porch bin at the agreed pickup time. Refereed: we handle setup and teardown and take the gear after two hours of games.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">What's included</div>
-      <h2>Everything for an epic Nerf battle</h2>
-    </div>
-    <div class="incl">
-      <div><span class="ck">✓</span> Premium blasters for up to 12 players</div>
-      <div><span class="ck">✓</span> Hundreds of darts</div>
-      <div><span class="ck">✓</span> Safety glasses for every player</div>
-      <div><span class="ck">✓</span> Inflatable bunkers &amp; obstacle course</div>
-      <div><span class="ck">✓</span> Free delivery + pickup (within 12 miles of 77018)</div>
-      <div><span class="ck">✓</span> Multiple game modes &amp; team formats</div>
+      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><h3>We come to you</h3><p>Rental-only bookings include delivery and next-day pickup, with setup service available for +$40. For refereed parties, the referee handles setup and teardown and removes the gear after the games.</p></div>
+      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Safety first</h3><p>Every rental is cleaned, sanitized and set up safely, whatever you book.</p></div>
+      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><h3>All-inclusive</h3><p>Transparent pricing starting at a great rate covers everything for your experience. No surprises.</p></div>
+      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Book in minutes</h3><p>Reserve online, pay a 50% deposit, and your date is locked in. Easy.</p></div>
     </div>
   </div>
 </section>
@@ -541,28 +575,41 @@
 <section class="alt-bg">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Perfect for</div>
-      <h2>More than just birthdays</h2>
-      <p>A Nerf party is a hit at almost any event with a group and an open space.</p>
+      <h2>Booking your party in 3 easy steps</h2>
+      <p>No shopping trips and no last-minute scrambling. We deliver everything you need, and you enjoy the party.</p>
     </div>
-    <div class="perfect">
-      <div class="p"><span>🎂</span>Birthday parties</div>
-      <div class="p"><span>🏫</span>School &amp; PTO events</div>
-      <div class="p"><span>⛪</span>Church &amp; youth groups</div>
-      <div class="p"><span>🏘️</span>HOA &amp; block parties</div>
-      <div class="p"><span>💼</span>Corporate team building</div>
-      <div class="p"><span>🎉</span>Neighborhood get-togethers</div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Book online</h3><p>Pick your date and what you'd like to rent: Nerf, snacks, a photo booth, a bounce house and more. Get an instant estimate.</p></div>
+      <div class="step"><span class="num">02</span><h3>We deliver</h3><p>We bring everything right to your backyard, park or venue. Set it up yourself, or add our setup + tear down service for +$40.</p></div>
+      <div class="step"><span class="num">03</span><h3>Enjoy your party</h3><p>Rental-only: keep the gear overnight, then return it clean, dry and in its porch bin at the agreed pickup time. Refereed: we handle setup and teardown and take the gear after two hours of games.</p></div>
     </div>
   </div>
 </section>
 
-<section id="pricing">
+<section>
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Simple pricing</div>
-      <h2>Nerf party pricing - pay for what you want</h2>
+      <h2>More than just birthdays</h2>
+      <p>A Nerf party is a hit at almost any event with a group and an open space.</p>
+    </div>
+    <ul class="perfect">
+      <li>Birthday parties</li>
+      <li>School &amp; PTO events</li>
+      <li>Church &amp; youth groups</li>
+      <li>HOA &amp; block parties</li>
+      <li>Corporate team building</li>
+      <li>Neighborhood get-togethers</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt-bg" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Nerf party pricing. Pay for what you want.</h2>
       <p>Start with an overnight rental for up to 12 players (you set up &amp; run it). Add a referee to make the scheduled games fully hands-off.</p>
     </div>
+    <div class="table-scroll">
     <table class="price">
       <tr><th>Players</th><th>Overnight rental (you set up)</th><th>+ Referee(s)</th><th>Full experience</th></tr>
       <tr><td>Up to 12</td><td>$180</td><td>+$100 (1)</td><td class="full">$280</td></tr>
@@ -570,28 +617,29 @@
       <tr><td>Up to 24</td><td>$320</td><td>+$200 (2)</td><td class="full">$520</td></tr>
       <tr><td>25+ players</td><td colspan="2">Big party? We'll build a custom quote</td><td class="full">Custom</td></tr>
     </table>
+    </div>
     <p class="note">Extra players are just ~$12 each. A referee runs every game &amp; handles safety. A 50% deposit reserves your date.</p>
 
-    <div class="section-head" style="margin-top:40px;margin-bottom:16px">
-      <h2 style="font-size:1.3rem">Add-ons &amp; experiences - starting at these prices</h2>
+    <div class="addons-head">
+      <h3>Add-ons &amp; experiences, starting at these prices</h3>
     </div>
-    <div class="addons">
-      <div class="addon"><span>🍿 Popcorn machine</span><b>+$69</b></div>
-      <div class="addon"><span>🌽 Popcorn corn + oil <em style="color:var(--muted);font-style:normal">· up to 45 servings</em></span><b>+$20</b></div>
-      <div class="addon"><span>🍭 Cotton Candy machine</span><b>+$79</b></div>
-      <div class="addon"><span>🍬 Cotton candy sugar + paper tubes <em style="color:var(--muted);font-style:normal">· up to 45 servings</em></span><b>+$20</b></div>
-      <div class="addon"><span>🍧 Shaved Ice machine <em style="color:var(--muted);font-style:normal">· ice not included</em></span><b>+$79</b></div>
-      <div class="addon"><span>🥤 Shaved ice syrups <em style="color:var(--muted);font-style:normal">· up to 45 servings</em></span><b>+$20</b></div>
-      <div class="addon"><span>🛠️ We set up + tear down for you</span><b>+$40</b></div>
-      <div class="addon"><span>⏱️ Extra referee hour</span><b>+$40</b></div>
-      <div class="addon"><span>📸 Photo Booth</span><b>$375</b></div>
-      <div class="addon"><span>🌸 Flower Backdrop (flower wall)</span><b>$225</b></div>
-      <div class="addon"><span>💦 Water Battles (up to 20)</span><b>$225</b></div>
-      <div class="addon"><span>🎲 Yard Games (Connect Four, Jenga &amp; more)</span><b>$89</b></div>
-      <div class="addon"><span>🧸 Soft Play</span><b>$295</b></div>
-      <div class="addon"><span>🏰 White Bounce House</span><b>$255</b></div>
-      <div class="addon"><span>🎬 Movie Night (projector + 15ft screen, evenings only)</span><b>$375</b></div>
-    </div>
+    <ul class="addons">
+      <li class="addon"><span>Popcorn machine</span><b>+$69</b></li>
+      <li class="addon"><span>Popcorn corn + oil <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span>Cotton Candy machine</span><b>+$79</b></li>
+      <li class="addon"><span>Cotton candy sugar + paper tubes <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span>Shaved Ice machine <em>· ice not included</em></span><b>+$79</b></li>
+      <li class="addon"><span>Shaved ice syrups <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span>We set up + tear down for you</span><b>+$40</b></li>
+      <li class="addon"><span>Extra referee hour</span><b>+$40</b></li>
+      <li class="addon"><span>Photo Booth</span><b>$375</b></li>
+      <li class="addon"><span>Flower Backdrop (flower wall)</span><b>$225</b></li>
+      <li class="addon"><span>Water Battles (up to 20)</span><b>$225</b></li>
+      <li class="addon"><span>Yard Games (Connect Four, Jenga &amp; more)</span><b>$89</b></li>
+      <li class="addon"><span>Soft Play</span><b>$295</b></li>
+      <li class="addon"><span>White Bounce House</span><b>$255</b></li>
+      <li class="addon"><span>Movie Night (projector + 15ft screen, evenings only)</span><b>$375</b></li>
+    </ul>
     <p class="note">All experiences deliver free within 12 miles of ZIP 77018 ($2/mile beyond that). Reserve your date with a 50% deposit.</p>
   </div>
 </section>
@@ -599,30 +647,29 @@
 <section class="book" id="book">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker" style="color:var(--gold)">Book your party</div>
       <h2>Request your Houston party date</h2>
       <p>Tell us what you'd like to rent. Once availability is verified, we hold your date for up to seven days while you pay the 50% deposit invoice. For short-notice bookings, payment is due before your event starts. Unpaid holds are released.</p>
     </div>
     <div class="form-card">
       <form id="bookForm" onsubmit="return submitBooking(event)">
         <div class="order-box" id="orderBox" style="display:none">
-          <h4>🛒 Your cart</h4>
+          <h4>Your cart</h4>
           <div id="orderLines"></div>
           <div class="ob-line ob-total"><span>Subtotal</span><span id="orderTotal">$0</span></div>
           <div class="form-note" style="margin-top:8px">Add or remove items in the <a href="#" onclick="openCart();return false">cart</a> or the catalog above.</div>
         </div>
         <label class="f">What would you like to rent? <span class="req">*</span></label>
         <select id="f_rental" name="rental" onchange="onRentalChange()">
-          <option value="Nerf Battles">🎯 Nerf Battles</option>
-          <option value="Snack Bar">🍿 Snack Bar - popcorn / cotton candy / shaved ice</option>
-          <option value="Photo Booth">📸 Photo Booth</option>
-          <option value="Flower Backdrop">🌸 Flower Backdrop</option>
-          <option value="Water Battles">💦 Water Battles</option>
-          <option value="Yard Games">🎲 Yard Games</option>
-          <option value="Soft Play">🧸 Soft Play</option>
-          <option value="White Bounce Houses">🏰 White Bounce Houses</option>
-          <option value="Movie Night">🎬 Movie Night - projector + 15ft screen (evenings only)</option>
-          <option value="Custom Package">🎉 Custom Package - mix &amp; match</option>
+          <option value="Nerf Battles">Nerf Battles</option>
+          <option value="Snack Bar">Snack Bar - popcorn / cotton candy / shaved ice</option>
+          <option value="Photo Booth">Photo Booth</option>
+          <option value="Flower Backdrop">Flower Backdrop</option>
+          <option value="Water Battles">Water Battles</option>
+          <option value="Yard Games">Yard Games</option>
+          <option value="Soft Play">Soft Play</option>
+          <option value="White Bounce Houses">White Bounce Houses</option>
+          <option value="Movie Night">Movie Night - projector + 15ft screen (evenings only)</option>
+          <option value="Custom Package">Custom Package - mix &amp; match</option>
         </select>
         <div id="rentalNote" class="form-note" style="margin:4px 0 14px"></div>
         <div class="grid2">
@@ -664,21 +711,21 @@
 
         <label class="f">Add more to your party (optional)</label>
         <div class="checks">
-        <label class="chk"><input type="checkbox" id="addon_popcorn" name="addons" class="addon-c" value="Snack Bar" data-price="69" onchange="calcEstimate()"> 🍿 Popcorn machine +$69</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Popcorn supplies - up to 45 servings" data-price="20" data-requires="addon_popcorn" onchange="calcEstimate()" disabled> 🌽 Corn + oil (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" id="addon_cottoncandy" name="addons" class="addon-c" value="Cotton Candy" data-price="79" onchange="calcEstimate()"> 🍭 Cotton Candy machine +$79</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Cotton candy supplies - up to 45 servings" data-price="20" data-requires="addon_cottoncandy" onchange="calcEstimate()" disabled> 🍬 Sugar + paper tubes (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" id="addon_shavedice" name="addons" class="addon-c" value="Shaved Ice" data-price="79" onchange="calcEstimate()"> 🍧 Shaved Ice machine +$79 (ice not included)</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Shaved ice syrups - up to 45 servings" data-price="20" data-requires="addon_shavedice" onchange="calcEstimate()" disabled> 🥤 Syrups (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="We set up" data-price="40" onchange="calcEstimate()"> 🛠️ We set up +$40</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Extra referee hour" data-price="40" onchange="calcEstimate()"> ⏱️ Extra referee hour +$40</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Photo Booth" data-price="375" onchange="calcEstimate()"> 📸 Photo Booth +$375</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Flower Backdrop" data-price="225" onchange="calcEstimate()"> 🌸 Flower Backdrop +$225</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Water Battles" data-price="225" onchange="calcEstimate()"> 💦 Water Battles +$225</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Yard Games" data-price="89" onchange="calcEstimate()"> 🎲 Yard Games +$89</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Soft Play" data-price="295" onchange="calcEstimate()"> 🧸 Soft Play +$295</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="White Bounce House" data-price="255" onchange="calcEstimate()"> 🏰 White Bounce House +$255</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Movie Night" data-price="375" onchange="calcEstimate()"> 🎬 Movie Night $375 (evenings only)</label>
+        <label class="chk"><input type="checkbox" id="addon_popcorn" name="addons" class="addon-c" value="Snack Bar" data-price="69" onchange="calcEstimate()"> Popcorn machine +$69</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Popcorn supplies - up to 45 servings" data-price="20" data-requires="addon_popcorn" onchange="calcEstimate()" disabled> Corn + oil (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" id="addon_cottoncandy" name="addons" class="addon-c" value="Cotton Candy" data-price="79" onchange="calcEstimate()"> Cotton Candy machine +$79</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Cotton candy supplies - up to 45 servings" data-price="20" data-requires="addon_cottoncandy" onchange="calcEstimate()" disabled> Sugar + paper tubes (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" id="addon_shavedice" name="addons" class="addon-c" value="Shaved Ice" data-price="79" onchange="calcEstimate()"> Shaved Ice machine +$79 (ice not included)</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Shaved ice syrups - up to 45 servings" data-price="20" data-requires="addon_shavedice" onchange="calcEstimate()" disabled> Syrups (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="We set up" data-price="40" onchange="calcEstimate()"> We set up +$40</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Extra referee hour" data-price="40" onchange="calcEstimate()"> Extra referee hour +$40</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Photo Booth" data-price="375" onchange="calcEstimate()"> Photo Booth +$375</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Flower Backdrop" data-price="225" onchange="calcEstimate()"> Flower Backdrop +$225</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Water Battles" data-price="225" onchange="calcEstimate()"> Water Battles +$225</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Yard Games" data-price="89" onchange="calcEstimate()"> Yard Games +$89</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Soft Play" data-price="295" onchange="calcEstimate()"> Soft Play +$295</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="White Bounce House" data-price="255" onchange="calcEstimate()"> White Bounce House +$255</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Movie Night" data-price="375" onchange="calcEstimate()"> Movie Night $375 (evenings only)</label>
         </div>
 
         <label class="f" style="margin-top:14px">Anything else? (birthday kid's age, theme, questions)</label>
@@ -708,40 +755,46 @@
         </div>
 
         <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;line-height:1.5;color:#4a4356;text-align:left;cursor:pointer">
-          <input type="checkbox" id="f_consent" name="consent" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:#ff5a5f">
+          <input type="checkbox" id="f_consent" name="consent" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:#d6363c">
           <span><strong>Optional - text me updates.</strong> Yes, I'd like to receive booking-related <strong>text messages</strong> from The Party Porch (confirmations, deposit &amp; payment links, and reminders) at the number I provide. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt out, HELP for help. This is completely optional - leave it unchecked and we'll simply reach you by email or phone call instead. SMS consent is not required to book and is not a condition of purchase.</span>
         </label>
         <div class="form-note" style="margin-top:8px">By submitting this request you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</div>
 
-        <button class="btn big" type="submit" style="width:100%;margin-top:14px">📩 Send My Booking Request</button>
+        <button class="btn big" type="submit" style="width:100%;margin-top:14px">Send my booking request</button>
         <div class="form-note">We'll reply within a few hours to confirm your date. No payment is taken here.</div>
-        <div class="form-note">Prefer to talk? Call or text us at <a href="tel:+13466807603" style="font-weight:700;color:#ff5a5f">(346) 680-7603</a> or email <a href="mailto:yourpartyporch@gmail.com" style="font-weight:700;color:#ff5a5f">yourpartyporch@gmail.com</a>.</div>
+        <div class="form-note">Prefer to talk? Call or text us at <a href="tel:+13466807603" style="font-weight:700;color:#c9363b">(346) 680-7603</a> or email <a href="mailto:yourpartyporch@gmail.com" style="font-weight:700;color:#c9363b">yourpartyporch@gmail.com</a>.</div>
       </form>
     </div>
   </div>
 </section>
 
+
 <section class="areas" id="areas">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker" style="color:var(--gold)">Where we go</div>
       <h2>Party rentals across the Houston area</h2>
       <p>We bring Nerf battles, snack machines, photo booths, backdrops, yard games and more to your door all across the Houston metro. Free delivery within 12 miles of ZIP 77018; otherwise a $2/mile delivery fee applies.</p>
     </div>
-    <div class="area-list">
-      <a href="areas/oak-forest.html">Oak Forest</a><a href="areas/garden-oaks.html">Garden Oaks</a><a href="areas/heights.html">Houston Heights</a><a href="areas/spring-branch.html">Spring Branch</a><a href="areas/memorial.html">Memorial</a><a href="areas/river-oaks.html">River Oaks</a><a href="areas/west-university.html">West University</a><a href="areas/tanglewood.html">Tanglewood</a><a href="areas/jersey-village.html">Jersey Village</a>
-      <a class="far" href="areas/houston.html">Houston</a><a class="far" href="areas/katy.html">Katy</a><a class="far" href="areas/sugar-land.html">Sugar Land</a><a class="far" href="areas/the-woodlands.html">The Woodlands</a>
-      <a class="far" href="areas/pearland.html">Pearland</a><a class="far" href="areas/cypress.html">Cypress</a><a class="far" href="areas/spring.html">Spring</a><a class="far" href="areas/humble.html">Humble</a>
-      <a class="far" href="areas/kingwood.html">Kingwood</a><a class="far" href="areas/tomball.html">Tomball</a><a class="far" href="areas/friendswood.html">Friendswood</a><a class="far" href="areas/league-city.html">League City</a>
-      <a class="far" href="areas/missouri-city.html">Missouri City</a><a class="far" href="areas/richmond.html">Richmond</a><a class="far" href="areas/fulshear.html">Fulshear</a>
+    <div class="area-cols">
+      <div>
+        <h3>Near our Oak Forest home base</h3>
+        <ul class="area-list">
+          <li><a href="areas/oak-forest.html">Oak Forest</a></li><li><a href="areas/garden-oaks.html">Garden Oaks</a></li><li><a href="areas/heights.html">Houston Heights</a></li><li><a href="areas/spring-branch.html">Spring Branch</a></li><li><a href="areas/memorial.html">Memorial</a></li><li><a href="areas/river-oaks.html">River Oaks</a></li><li><a href="areas/west-university.html">West University</a></li><li><a href="areas/tanglewood.html">Tanglewood</a></li><li><a href="areas/jersey-village.html">Jersey Village</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Across Greater Houston</h3>
+        <ul class="area-list">
+          <li><a href="areas/houston.html">Houston</a></li><li><a href="areas/katy.html">Katy</a></li><li><a href="areas/sugar-land.html">Sugar Land</a></li><li><a href="areas/the-woodlands.html">The Woodlands</a></li><li><a href="areas/pearland.html">Pearland</a></li><li><a href="areas/cypress.html">Cypress</a></li><li><a href="areas/spring.html">Spring</a></li><li><a href="areas/humble.html">Humble</a></li><li><a href="areas/kingwood.html">Kingwood</a></li><li><a href="areas/tomball.html">Tomball</a></li><li><a href="areas/friendswood.html">Friendswood</a></li><li><a href="areas/league-city.html">League City</a></li><li><a href="areas/missouri-city.html">Missouri City</a></li><li><a href="areas/richmond.html">Richmond</a></li><li><a href="areas/fulshear.html">Fulshear</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section class="alt-bg">
+  <div class="wrap faq">
     <div class="section-head">
-      <div class="kicker">Good to know</div>
       <h2>Party rental FAQ</h2>
     </div>
     <details open><summary>What experiences and rentals do you offer?</summary><p>We bring <strong>Nerf parties</strong> and event rentals to the Houston area. Everything is available to book: <strong>Nerf Battles</strong>, <strong>Movie Night</strong> (projector + 15ft screen, evenings only), snack machines (popcorn, cotton candy, shaved ice), <strong>Photo Booth, Flower Backdrop, Water Battles, Yard Games, Soft Play</strong> and <strong>White Bounce Houses</strong>. Mix any of them into one <strong>Custom Package</strong>.</p></details>
@@ -764,28 +817,29 @@
   </div>
 </section>
 
+
 <section class="follow">
   <div class="wrap">
-    <div class="kicker" style="color:var(--coral-d)">Follow the fun</div>
     <h2>See real Houston parties on our feed</h2>
-    <p style="color:var(--muted);max-width:520px;margin:6px auto 0">Tag us in your party pics and follow along for game ideas, behind-the-scenes and booking drops.</p>
+    <p>Tag us in your party pics and follow along for game ideas, behind-the-scenes and booking drops.</p>
     <div class="handles">
-      <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">📸 @yourpartyporch</a>
-      <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">🎵 @yourpartyporch</a>
+      <a class="text-link" href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">Instagram @yourpartyporch</a>
+      <a class="text-link" href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">TikTok @yourpartyporch</a>
     </div>
   </div>
 </section>
+</main>
 
 <nav class="mbar" aria-label="Quick actions">
-  <a class="btn" href="#book">📅 Book a party</a>
-  <a class="btn alt" href="sms:+13466807603">💬 Text us</a>
+  <a class="btn" href="#book">Book a party</a>
+  <a class="btn alt" href="sms:+13466807603">Text us</a>
 </nav>
 
 <footer>
-  <div class="brand"><span class="dot">🎉</span> The Party Porch</div>
+  <div class="brand">The Party Porch</div>
   <p>Nerf parties &amp; event rentals - Houston, TX and surrounding areas</p>
-  <div class="socials">📸 <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a> &nbsp;·&nbsp; 🎵 <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a></div>
-  <p class="footContact">📞 <a href="tel:+13466807603">(346) 680-7603</a> &nbsp;·&nbsp; ✉️ <a href="mailto:yourpartyporch@gmail.com">yourpartyporch@gmail.com</a></p>
+  <div class="socials">Instagram <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a> &nbsp;·&nbsp; TikTok <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a></div>
+  <p class="footContact"><a href="tel:+13466807603">(346) 680-7603</a> &nbsp;·&nbsp; <a href="mailto:yourpartyporch@gmail.com">yourpartyporch@gmail.com</a></p>
   <p><a href="#book">Book a party</a> &nbsp;·&nbsp; <a id="footEmail" href="#">Email us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Conditions</a></p>
   <small>yourpartyporch.com · © <span id="yr"></span> The Party Porch. All rights reserved. · Serving Houston, Katy, Sugar Land, The Woodlands, Pearland &amp; beyond.</small>
 </footer>
@@ -859,7 +913,7 @@ var REF = {12:100, 18:100, 24:200};
 
 /* What each rental type needs from the form */
 var RENTALS = {
-  "Nerf Battles":        {players:true, note:"🎯 Rental-only: overnight with next-day pickup. Refereed: we set up, run two hours of games, then tear down and remove the gear. Provide a hose with water and an outlet for referee setup."},
+  "Nerf Battles":        {players:true, note:"Rental-only: overnight with next-day pickup. Refereed: we set up, run two hours of games, then tear down and remove the gear. Provide a hose with water and an outlet for referee setup."},
   "Snack Bar":           {players:false, note:"Pick your machine(s) below. Optional $20 supply packs provide up to 45 servings per machine; ice is not included."},
   "Photo Booth":         {players:false, base:375},
   "Flower Backdrop":     {players:false, base:225},
@@ -867,7 +921,7 @@ var RENTALS = {
   "Yard Games":          {players:false, base:89},
   "Soft Play":           {players:false, base:295},
   "White Bounce Houses": {players:false, base:255},
-  "Movie Night":         {players:false, base:375, note:"🎬 Evenings / after dark only - you supply the movie or streaming device."},
+  "Movie Night":         {players:false, base:375, note:"Evenings / after dark only - you supply the movie or streaming device."},
   "Custom Package":      {players:false, custom:true, note:"Tell us what you'd like to combine in the notes below and we'll build a custom quote."}
 };
 
@@ -1004,7 +1058,7 @@ function renderShop(){
     }
     html += '<div class="prod">' +
       (c.soon ? '<span class="soon-tag">Coming soon</span>' : '') +
-      '<span class="pe">'+c.emoji+'</span>' +
+      
       '<h3>'+c.name+'</h3>' +
       '<div class="pnote">'+(c.note||'')+'</div>' +
       '<div class="pprice">$'+c.price+'</div>' + btn +
@@ -1027,7 +1081,7 @@ function renderCart(){
     else {
       body.innerHTML = items.map(function(k){
         var c = CATALOG[k]||{name:k,price:0};
-        return '<div class="cart-line"><div><div class="cl-name">'+c.emoji+' '+c.name+(c.soon?' <span style="color:var(--muted);font-weight:400">(soon)</span>':'')+'</div><div class="cl-sub">$'+c.price+'</div></div><button class="cl-rm" type="button" onclick="cartRemove(\''+k+'\')">Remove</button></div>';
+        return '<div class="cart-line"><div><div class="cl-name">'+c.name+(c.soon?' <span style="color:var(--muted);font-weight:400">(soon)</span>':'')+'</div><div class="cl-sub">$'+c.price+'</div></div><button class="cl-rm" type="button" onclick="cartRemove(\''+k+'\')">Remove</button></div>';
       }).join("");
     }
   }
@@ -1042,7 +1096,7 @@ function renderCart(){
       ob.style.display = "";
       document.getElementById('orderLines').innerHTML = items.map(function(k){
         var c = CATALOG[k]||{name:k,price:0};
-        return '<div class="ob-line"><span>'+c.emoji+' '+c.name+'</span><span>$'+c.price+'</span></div>';
+        return '<div class="ob-line"><span>'+c.name+'</span><span>$'+c.price+'</span></div>';
       }).join("");
       document.getElementById('orderTotal').textContent = "$"+tot;
     }
@@ -1288,7 +1342,7 @@ function setBookingSubmitting(active){
   bookingSubmitting = active;
   var button = document.querySelector('#bookForm button[type="submit"]');
   button.disabled = active;
-  button.textContent = active ? "Preparing your request..." : "📩 Send My Booking Request";
+  button.textContent = active ? "Preparing your request..." : "Send my booking request";
 }
 
 function submitBooking(e){
@@ -1371,7 +1425,7 @@ function afterBooked(s){
     }
     if(result.ok && result.url){
       var due = new Date(result.due * 1000).toLocaleString('en-US', {timeZone:'America/Chicago'});
-      alert("🎉 Booking received! Your date is held until " + due + " Houston time. Pay the 50% deposit by then to confirm it. Opening your invoice now.");
+      alert("Booking received! Your date is held until " + due + " Houston time. Pay the 50% deposit by then to confirm it. Opening your invoice now.");
       window.location.href = result.url;
     } else {
       console.error("Deposit invoice unavailable:", result.error);
@@ -1569,4 +1623,3 @@ function enc(t){ return encodeURIComponent(t || "-"); }
 <!-- Porchy, the virtual assistant (Better Monday Front Desk Hub). -->
 <script src="https://front-desk-party-porch.thilyesharrer.workers.dev/widget.js" data-side="left" data-color="#12263a" data-mobile-bottom="86" defer></script>
 </body>
-</html>
