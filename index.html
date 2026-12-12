@@ -179,13 +179,15 @@
   .intro p{color:var(--muted);max-width:62ch;margin:0}
   .facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
   .facts li{display:flex;gap:12px;align-items:baseline;font-weight:600;color:var(--navy)}
+  .facts li:has(.emo):before{display:none}
+  .facts li .emo{font-size:1.3rem}
   .facts li:before{content:"";flex:0 0 8px;height:8px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
 
   /* What's included, with real photos */
   .included{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
   .incl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
   .incl li{display:flex;gap:12px;align-items:baseline;font-weight:600}
-  .incl li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--coral-d);transform:translateY(-2px)}
+  .incl li:before{content:"✅";font-size:1rem}
   .mosaic{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;height:500px}
   .mosaic figure{margin:0;border-radius:var(--card-radius);overflow:hidden;background:var(--line)}
   .mosaic img{width:100%;height:100%;object-fit:cover}
@@ -207,17 +209,16 @@
     text-decoration:none;color:inherit;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
   .exp-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .exp-top .ico{width:32px;height:32px;flex:0 0 32px;color:var(--coral-d)}
-  .exp{border:0}
-  .exp:nth-child(3n+1){background:var(--coral-soft)}
-  .exp:nth-child(3n+2){background:var(--gold-soft)}
-  .exp:nth-child(3n+2) .ico{color:#9a5b00}
-  .exp:nth-child(3n){background:#e4eef8}
-  .exp:nth-child(3n) .ico{color:var(--navy2)}
-  .exp p{color:#4a5866}
+  .exp{border:0;color:#fff;box-shadow:0 10px 26px rgba(18,38,58,.16);min-height:220px}
+  .exp h3{color:#fff}
+  .exp p{color:rgba(255,255,255,.94)}
+  .exp .meta{color:#fff;opacity:.9}
+  .exp .go{color:#fff}
   .exp-top h3{margin:0}
-  .exp p{color:var(--muted);font-size:.98rem;margin:0 0 14px;flex:1}
-  .exp .meta{font-size:.85rem;font-weight:600;color:var(--coral-text);flex:0;margin:-2px 0 10px}
+  .exp p{color:rgba(255,255,255,.94);font-size:.98rem;margin:0 0 14px;flex:1}
+  .exp .meta{font-size:.8rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.04em;flex:0;margin:-2px 0 10px}
   .go{font-weight:700;color:var(--coral-text);font-size:.95rem}
+  .exp .go{color:#fff;text-decoration:underline;text-underline-offset:3px}
   @media (hover:hover){
     .exp:hover,.exp-feature:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,38,58,.10)}
     .exp-feature:hover .ph img{transform:scale(1.02)}
@@ -231,7 +232,12 @@
   .addon .emo{font-size:1.1rem}
   /* Why us */
   .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .benefit{padding:4px 0}
+  .benefit{padding:26px 22px;border-radius:var(--card-radius)}
+  .benefit:nth-child(1){background:var(--coral-soft)}
+  .benefit:nth-child(2){background:#e4eef8}
+  .benefit:nth-child(3){background:var(--gold-soft)}
+  .benefit:nth-child(4){background:#e3f5ea}
+  .benefit p{color:#4a5866!important}
   .benefit .ico{display:block;width:40px;height:40px;color:var(--coral-d);margin-bottom:14px}
   .benefit .ico svg{width:30px;height:30px}
   .benefit h3{font-size:1.08rem;margin:0 0 6px}
@@ -239,12 +245,18 @@
 
   /* How it works: a real sequence, so it is numbered */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
-  .step{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:28px}
+  .step{border-radius:var(--card-radius);padding:28px;color:#fff}
+  .step:nth-child(1){background:var(--coral-d)}
+  .step:nth-child(2){background:#0077b6}
+  .step:nth-child(3){background:#7a5cff}
+  .step h3{color:#fff!important}
+  .step p{color:rgba(255,255,255,.92)!important}
   .step .num{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:16px}
   .step h3{font-size:1.12rem}
   .step p{color:var(--muted);margin:0;font-size:.97rem}
 
   .sunny{background:var(--gold-soft)}
+  .pinky{background:var(--coral-soft)}
   .sunny .perfect li{border-bottom-color:rgba(18,38,58,.12)}
   .sunny .perfect li:before{background:var(--coral-d)}
   /* Perfect for: a plain list, no tiles */
@@ -311,7 +323,7 @@
   details p{color:var(--muted);padding-bottom:16px;margin:0;max-width:68ch}
   .faq{max-width:740px;margin:0 auto}
 
-  .follow{background:#fff;text-align:center;border-top:1px solid var(--line)}
+  .follow{background:var(--gold-soft);text-align:center}
   .follow p{color:var(--muted);max-width:520px;margin:6px auto 0}
   .follow .handles{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
@@ -438,7 +450,7 @@
 </svg>
 
 <div class="paid-banner" id="paidBanner" role="status">
-  Payment received. Your deposit is in and your date is reserved. We'll be in touch shortly to finalize the details.
+  🎉 Payment received - your deposit is in and your date is reserved! We'll be in touch shortly to finalize the details.
   <button class="pb-x" type="button" aria-label="Dismiss" onclick="document.getElementById('paidBanner').classList.remove('show')">&times;</button>
 </div>
 
@@ -446,7 +458,7 @@
   <div class="nav">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="The Party Porch - Events Rental Company" width="66" height="58"></a>
     <div style="display:flex;gap:10px;align-items:center">
-      <button class="btn" id="navCartBtn" type="button" onclick="openCart()" style="cursor:pointer">Cart <span id="navCount">(0)</span></button>
+      <button class="btn" id="navCartBtn" type="button" onclick="openCart()" style="cursor:pointer">🛒 Cart <span id="navCount">(0)</span></button>
       <a class="btn" href="#book">Book a party</a>
     </div>
   </div>
@@ -456,17 +468,17 @@
 <div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Your cart">
   <div class="cart-head">
-    <h3>Your party cart</h3>
+    <h3>🛒 Your party cart</h3>
     <button class="cart-x" type="button" onclick="closeCart()" aria-label="Close">×</button>
   </div>
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot">
     <div class="row"><span>Subtotal</span><span id="cartTotal">$0</span></div>
     <div class="form-note" style="margin:0 0 10px">Delivery, taxes &amp; options confirmed at booking. A 50% deposit reserves your date.</div>
-    <button class="btn big" type="button" onclick="cartCheckout()">Reserve my date</button>
+    <button class="btn big" type="button" onclick="cartCheckout()">Reserve my date →</button>
   </div>
 </aside>
-<button class="cart-fab" id="cartFab" type="button" onclick="openCart()" style="display:none">Cart <span class="cc" id="fabCount">0</span></button>
+<button class="cart-fab" id="cartFab" type="button" onclick="openCart()" style="display:none">🛒 Cart <span class="cc" id="fabCount">0</span></button>
 
 <a id="top"></a>
 <main id="main">
@@ -476,7 +488,7 @@
   </div>
   <div class="wrap hero-copy">
     <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
-    <a class="btn big" href="#book">Book a party</a>
+    <a class="btn big" href="#book">🎉 Book a party</a>
   </div>
 </section>
 
@@ -487,14 +499,14 @@
       <p>The Party Porch brings Nerf parties to Greater Houston from our home base in Oak Forest. Choose an overnight rental or a refereed party with setup, two hours of games, and teardown with equipment removal afterward.</p>
     </div>
     <ul class="facts">
-      <li>Delivered and picked up</li>
-      <li>Serving Greater Houston, Katy, Sugar Land, The Woodlands and beyond</li>
-      <li>Easy online booking</li>
+      <li><span class="emo" aria-hidden="true">🚚</span>Delivered and picked up</li>
+      <li><span class="emo" aria-hidden="true">📍</span>Serving Greater Houston, Katy, Sugar Land, The Woodlands and beyond</li>
+      <li><span class="emo" aria-hidden="true">📆</span>Easy online booking</li>
     </ul>
   </div>
 </section>
 
-<section>
+<section class="pinky">
   <div class="wrap included">
     <div>
       <h2>Everything for an epic Nerf battle</h2>
@@ -530,48 +542,48 @@
       </div>
     </a>
     <div class="exp-grid">
-      <a class="exp" href="experiences/snack-bar.html">
+      <a class="exp" href="experiences/snack-bar.html" style="background:linear-gradient(150deg,#e04347,#ffb703)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🍿</span><h3>Snack Bar</h3></div>
         <p class="meta">Add-on</p>
         <p>Popcorn, cotton candy &amp; shaved ice machines. Add a $20 supply pack for up to 45 servings.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/water-battles.html">
+      <a class="exp" href="experiences/water-battles.html" style="background:linear-gradient(150deg,#00b4d8,#0077b6)">
         <div class="exp-top"><span class="emo" aria-hidden="true">💦</span><h3>Water Battles</h3></div>
         <p>Beat the Houston heat with a splashy summer showdown for all ages.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/photo-booth.html">
+      <a class="exp" href="experiences/photo-booth.html" style="background:linear-gradient(150deg,#7a5cff,#b06ab3)">
         <div class="exp-top"><span class="emo" aria-hidden="true">📸</span><h3>Photo Booth</h3></div>
         <p>Props, prints &amp; instant memories, a hit with kids and parents alike.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/flower-backdrop.html">
+      <a class="exp" href="experiences/flower-backdrop.html" style="background:linear-gradient(150deg,#ff7eb3,#ff5a5f)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🌸</span><h3>Flower Backdrop</h3></div>
         <p>A gorgeous floral wall for photos, dessert tables &amp; that perfect party moment.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/yard-games.html">
+      <a class="exp" href="experiences/yard-games.html" style="background:linear-gradient(150deg,#16a34a,#e0a100)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🎲</span><h3>Yard Games</h3></div>
         <p>Giant Connect Four, Jenga, cornhole &amp; more. Laid-back fun for all ages.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/soft-play.html">
+      <a class="exp" href="experiences/soft-play.html" style="background:linear-gradient(150deg,#f4a300,#ff7eb3)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🧸</span><h3>Soft Play</h3></div>
         <p>Safe, padded play sets for toddlers &amp; little ones. Perfect for first birthdays and indoor fun.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/white-bounce-houses.html">
+      <a class="exp" href="experiences/white-bounce-houses.html" style="background:linear-gradient(150deg,#7f93b8,#56688f)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🏰</span><h3>White Bounce Houses</h3></div>
         <p>Clean, modern white bounce houses that match any theme and photograph beautifully.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/movie-night.html">
+      <a class="exp" href="experiences/movie-night.html" style="background:linear-gradient(150deg,#1e143c,#7a5cff)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🎬</span><h3>Movie Night</h3></div>
         <p>Projector + 15ft screen for an outdoor movie under the stars. Evenings / after dark only.</p>
         <span class="go">Learn more</span>
       </a>
-      <a class="exp" href="experiences/custom-packages.html">
+      <a class="exp" href="experiences/custom-packages.html" style="background:linear-gradient(150deg,#1b3652,#12263a)">
         <div class="exp-top"><span class="emo" aria-hidden="true">🎉</span><h3>Custom Packages</h3></div>
         <p class="meta">Bundle &amp; save</p>
         <p>Mix experiences into one unforgettable event. Big group? We'll build a custom quote.</p>
@@ -677,23 +689,23 @@
     <div class="form-card">
       <form id="bookForm" onsubmit="return submitBooking(event)">
         <div class="order-box" id="orderBox" style="display:none">
-          <h4>Your cart</h4>
+          <h4>🛒 Your cart</h4>
           <div id="orderLines"></div>
           <div class="ob-line ob-total"><span>Subtotal</span><span id="orderTotal">$0</span></div>
           <div class="form-note" style="margin-top:8px">Add or remove items in the <a href="#" onclick="openCart();return false">cart</a> or the catalog above.</div>
         </div>
         <label class="f">What would you like to rent? <span class="req">*</span></label>
         <select id="f_rental" name="rental" onchange="onRentalChange()">
-          <option value="Nerf Battles">Nerf Battles</option>
-          <option value="Snack Bar">Snack Bar - popcorn / cotton candy / shaved ice</option>
-          <option value="Photo Booth">Photo Booth</option>
-          <option value="Flower Backdrop">Flower Backdrop</option>
-          <option value="Water Battles">Water Battles</option>
-          <option value="Yard Games">Yard Games</option>
-          <option value="Soft Play">Soft Play</option>
-          <option value="White Bounce Houses">White Bounce Houses</option>
-          <option value="Movie Night">Movie Night - projector + 15ft screen (evenings only)</option>
-          <option value="Custom Package">Custom Package - mix &amp; match</option>
+          <option value="Nerf Battles">🎯 Nerf Battles</option>
+          <option value="Snack Bar">🍿 Snack Bar - popcorn / cotton candy / shaved ice</option>
+          <option value="Photo Booth">📸 Photo Booth</option>
+          <option value="Flower Backdrop">🌸 Flower Backdrop</option>
+          <option value="Water Battles">💦 Water Battles</option>
+          <option value="Yard Games">🎲 Yard Games</option>
+          <option value="Soft Play">🧸 Soft Play</option>
+          <option value="White Bounce Houses">🏰 White Bounce Houses</option>
+          <option value="Movie Night">🎬 Movie Night - projector + 15ft screen (evenings only)</option>
+          <option value="Custom Package">🎉 Custom Package - mix &amp; match</option>
         </select>
         <div id="rentalNote" class="form-note" style="margin:4px 0 14px"></div>
         <div class="grid2">
@@ -735,21 +747,21 @@
 
         <label class="f">Add more to your party (optional)</label>
         <div class="checks">
-        <label class="chk"><input type="checkbox" id="addon_popcorn" name="addons" class="addon-c" value="Snack Bar" data-price="69" onchange="calcEstimate()"> Popcorn machine +$69</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Popcorn supplies - up to 45 servings" data-price="20" data-requires="addon_popcorn" onchange="calcEstimate()" disabled> Corn + oil (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" id="addon_cottoncandy" name="addons" class="addon-c" value="Cotton Candy" data-price="79" onchange="calcEstimate()"> Cotton Candy machine +$79</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Cotton candy supplies - up to 45 servings" data-price="20" data-requires="addon_cottoncandy" onchange="calcEstimate()" disabled> Sugar + paper tubes (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" id="addon_shavedice" name="addons" class="addon-c" value="Shaved Ice" data-price="79" onchange="calcEstimate()"> Shaved Ice machine +$79 (ice not included)</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Shaved ice syrups - up to 45 servings" data-price="20" data-requires="addon_shavedice" onchange="calcEstimate()" disabled> Syrups (up to 45 servings) +$20</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="We set up" data-price="40" onchange="calcEstimate()"> We set up +$40</label>
-        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Extra referee hour" data-price="40" onchange="calcEstimate()"> Extra referee hour +$40</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Photo Booth" data-price="375" onchange="calcEstimate()"> Photo Booth +$375</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Flower Backdrop" data-price="225" onchange="calcEstimate()"> Flower Backdrop +$225</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Water Battles" data-price="225" onchange="calcEstimate()"> Water Battles +$225</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Yard Games" data-price="89" onchange="calcEstimate()"> Yard Games +$89</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Soft Play" data-price="295" onchange="calcEstimate()"> Soft Play +$295</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="White Bounce House" data-price="255" onchange="calcEstimate()"> White Bounce House +$255</label>
-          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Movie Night" data-price="375" onchange="calcEstimate()"> Movie Night $375 (evenings only)</label>
+        <label class="chk"><input type="checkbox" id="addon_popcorn" name="addons" class="addon-c" value="Snack Bar" data-price="69" onchange="calcEstimate()"> 🍿 Popcorn machine +$69</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Popcorn supplies - up to 45 servings" data-price="20" data-requires="addon_popcorn" onchange="calcEstimate()" disabled> 🌽 Corn + oil (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" id="addon_cottoncandy" name="addons" class="addon-c" value="Cotton Candy" data-price="79" onchange="calcEstimate()"> 🍭 Cotton Candy machine +$79</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Cotton candy supplies - up to 45 servings" data-price="20" data-requires="addon_cottoncandy" onchange="calcEstimate()" disabled> 🍬 Sugar + paper tubes (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" id="addon_shavedice" name="addons" class="addon-c" value="Shaved Ice" data-price="79" onchange="calcEstimate()"> 🍧 Shaved Ice machine +$79 (ice not included)</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Shaved ice syrups - up to 45 servings" data-price="20" data-requires="addon_shavedice" onchange="calcEstimate()" disabled> 🥤 Syrups (up to 45 servings) +$20</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="We set up" data-price="40" onchange="calcEstimate()"> 🛠️ We set up +$40</label>
+        <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Extra referee hour" data-price="40" onchange="calcEstimate()"> ⏱️ Extra referee hour +$40</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Photo Booth" data-price="375" onchange="calcEstimate()"> 📸 Photo Booth +$375</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Flower Backdrop" data-price="225" onchange="calcEstimate()"> 🌸 Flower Backdrop +$225</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Water Battles" data-price="225" onchange="calcEstimate()"> 💦 Water Battles +$225</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Yard Games" data-price="89" onchange="calcEstimate()"> 🎲 Yard Games +$89</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Soft Play" data-price="295" onchange="calcEstimate()"> 🧸 Soft Play +$295</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="White Bounce House" data-price="255" onchange="calcEstimate()"> 🏰 White Bounce House +$255</label>
+          <label class="chk"><input type="checkbox" name="addons" class="addon-c" value="Movie Night" data-price="375" onchange="calcEstimate()"> 🎬 Movie Night $375 (evenings only)</label>
         </div>
 
         <label class="f" style="margin-top:14px">Anything else? (birthday kid's age, theme, questions)</label>
@@ -779,14 +791,14 @@
         </div>
 
         <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;line-height:1.5;color:#4a4356;text-align:left;cursor:pointer">
-          <input type="checkbox" id="f_consent" name="consent" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:#d6363c">
+          <input type="checkbox" id="f_consent" name="consent" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:#ff5a5f">
           <span><strong>Optional - text me updates.</strong> Yes, I'd like to receive booking-related <strong>text messages</strong> from The Party Porch (confirmations, deposit &amp; payment links, and reminders) at the number I provide. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt out, HELP for help. This is completely optional - leave it unchecked and we'll simply reach you by email or phone call instead. SMS consent is not required to book and is not a condition of purchase.</span>
         </label>
         <div class="form-note" style="margin-top:8px">By submitting this request you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</div>
 
-        <button class="btn big" type="submit" style="width:100%;margin-top:14px">Send my booking request</button>
+        <button class="btn big" type="submit" style="width:100%;margin-top:14px">📩 Send My Booking Request</button>
         <div class="form-note">We'll reply within a few hours to confirm your date. No payment is taken here.</div>
-        <div class="form-note">Prefer to talk? Call or text us at <a href="tel:+13466807603" style="font-weight:700;color:#c9363b">(346) 680-7603</a> or email <a href="mailto:yourpartyporch@gmail.com" style="font-weight:700;color:#c9363b">yourpartyporch@gmail.com</a>.</div>
+        <div class="form-note">Prefer to talk? Call or text us at <a href="tel:+13466807603" style="font-weight:700;color:#ff5a5f">(346) 680-7603</a> or email <a href="mailto:yourpartyporch@gmail.com" style="font-weight:700;color:#ff5a5f">yourpartyporch@gmail.com</a>.</div>
       </form>
     </div>
   </div>
@@ -847,23 +859,23 @@
     <h2>See real Houston parties on our feed</h2>
     <p>Tag us in your party pics and follow along for game ideas, behind-the-scenes and booking drops.</p>
     <div class="handles">
-      <a class="text-link" href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">Instagram @yourpartyporch</a>
-      <a class="text-link" href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">TikTok @yourpartyporch</a>
+      <a class="text-link" href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">📸 @yourpartyporch</a>
+      <a class="text-link" href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">🎵 @yourpartyporch</a>
     </div>
   </div>
 </section>
 </main>
 
 <nav class="mbar" aria-label="Quick actions">
-  <a class="btn" href="#book">Book a party</a>
-  <a class="btn alt" href="sms:+13466807603">Text us</a>
+  <a class="btn" href="#book">📅 Book a party</a>
+  <a class="btn alt" href="sms:+13466807603">💬 Text us</a>
 </nav>
 
 <footer>
-  <div class="brand">The Party Porch</div>
+  <div class="brand"><span class="dot">🎉</span> The Party Porch</div>
   <p>Nerf parties &amp; event rentals - Houston, TX and surrounding areas</p>
-  <div class="socials">Instagram <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a> &nbsp;·&nbsp; TikTok <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a></div>
-  <p class="footContact"><a href="tel:+13466807603">(346) 680-7603</a> &nbsp;·&nbsp; <a href="mailto:yourpartyporch@gmail.com">yourpartyporch@gmail.com</a></p>
+  <div class="socials">📸 <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a> &nbsp;·&nbsp; 🎵 <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a></div>
+  <p class="footContact">📞 <a href="tel:+13466807603">(346) 680-7603</a> &nbsp;·&nbsp; ✉️ <a href="mailto:yourpartyporch@gmail.com">yourpartyporch@gmail.com</a></p>
   <p><a href="#book">Book a party</a> &nbsp;·&nbsp; <a id="footEmail" href="#">Email us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Conditions</a></p>
   <small>yourpartyporch.com · © <span id="yr"></span> The Party Porch. All rights reserved. · Serving Houston, Katy, Sugar Land, The Woodlands, Pearland &amp; beyond.</small>
 </footer>
@@ -937,7 +949,7 @@ var REF = {12:100, 18:100, 24:200};
 
 /* What each rental type needs from the form */
 var RENTALS = {
-  "Nerf Battles":        {players:true, note:"Rental-only: overnight with next-day pickup. Refereed: we set up, run two hours of games, then tear down and remove the gear. Provide a hose with water and an outlet for referee setup."},
+  "Nerf Battles":        {players:true, note:"🎯 Rental-only: overnight with next-day pickup. Refereed: we set up, run two hours of games, then tear down and remove the gear. Provide a hose with water and an outlet for referee setup."},
   "Snack Bar":           {players:false, note:"Pick your machine(s) below. Optional $20 supply packs provide up to 45 servings per machine; ice is not included."},
   "Photo Booth":         {players:false, base:375},
   "Flower Backdrop":     {players:false, base:225},
@@ -945,7 +957,7 @@ var RENTALS = {
   "Yard Games":          {players:false, base:89},
   "Soft Play":           {players:false, base:295},
   "White Bounce Houses": {players:false, base:255},
-  "Movie Night":         {players:false, base:375, note:"Evenings / after dark only - you supply the movie or streaming device."},
+  "Movie Night":         {players:false, base:375, note:"🎬 Evenings / after dark only - you supply the movie or streaming device."},
   "Custom Package":      {players:false, custom:true, note:"Tell us what you'd like to combine in the notes below and we'll build a custom quote."}
 };
 
@@ -1082,7 +1094,7 @@ function renderShop(){
     }
     html += '<div class="prod">' +
       (c.soon ? '<span class="soon-tag">Coming soon</span>' : '') +
-      
+      '<span class="pe">'+c.emoji+'</span>' +
       '<h3>'+c.name+'</h3>' +
       '<div class="pnote">'+(c.note||'')+'</div>' +
       '<div class="pprice">$'+c.price+'</div>' + btn +
@@ -1105,7 +1117,7 @@ function renderCart(){
     else {
       body.innerHTML = items.map(function(k){
         var c = CATALOG[k]||{name:k,price:0};
-        return '<div class="cart-line"><div><div class="cl-name">'+c.name+(c.soon?' <span style="color:var(--muted);font-weight:400">(soon)</span>':'')+'</div><div class="cl-sub">$'+c.price+'</div></div><button class="cl-rm" type="button" onclick="cartRemove(\''+k+'\')">Remove</button></div>';
+        return '<div class="cart-line"><div><div class="cl-name">'+c.emoji+' '+c.name+(c.soon?' <span style="color:var(--muted);font-weight:400">(soon)</span>':'')+'</div><div class="cl-sub">$'+c.price+'</div></div><button class="cl-rm" type="button" onclick="cartRemove(\''+k+'\')">Remove</button></div>';
       }).join("");
     }
   }
@@ -1120,7 +1132,7 @@ function renderCart(){
       ob.style.display = "";
       document.getElementById('orderLines').innerHTML = items.map(function(k){
         var c = CATALOG[k]||{name:k,price:0};
-        return '<div class="ob-line"><span>'+c.name+'</span><span>$'+c.price+'</span></div>';
+        return '<div class="ob-line"><span>'+c.emoji+' '+c.name+'</span><span>$'+c.price+'</span></div>';
       }).join("");
       document.getElementById('orderTotal').textContent = "$"+tot;
     }
@@ -1366,7 +1378,7 @@ function setBookingSubmitting(active){
   bookingSubmitting = active;
   var button = document.querySelector('#bookForm button[type="submit"]');
   button.disabled = active;
-  button.textContent = active ? "Preparing your request..." : "Send my booking request";
+  button.textContent = active ? "Preparing your request..." : "📩 Send My Booking Request";
 }
 
 function submitBooking(e){
@@ -1449,7 +1461,7 @@ function afterBooked(s){
     }
     if(result.ok && result.url){
       var due = new Date(result.due * 1000).toLocaleString('en-US', {timeZone:'America/Chicago'});
-      alert("Booking received! Your date is held until " + due + " Houston time. Pay the 50% deposit by then to confirm it. Opening your invoice now.");
+      alert("🎉 Booking received! Your date is held until " + due + " Houston time. Pay the 50% deposit by then to confirm it. Opening your invoice now.");
       window.location.href = result.url;
     } else {
       console.error("Deposit invoice unavailable:", result.error);
@@ -1647,3 +1659,4 @@ function enc(t){ return encodeURIComponent(t || "-"); }
 <!-- Porchy, the virtual assistant (Better Monday Front Desk Hub). -->
 <script src="https://front-desk-party-porch.thilyesharrer.workers.dev/widget.js" data-side="left" data-color="#12263a" data-mobile-bottom="86" defer></script>
 </body>
+</html>

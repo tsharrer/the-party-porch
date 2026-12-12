@@ -12,7 +12,7 @@ It has to feel like a party (owner, 2026-12-11: "it needs to feel like a party s
 Backyard party energy, kept tidy: a full-width real party photo, a round playful heading font,
 and the logo's coral, gold and navy used generously as color blocks. Parents should feel two
 things in the first second: "this looks fun" and "these people will show up on time".
-Fun comes from photos, color and type, never from emoji, glows or clutter.
+Fun comes from real photos, bold color, round type and colorful emoji. Organized, but never plain.
 
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
@@ -45,8 +45,11 @@ Party color blocks (tints of the logo colors) are allowed and wanted: experience
 coral tint `#FFE9E6`, gold tint `#FFF1CC` and sky tint `#E4EEF8`; the "More than just birthdays"
 section sits on gold tint; the featured Nerf card and the booking section are navy; the hero
 emphasis words and step numbers are gold. Gold text only on navy or photos (never on white).
-Coral is still the only button color. No gradient text, no colored glow shadows, no radial
-"party lights", no gradient section backgrounds (the hero photo scrim is the one gradient).
+Coral is still the only button color. Experience tiles are bright two-color gradients, each its own color (snack coral-to-gold, water
+aqua-to-blue, photo booth purple, flower pink, yard games green-to-gold, soft play gold-to-pink,
+bounce slate blue, movie night deep purple, custom packages navy), white text. Why-us cards use
+coral, sky, gold and mint tints; the 3 steps are solid coral, blue and purple. No gradient text,
+no colored glow shadows, no radial "party lights".
 
 ## 3. Typography Rules
 
@@ -85,9 +88,10 @@ Coral is still the only button color. No gradient text, no colored glow shadows,
   band with top and bottom rules (not a card inside the card).
 - **FAQ:** bordered `details` rows with a drawn chevron.
 - **Emoji (owner's choice, 2026-12-11, overrides the shared no-emoji rule for this brand):**
-  colorful emoji are Party Porch's icons on the experience cards, the "why families choose us"
-  row, the "perfect for" list and the add-on price list. Always `aria-hidden="true"`.
-  Never in buttons, form labels or options, headings of other sections, or the footer.
+  colorful emoji are part of the Party Porch look, everywhere they were before: buttons
+  ("🎉 Book a party", "📅 Book a party", "💬 Text us"), the cart, experience tiles, why-us cards,
+  "perfect for", add-on prices, the booking form options and add-ons, the footer, and the big
+  emoji above each experience and city page title. Decorative emoji next to text are `aria-hidden`.
 
 ## 5. Layout Principles
 
@@ -116,7 +120,7 @@ Do:
 - Lead with delivery and drop-off.
 
 Don't:
-- No emoji in buttons, form labels or options, or the footer (emoji live on cards and lists only).
+- Don't strip the emoji or the color to make it "cleaner"; the owner rejected the plain version (2026-12-11).
 - No pills, badges or chips. No kickers. No glows, gradient text or gradient section backgrounds.
 - No placeholder images shown as photos, and no "photos coming soon" notes on public pages.
 - No em dashes in copy. No AI buzzwords or exaggerated claims.
