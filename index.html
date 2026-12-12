@@ -223,6 +223,12 @@
     .exp-feature:hover .ph img{transform:scale(1.02)}
   }
 
+  .emo{font-size:1.6rem;line-height:1;flex:0 0 auto}
+  .exp-top .emo{font-size:2rem}
+  .emo.big{display:block;font-size:2.2rem;margin-bottom:12px}
+  .perfect li .emo{font-size:1.4rem}
+  .perfect li:has(.emo):before{display:none}
+  .addon .emo{font-size:1.1rem}
   /* Why us */
   .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .benefit{padding:4px 0}
@@ -518,55 +524,55 @@
     <a class="exp-feature" href="experiences/nerf-battles.html">
       <div class="ph"><img src="assets/gallery/nerf-battles-4.jpg" alt="Nerf blasters resting on inflatable battlefield obstacles" loading="lazy" decoding="async" width="1200" height="900"></div>
       <div class="bd">
-        <h3>Nerf Battles</h3>
+        <h3><span class="emo" aria-hidden="true">🎯</span> Nerf Battles</h3>
         <p>Overnight rental or a refereed party with setup, two hours of games, and teardown with equipment removal.</p>
         <span class="go">Learn more</span>
       </div>
     </a>
     <div class="exp-grid">
       <a class="exp" href="experiences/snack-bar.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-popcorn"/></svg><h3>Snack Bar</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🍿</span><h3>Snack Bar</h3></div>
         <p class="meta">Add-on</p>
         <p>Popcorn, cotton candy &amp; shaved ice machines. Add a $20 supply pack for up to 45 servings.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/water-battles.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg><h3>Water Battles</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">💦</span><h3>Water Battles</h3></div>
         <p>Beat the Houston heat with a splashy summer showdown for all ages.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/photo-booth.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><h3>Photo Booth</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">📸</span><h3>Photo Booth</h3></div>
         <p>Props, prints &amp; instant memories, a hit with kids and parents alike.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/flower-backdrop.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg><h3>Flower Backdrop</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🌸</span><h3>Flower Backdrop</h3></div>
         <p>A gorgeous floral wall for photos, dessert tables &amp; that perfect party moment.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/yard-games.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-dice"/></svg><h3>Yard Games</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🎲</span><h3>Yard Games</h3></div>
         <p>Giant Connect Four, Jenga, cornhole &amp; more. Laid-back fun for all ages.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/soft-play.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-blocks"/></svg><h3>Soft Play</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🧸</span><h3>Soft Play</h3></div>
         <p>Safe, padded play sets for toddlers &amp; little ones. Perfect for first birthdays and indoor fun.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/white-bounce-houses.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-castle"/></svg><h3>White Bounce Houses</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🏰</span><h3>White Bounce Houses</h3></div>
         <p>Clean, modern white bounce houses that match any theme and photograph beautifully.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/movie-night.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><h3>Movie Night</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🎬</span><h3>Movie Night</h3></div>
         <p>Projector + 15ft screen for an outdoor movie under the stars. Evenings / after dark only.</p>
         <span class="go">Learn more</span>
       </a>
       <a class="exp" href="experiences/custom-packages.html">
-        <div class="exp-top"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><h3>Custom Packages</h3></div>
+        <div class="exp-top"><span class="emo" aria-hidden="true">🎉</span><h3>Custom Packages</h3></div>
         <p class="meta">Bundle &amp; save</p>
         <p>Mix experiences into one unforgettable event. Big group? We'll build a custom quote.</p>
         <span class="go">Learn more</span>
@@ -582,10 +588,10 @@
       <p>We handle delivery and pickup so you can focus on the party.</p>
     </div>
     <div class="benefits">
-      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><h3>We come to you</h3><p>Rental-only bookings include delivery and next-day pickup, with setup service available for +$40. For refereed parties, the referee handles setup and teardown and removes the gear after the games.</p></div>
-      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Safety first</h3><p>Every rental is cleaned, sanitized and set up safely, whatever you book.</p></div>
-      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><h3>All-inclusive</h3><p>Transparent pricing starting at a great rate covers everything for your experience. No surprises.</p></div>
-      <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Book in minutes</h3><p>Reserve online, pay a 50% deposit, and your date is locked in. Easy.</p></div>
+      <div class="benefit"><span class="emo big" aria-hidden="true">🚚</span><h3>We come to you</h3><p>Rental-only bookings include delivery and next-day pickup, with setup service available for +$40. For refereed parties, the referee handles setup and teardown and removes the gear after the games.</p></div>
+      <div class="benefit"><span class="emo big" aria-hidden="true">🛡️</span><h3>Safety first</h3><p>Every rental is cleaned, sanitized and set up safely, whatever you book.</p></div>
+      <div class="benefit"><span class="emo big" aria-hidden="true">⭐</span><h3>All-inclusive</h3><p>Transparent pricing starting at a great rate covers everything for your experience. No surprises.</p></div>
+      <div class="benefit"><span class="emo big" aria-hidden="true">📆</span><h3>Book in minutes</h3><p>Reserve online, pay a 50% deposit, and your date is locked in. Easy.</p></div>
     </div>
   </div>
 </section>
@@ -611,12 +617,12 @@
       <p>A Nerf party is a hit at almost any event with a group and an open space.</p>
     </div>
     <ul class="perfect">
-      <li>Birthday parties</li>
-      <li>School &amp; PTO events</li>
-      <li>Church &amp; youth groups</li>
-      <li>HOA &amp; block parties</li>
-      <li>Corporate team building</li>
-      <li>Neighborhood get-togethers</li>
+      <li><span class="emo" aria-hidden="true">🎂</span>Birthday parties</li>
+      <li><span class="emo" aria-hidden="true">🏫</span>School &amp; PTO events</li>
+      <li><span class="emo" aria-hidden="true">⛪</span>Church &amp; youth groups</li>
+      <li><span class="emo" aria-hidden="true">🏘️</span>HOA &amp; block parties</li>
+      <li><span class="emo" aria-hidden="true">💼</span>Corporate team building</li>
+      <li><span class="emo" aria-hidden="true">🎉</span>Neighborhood get-togethers</li>
     </ul>
   </div>
 </section>
@@ -642,21 +648,21 @@
       <h3>Add-ons &amp; experiences, starting at these prices</h3>
     </div>
     <ul class="addons">
-      <li class="addon"><span>Popcorn machine</span><b>+$69</b></li>
-      <li class="addon"><span>Popcorn corn + oil <em>· up to 45 servings</em></span><b>+$20</b></li>
-      <li class="addon"><span>Cotton Candy machine</span><b>+$79</b></li>
-      <li class="addon"><span>Cotton candy sugar + paper tubes <em>· up to 45 servings</em></span><b>+$20</b></li>
-      <li class="addon"><span>Shaved Ice machine <em>· ice not included</em></span><b>+$79</b></li>
-      <li class="addon"><span>Shaved ice syrups <em>· up to 45 servings</em></span><b>+$20</b></li>
-      <li class="addon"><span>We set up + tear down for you</span><b>+$40</b></li>
-      <li class="addon"><span>Extra referee hour</span><b>+$40</b></li>
-      <li class="addon"><span>Photo Booth</span><b>$375</b></li>
-      <li class="addon"><span>Flower Backdrop (flower wall)</span><b>$225</b></li>
-      <li class="addon"><span>Water Battles (up to 20)</span><b>$225</b></li>
-      <li class="addon"><span>Yard Games (Connect Four, Jenga &amp; more)</span><b>$89</b></li>
-      <li class="addon"><span>Soft Play</span><b>$295</b></li>
-      <li class="addon"><span>White Bounce House</span><b>$255</b></li>
-      <li class="addon"><span>Movie Night (projector + 15ft screen, evenings only)</span><b>$375</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🍿</span> Popcorn machine</span><b>+$69</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🌽</span> Popcorn corn + oil <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🍭</span> Cotton Candy machine</span><b>+$79</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🍬</span> Cotton candy sugar + paper tubes <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🍧</span> Shaved Ice machine <em>· ice not included</em></span><b>+$79</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🥤</span> Shaved ice syrups <em>· up to 45 servings</em></span><b>+$20</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🛠️</span> We set up + tear down for you</span><b>+$40</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">⏱️</span> Extra referee hour</span><b>+$40</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">📸</span> Photo Booth</span><b>$375</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🌸</span> Flower Backdrop (flower wall)</span><b>$225</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">💦</span> Water Battles (up to 20)</span><b>$225</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🎲</span> Yard Games (Connect Four, Jenga &amp; more)</span><b>$89</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🧸</span> Soft Play</span><b>$295</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🏰</span> White Bounce House</span><b>$255</b></li>
+      <li class="addon"><span><span class="emo" aria-hidden="true">🎬</span> Movie Night (projector + 15ft screen, evenings only)</span><b>$375</b></li>
     </ul>
     <p class="note">All experiences deliver free within 12 miles of ZIP 77018 ($2/mile beyond that). Reserve your date with a 50% deposit.</p>
   </div>

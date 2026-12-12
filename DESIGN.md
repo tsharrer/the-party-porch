@@ -72,8 +72,9 @@ Coral is still the only button color. No gradient text, no colored glow shadows,
 - **Secondary action:** a text link with a 2px underline ("See Nerf party pricing", "or text us").
   The only second filled button is "Text us" in the phone quick-action bar.
 - **Experience cards:** 18px radius, no border, filled with a rotating coral, gold or sky tint.
-  A drawn SVG line icon sits beside the title (no icon tile), then one sentence, then
-  "Learn more". Nerf Battles is the featured card: real photo plus a navy panel. Plain coral text ("Add-on", "Bundle & save") replaces badges.
+  Its emoji sits beside the title, then one sentence, then
+  "Learn more". Nerf Battles is the featured card: real photo plus a navy panel.
+  Each card's icon is its emoji beside the title (no tile behind it). Plain coral text ("Add-on", "Bundle & save") replaces badges.
 - **Lists:** CSS-drawn markers. Coral dots for what's included, gold squares for facts and
   "perfect for". Never ✓, 🎯 or other glyphs.
 - **Prices:** the Nerf table in a bordered scroll box, add-ons as a two-column ruled list.
@@ -83,8 +84,10 @@ Coral is still the only button color. No gradient text, no colored glow shadows,
 - **Booking form:** a white card on navy. Inputs 46px tall, 10px radius. The estimate is a cream
   band with top and bottom rules (not a card inside the card).
 - **FAQ:** bordered `details` rows with a drawn chevron.
-- **Icons:** inline SVG line icons, 1.8px stroke, `currentColor`, defined once as `<symbol>`s at
-  the top of `index.html`.
+- **Emoji (owner's choice, 2026-12-11, overrides the shared no-emoji rule for this brand):**
+  colorful emoji are Party Porch's icons on the experience cards, the "why families choose us"
+  row, the "perfect for" list and the add-on price list. Always `aria-hidden="true"`.
+  Never in buttons, form labels or options, headings of other sections, or the footer.
 
 ## 5. Layout Principles
 
@@ -113,7 +116,7 @@ Do:
 - Lead with delivery and drop-off.
 
 Don't:
-- No emoji anywhere in the page UI (buttons, labels, headings, form options, footer).
+- No emoji in buttons, form labels or options, or the footer (emoji live on cards and lists only).
 - No pills, badges or chips. No kickers. No glows, gradient text or gradient section backgrounds.
 - No placeholder images shown as photos, and no "photos coming soon" notes on public pages.
 - No em dashes in copy. No AI buzzwords or exaggerated claims.
