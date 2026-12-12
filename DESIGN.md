@@ -8,15 +8,18 @@ to The Party Porch's own brand. Tokens live in the `<style>` block of `index.htm
 
 ## 1. Visual Theme & Atmosphere
 
-Backyard party energy, kept tidy. A warm cream page, deep navy type, party coral for action and
-a sunny gold accent, the same colors as the logo. Parents should feel two things in the first
-second: "this looks fun" and "these people will show up on time".
+It has to feel like a party (owner, 2026-12-11: "it needs to feel like a party still").
+Backyard party energy, kept tidy: a full-width real party photo, a round playful heading font,
+and the logo's coral, gold and navy used generously as color blocks. Parents should feel two
+things in the first second: "this looks fun" and "these people will show up on time".
+Fun comes from photos, color and type, never from emoji, glows or clutter.
 
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
-- **Minimal hero:** one headline and one button ("Book a party"). Nothing else in the hero:
-  no badges, no paragraph, no second button, no carousel arrows. A real party photo sits beside it.
-  The hero holds about 3/4 of the first screen and the next section peeks in.
+- **Minimal hero, full bleed (owner's choice):** a real party photo fills the whole width behind
+  one headline and one button ("Book a party"). A navy scrim (darker at the bottom) keeps the
+  white and gold text readable. Nothing else in the hero: no badges, no paragraph, no second
+  button, no carousel arrows. It holds about 3/4 of the first screen; the next section peeks in.
 - Secondary info (Oak Forest home base, overnight vs refereed, delivered and picked up) sits
   directly below the hero.
 
@@ -38,18 +41,23 @@ second: "this looks fun" and "these people will show up on time".
 | `--muted` | `#5C6B7A` | Secondary text (5.2:1 on cream) |
 | `--line` | `#E7DED3` | Borders and dividers |
 
-Rules: coral is the one action color. Gold is for small marks only. No gradients on sections,
-no gradient text, no colored glow shadows, no radial "party lights" behind the hero.
+Party color blocks (tints of the logo colors) are allowed and wanted: experience cards rotate
+coral tint `#FFE9E6`, gold tint `#FFF1CC` and sky tint `#E4EEF8`; the "More than just birthdays"
+section sits on gold tint; the featured Nerf card and the booking section are navy; the hero
+emphasis words and step numbers are gold. Gold text only on navy or photos (never on white).
+Coral is still the only button color. No gradient text, no colored glow shadows, no radial
+"party lights", no gradient section backgrounds (the hero photo scrim is the one gradient).
 
 ## 3. Typography Rules
 
-- System font stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial`).
-  It loads instantly on phones, which matters more for a booking site than a display font.
-  The script lettering lives in the logo only.
-- h1 `clamp(2.3rem, 5vw, 3.9rem)`, weight 800, letter-spacing -0.035em. On phones
-  `clamp(2.2rem, 10.5vw, 2.7rem)`. One emphasis phrase may be coral (`<em>`).
-- h2 `clamp(1.7rem, 3vw, 2.35rem)`, weight 800, letter-spacing -0.03em.
-- h3 1.15rem, weight 700.
+- **Headings: Fredoka** (Google Fonts, weights 500-700). Round and playful, it matches the
+  rounded "Porch" lettering in the logo. Loaded on every page with `display=swap`.
+- **Body: system font stack** (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, ...`),
+  so text and the booking form render instantly on phones. The script lettering lives in the logo only.
+- h1 `clamp(2.5rem, 5.4vw, 4.3rem)`, weight 700. On phones `clamp(2.2rem, 10.5vw, 2.7rem)`.
+  The emphasis phrase in the hero is gold (`<em>`).
+- h2 `clamp(1.85rem, 3.2vw, 2.6rem)`, weight 600.
+- h3 1.25rem, weight 600.
 - Body 1.0625rem (1rem on phones), line-height 1.6, 62-68 characters per line.
 - `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs and list items.
 - Prices use `font-variant-numeric: tabular-nums`.
@@ -63,9 +71,9 @@ no gradient text, no colored glow shadows, no radial "party lights" behind the h
   No emoji, no arrows (they render as emoji on iPhone).
 - **Secondary action:** a text link with a 2px underline ("See Nerf party pricing", "or text us").
   The only second filled button is "Text us" in the phone quick-action bar.
-- **Experience cards:** white, 1px line border, 18px radius. A drawn SVG line icon sits beside the
-  title (no icon tile), then one sentence, then "Learn more". Nerf Battles is the featured card
-  with a real photo. Plain coral text ("Add-on", "Bundle & save") replaces badges.
+- **Experience cards:** 18px radius, no border, filled with a rotating coral, gold or sky tint.
+  A drawn SVG line icon sits beside the title (no icon tile), then one sentence, then
+  "Learn more". Nerf Battles is the featured card: real photo plus a navy panel. Plain coral text ("Add-on", "Bundle & save") replaces badges.
 - **Lists:** CSS-drawn markers. Coral dots for what's included, gold squares for facts and
   "perfect for". Never ✓, 🎯 or other glyphs.
 - **Prices:** the Nerf table in a bordered scroll box, add-ons as a two-column ruled list.
@@ -85,7 +93,7 @@ no gradient text, no colored glow shadows, no radial "party lights" behind the h
   experiences, why families choose us, 3 steps, perfect for, pricing, booking form, service
   areas, FAQ, follow us, footer.
 - One idea per section: a heading, a short paragraph, a visual.
-- Numbers (01, 02, 03) only for the booking steps, a real sequence.
+- Numbers (1, 2, 3 in gold circles) only for the booking steps, a real sequence.
 - Never show the same photo twice on one page.
 
 ## 6. Depth & Elevation

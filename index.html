@@ -97,6 +97,9 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   /* Design rules: see DESIGN.md at the repo root. */
   :root{
@@ -111,10 +114,10 @@
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);background:var(--cream);line-height:1.6;font-size:1.0625rem;-webkit-text-size-adjust:100%}
   img{max-width:100%;display:block}
-  h1,h2,h3{line-height:1.12;margin:0 0 .45em;color:var(--navy);text-wrap:balance}
-  h1{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:800;letter-spacing:-.035em}
-  h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;letter-spacing:-.03em}
-  h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+  h1,h2,h3{font-family:"Fredoka",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.1;margin:0 0 .45em;color:var(--navy);text-wrap:balance}
+  h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(1.85rem,3.2vw,2.6rem);font-weight:600;letter-spacing:-.005em}
+  h3{font-size:1.25rem;font-weight:600}
   p,li{text-wrap:pretty}
   p{margin:0 0 1em}
   a{color:var(--coral-text)}
@@ -147,14 +150,17 @@
   .nav .btn{min-height:44px;padding:9px 18px;font-size:.95rem}
 
   /* Hero: one line and one button. Real party photo. */
-  .hero{min-height:min(78svh,720px);display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 48px}
-  .hero-copy h1{margin-bottom:28px;max-width:13ch}
-  .hero-copy h1 em{font-style:normal;color:var(--coral-d)}
-  .hero-photo{position:relative;height:min(64svh,600px);border-radius:24px;overflow:hidden;background:var(--navy)}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero{position:relative;isolation:isolate;min-height:min(78svh,760px);display:grid;align-items:end;padding:0;color:#fff;background:var(--navy);overflow:hidden}
+  .hero-photo{position:absolute;inset:0;z-index:-1}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(18,38,58,.86) 0%,rgba(18,38,58,.55) 45%,rgba(18,38,58,.15) 100%)}
+  .hero-copy{width:100%;padding:0 24px clamp(48px,8vh,88px)}
+  .hero-copy h1{color:#fff;margin-bottom:28px;max-width:15ch}
+  .hero-copy h1 em{font-style:normal;color:var(--gold)}
+  .hero .btn{box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .hero .btn:focus-visible{outline-color:var(--gold)}
   @media (prefers-reduced-motion:no-preference){
     .hero-copy{animation:rise .32s var(--ease-out) both}
-    .hero-photo{animation:fade .3s var(--ease-out) .06s both}
   }
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -190,13 +196,24 @@
   .exp-feature .ph{overflow:hidden;min-height:300px}
   .exp-feature .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease-out)}
   .exp-feature .bd{padding:36px;display:flex;flex-direction:column;justify-content:center}
-  .exp-feature h3{font-size:1.6rem}
+  .exp-feature h3{font-size:1.9rem}
+  .exp-feature{background:var(--navy);border:0;color:#d9e4ef}
+  .exp-feature h3{color:#fff}
+  .exp-feature p{color:#c3d2e0!important}
+  .exp-feature .go{color:var(--gold)}
   .exp-feature p{color:var(--muted)}
   .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .exp{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:26px;
     text-decoration:none;color:inherit;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
   .exp-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .exp-top .ico{width:26px;height:26px;flex:0 0 26px;color:var(--coral-d)}
+  .exp-top .ico{width:32px;height:32px;flex:0 0 32px;color:var(--coral-d)}
+  .exp{border:0}
+  .exp:nth-child(3n+1){background:var(--coral-soft)}
+  .exp:nth-child(3n+2){background:var(--gold-soft)}
+  .exp:nth-child(3n+2) .ico{color:#9a5b00}
+  .exp:nth-child(3n){background:#e4eef8}
+  .exp:nth-child(3n) .ico{color:var(--navy2)}
+  .exp p{color:#4a5866}
   .exp-top h3{margin:0}
   .exp p{color:var(--muted);font-size:.98rem;margin:0 0 14px;flex:1}
   .exp .meta{font-size:.85rem;font-weight:600;color:var(--coral-text);flex:0;margin:-2px 0 10px}
@@ -209,7 +226,7 @@
   /* Why us */
   .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .benefit{padding:4px 0}
-  .benefit .ico{width:40px;height:40px;color:var(--coral-d);margin-bottom:14px}
+  .benefit .ico{display:block;width:40px;height:40px;color:var(--coral-d);margin-bottom:14px}
   .benefit .ico svg{width:30px;height:30px}
   .benefit h3{font-size:1.08rem;margin:0 0 6px}
   .benefit p{font-size:.95rem;color:var(--muted);margin:0}
@@ -217,10 +234,13 @@
   /* How it works: a real sequence, so it is numbered */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
   .step{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:28px}
-  .step .num{font-weight:800;font-size:1.05rem;color:var(--coral-d);font-variant-numeric:tabular-nums;margin-bottom:12px;display:block}
+  .step .num{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:16px}
   .step h3{font-size:1.12rem}
   .step p{color:var(--muted);margin:0;font-size:.97rem}
 
+  .sunny{background:var(--gold-soft)}
+  .sunny .perfect li{border-bottom-color:rgba(18,38,58,.12)}
+  .sunny .perfect li:before{background:var(--coral-d)}
   /* Perfect for: a plain list, no tiles */
   .perfect{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px}
   .perfect li{display:flex;gap:12px;align-items:baseline;font-weight:600;color:var(--navy);padding:14px 0;border-bottom:1px solid var(--line)}
@@ -299,9 +319,7 @@
   footer .footContact{margin:8px 0 2px;font-size:1.05rem;font-weight:700;color:#fff}
 
   @media(max-width:980px){
-    .hero{grid-template-columns:1fr;gap:28px;min-height:0;padding:32px 0 40px}
-    .hero-copy h1{max-width:16ch}
-    .hero-photo{height:min(44svh,420px)}
+    .hero{min-height:min(74svh,640px)}
     .intro-grid,.included,.area-cols{grid-template-columns:1fr;gap:32px}
     .mosaic{height:440px}
     .exp-grid{grid-template-columns:1fr 1fr}
@@ -317,7 +335,9 @@
     .hero-copy h1{font-size:clamp(2.2rem,10.5vw,2.7rem);margin-bottom:22px}
     .hero .btn.big{width:100%}
     .nav .btn{display:none}
-    .hero-photo{height:300px;border-radius:18px}
+    .hero{min-height:min(76svh,620px)}
+    .hero-copy{padding-bottom:36px}
+    .hero-photo img{object-position:30% center}
     .mosaic{height:360px}
     .exp-grid,.steps,.benefits,.grid2,.checks,.addons{grid-template-columns:1fr}
     .perfect{grid-template-columns:1fr}
@@ -444,17 +464,15 @@
 
 <a id="top"></a>
 <main id="main">
-<div class="wrap">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-copy">
-      <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
-      <a class="btn big" href="#book">Book a party</a>
-    </div>
-    <div class="hero-photo">
-      <img src="assets/gallery/nerf-battles-1.jpg" alt="A child in safety glasses running with a Nerf blaster at a Party Porch backyard battle" fetchpriority="high" width="900" height="1200">
-    </div>
-  </section>
-</div>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-photo">
+    <img src="assets/gallery/nerf-battles-3.jpg" alt="" fetchpriority="high" width="1200" height="900">
+  </div>
+  <div class="wrap hero-copy">
+    <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
+    <a class="btn big" href="#book">Book a party</a>
+  </div>
+</section>
 
 <section class="intro">
   <div class="wrap intro-grid">
@@ -485,7 +503,7 @@
       <a class="text-link" href="#pricing">See Nerf party pricing</a>
     </div>
     <div class="mosaic">
-      <figure><img src="assets/gallery/nerf-battles-3.jpg" alt="Inflatable bunkers, blasters and vests set up in a Houston backyard" loading="lazy" decoding="async" width="1200" height="900" style="object-position:30% center"></figure>
+      <figure><img src="assets/gallery/nerf-battles-1.jpg" alt="A child in safety glasses running with a Nerf blaster at a Party Porch backyard battle" loading="lazy" decoding="async" width="900" height="1200" style="object-position:center 30%"></figure>
       <figure><img src="assets/gallery/nerf-battles-2.jpg" alt="A bin full of Nerf blasters ready for party guests" loading="lazy" decoding="async" width="1200" height="900"></figure>
     </div>
   </div>
@@ -579,14 +597,14 @@
       <p>No shopping trips and no last-minute scrambling. We deliver everything you need, and you enjoy the party.</p>
     </div>
     <div class="steps">
-      <div class="step"><span class="num">01</span><h3>Book online</h3><p>Pick your date and what you'd like to rent: Nerf, snacks, a photo booth, a bounce house and more. Get an instant estimate.</p></div>
-      <div class="step"><span class="num">02</span><h3>We deliver</h3><p>We bring everything right to your backyard, park or venue. Set it up yourself, or add our setup + tear down service for +$40.</p></div>
-      <div class="step"><span class="num">03</span><h3>Enjoy your party</h3><p>Rental-only: keep the gear overnight, then return it clean, dry and in its porch bin at the agreed pickup time. Refereed: we handle setup and teardown and take the gear after two hours of games.</p></div>
+      <div class="step"><span class="num">1</span><h3>Book online</h3><p>Pick your date and what you'd like to rent: Nerf, snacks, a photo booth, a bounce house and more. Get an instant estimate.</p></div>
+      <div class="step"><span class="num">2</span><h3>We deliver</h3><p>We bring everything right to your backyard, park or venue. Set it up yourself, or add our setup + tear down service for +$40.</p></div>
+      <div class="step"><span class="num">3</span><h3>Enjoy your party</h3><p>Rental-only: keep the gear overnight, then return it clean, dry and in its porch bin at the agreed pickup time. Refereed: we handle setup and teardown and take the gear after two hours of games.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sunny">
   <div class="wrap">
     <div class="section-head">
       <h2>More than just birthdays</h2>
