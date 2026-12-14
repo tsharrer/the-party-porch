@@ -168,6 +168,10 @@ function doPost(e) {
   var tp = (e && e.parameter) || {};
   if (tp.action === "unsubscribe") return postPartyUnsubscribe_(tp, true);
 
+  // Twilio webhooks must carry the private ?key= set in TWILIO_WEBHOOK_KEY, so
+  // nobody else can post fake "texts" or failure alerts into the business inbox.
+  var fromTwilio = tp.MessageStatus || tp.SmsStatus || (typeof tp.Body !== "undefined" && tp.From);
+  if (fromTwilio && !twilioWebhookAllowed_(tp)) return twiml();
   // Twilio delivery-status callback (form-encoded) → email us if a text FAILED.
   if (tp.MessageStatus || tp.SmsStatus) {
     return handleStatusCallback(tp);
@@ -177,6 +181,9 @@ function doPost(e) {
   if (typeof tp.Body !== "undefined" && tp.From) {
     return handleInboundSms(tp);
   }
+
+  var blocked = bookingAbuseCheck_(e);
+  if (blocked) return json(blocked);
 
   var lock = getBookingLock();
   var bookingId = "";
@@ -709,6 +716,10 @@ function sendTwilioText(phone, body) {
   if (!num || !sid || !token || !from) throw new Error("SMS recipient or Twilio configuration is missing");
   var payload = { To: "+1" + num, From: from, Body: body };
   var cbUrl = props.getProperty("WEBHOOK_URL") || "";
+  var hookKey = props.getProperty("TWILIO_WEBHOOK_KEY") || "";
+  if (cbUrl && hookKey && cbUrl.indexOf("key=") < 0) {
+    cbUrl += (cbUrl.indexOf("?") > -1 ? "&" : "?") + "key=" + encodeURIComponent(hookKey);
+  }
   if (cbUrl) payload.StatusCallback = cbUrl;   // so failed texts email us
 
   var response = UrlFetchApp.fetch("https://api.twilio.com/2010-04-01/Accounts/" + sid + "/Messages.json", {
@@ -1126,7 +1137,9 @@ function prettyDate(dateStr) {
 
 function reply(obj, callback) {
   var body = JSON.stringify(obj);
-  if (callback) {
+  // Only a plain function name may wrap the reply, so the URL can't be used to
+  // serve someone else's JavaScript from this script's address.
+  if (callback && /^[A-Za-z_$][\w$]{0,99}$/.test(String(callback))) {
     return ContentService
       .createTextOutput(callback + "(" + body + ")")
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
@@ -1134,4 +1147,98 @@ function reply(obj, callback) {
   return ContentService
     .createTextOutput(body)
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// --- Abuse protection ----------------------------------------------------------
+// The booking address is public, so these checks stop bots and pranksters from
+// filling the calendar with fake holds, sending deposit emails or texts to
+// strangers, or running up Twilio and Stripe usage. Real customers never hit them:
+// the limits are far above normal booking volume. Settings live here, not in
+// Script Properties, so they're visible and easy to change.
+var MAX_BOOKING_BYTES = 20000;          // a real booking is about 2 KB
+var MAX_FIELD_CHARS = 3000;             // longest single answer (notes)
+var MAX_BOOKINGS_PER_CONTACT_HOUR = 3;  // same email or phone, per hour
+var MAX_BOOKINGS_PER_HOUR = 25;         // everyone together, per hour
+
+/**
+ * Returns null when the booking may go ahead, or the reply to send instead.
+ * Runs before anything is held, emailed or texted.
+ */
+function bookingAbuseCheck_(e) {
+  var raw = String((e && e.postData && e.postData.contents) || "");
+  if (raw.length > MAX_BOOKING_BYTES) return {ok: false, error: "Booking request is too large."};
+  var d;
+  try { d = JSON.parse(raw); } catch (err) { return null; } // the booking code reports bad JSON itself
+  if (!d || typeof d !== "object") return null;
+  // Hidden spam-trap field on the website form: people never see it, bots fill it.
+  // Pretend it worked so the bot moves on; nothing is held, sent or charged.
+  if (String(d.website || "").trim()) {
+    console.warn("Booking ignored: spam-trap field was filled.");
+    return {ok: true};
+  }
+  var tooLong = Object.keys(d).some(function(k) {
+    return typeof d[k] === "string" && d[k].length > MAX_FIELD_CHARS;
+  });
+  if (tooLong) return {ok: false, error: "One of the answers is too long. Please shorten it and try again."};
+  // A retry of a booking that's already recorded is answered by the booking code
+  // as a duplicate, so it doesn't count against the limits.
+  if (d.bookingId && validBookingId(d.bookingId) && loadBooking(d.bookingId)) return null;
+  if (typeof CacheService === "undefined") return null;
+  var cache = CacheService.getScriptCache();
+  var hour = Math.floor(Date.now() / 3600000);
+  var keys = ["rl_all_" + hour];
+  var email = String(d.email || "").trim().toLowerCase();
+  var phone = String(d.phone || "").replace(/\D/g, "").slice(-10);
+  if (email) keys.push("rl_e_" + hour + "_" + hashKey_(email));
+  if (phone.length === 10) keys.push("rl_p_" + hour + "_" + phone);
+  var counts = cache.getAll(keys);
+  var over = keys.some(function(k) {
+    var limit = k.indexOf("rl_all_") === 0 ? MAX_BOOKINGS_PER_HOUR : MAX_BOOKINGS_PER_CONTACT_HOUR;
+    return Number(counts[k] || 0) >= limit;
+  });
+  if (over) {
+    console.warn("Booking refused: hourly booking limit reached.");
+    return {ok: false, error: "We're getting a lot of requests right now. Please call or text The Party Porch to book."};
+  }
+  var next = {};
+  keys.forEach(function(k) { next[k] = String(Number(counts[k] || 0) + 1); });
+  cache.putAll(next, 3700);
+  return null;
+}
+
+/** Short one-way fingerprint so email addresses aren't stored as cache keys. */
+function hashKey_(text) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text));
+  return Utilities.base64EncodeWebSafe(bytes).slice(0, 22);
+}
+
+/**
+ * Accepts a Twilio webhook only when its URL carries the private key saved in
+ * Script Properties as TWILIO_WEBHOOK_KEY. Until that property is set, webhooks
+ * are accepted as before (so texts keep flowing during setup), with a log note.
+ */
+function twilioWebhookAllowed_(p) {
+  var expected = PropertiesService.getScriptProperties().getProperty("TWILIO_WEBHOOK_KEY") || "";
+  if (!expected) {
+    console.warn("TWILIO_WEBHOOK_KEY is not set; Twilio webhooks are not verified yet.");
+    return true;
+  }
+  var given = String(p.key || "");
+  if (given.length !== expected.length) return false;
+  var diff = 0;
+  for (var i = 0; i < expected.length; i++) diff |= given.charCodeAt(i) ^ expected.charCodeAt(i);
+  if (diff !== 0) console.warn("Rejected a Twilio webhook with the wrong key.");
+  return diff === 0;
+}
+
+/** Run once from the editor to create TWILIO_WEBHOOK_KEY; it logs the URL for Twilio. */
+function setupTwilioWebhookKey() {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty("TWILIO_WEBHOOK_KEY");
+  if (!key) {
+    key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "");
+    props.setProperty("TWILIO_WEBHOOK_KEY", key);
+  }
+  console.log("In Twilio, set the phone number's \"A message comes in\" webhook to:\n" +
+    ScriptApp.getService().getUrl() + "?key=" + key);
 }
