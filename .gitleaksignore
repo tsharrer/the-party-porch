@@ -1,0 +1,2 @@
+# Test fixtures only (fake values). Real secrets never belong here.
+70ecb6a0ebba7d3b619d5d0ac485191a68910ca8:tests/booking-payments.test.cjs:generic-api-key:396
