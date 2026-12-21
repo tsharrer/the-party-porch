@@ -56,3 +56,22 @@ test('invalid selections, duplicate entries and unmatched supply packs fail expl
     selection({rental: '__proto__'}), selection({players: '__proto__'})
   ]) assert.throws(() => price(input), JSON.stringify(input));
 });
+
+test('NERF20 takes 20% off rentals only, is case-insensitive and has no end date', () => {
+  const nerf20 = (input, time = now) => price(input, time, ' nerf20 ');
+  const result = nerf20(selection({players: '18', service: 'referee', addons: ['We set up']}));
+  assert.equal(result.code, 'NERF20');
+  assert.equal(result.rentalCents, 25000);
+  assert.equal(result.excludedCents, 14000);
+  assert.equal(result.discountCents, 5000);
+  assert.equal(result.totalCents, 34000);
+  assert.equal(nerf20(selection({rental: 'Yard Games'})).discountCents, 1780);
+  assert.equal(nerf20(selection(), Date.parse('2030-06-01T00:00:00Z')).totalCents, 14400);
+  assert.deepEqual(Array.from(result.versions), ['promo-codes-v2']);
+  assert.equal(result.version, 'promo-codes-v2');
+  assert.throws(() => nerf20(selection({players: '30'})), /custom quote/);
+});
+
+test('NERFTHANKS10 is still honored by the previous backend version during rollout', () => {
+  assert.deepEqual(Array.from(price(selection()).versions), ['nerfthanks10-v1', 'promo-codes-v2']);
+});

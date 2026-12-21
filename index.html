@@ -1272,7 +1272,7 @@ function calcBaseEstimate(){
   noteEl.textContent = "Estimated total · " + depositNote(total);
 }
 
-var promotionReady = false, promotionChecking = false;
+var promotionReady = false, promotionChecking = false, promotionBackendVersion = null;
 function promotionSelection(){
   var addons = [];
   document.querySelectorAll('.addon-c:checked').forEach(function(c){ addons.push(c.value); });
@@ -1289,7 +1289,8 @@ function checkPromotionReady(){
     if(finished) return;
     finished = true;
     clearTimeout(timer); script.remove(); delete window[callback]; promotionChecking = false;
-    promotionReady = !!result && result.ok && result.version === "nerfthanks10-v1";
+    promotionReady = !!result && result.ok && typeof result.version === "string";
+    promotionBackendVersion = promotionReady ? result.version : null;
     if(!document.getElementById('f_promo').value.trim()){
       document.getElementById('f_promo').setCustomValidity("");
       document.getElementById('promo_status').textContent = "";
@@ -1332,6 +1333,11 @@ function calcEstimate(){
       input.setCustomValidity("Please wait until discount availability is confirmed.");
       status.textContent = "Checking discount availability...";
       checkPromotionReady(); return;
+    }
+    if(price.versions.indexOf(promotionBackendVersion) === -1){
+      input.setCustomValidity("This code is not active yet. Contact us before booking.");
+      status.textContent = price.code + " is not active yet. Try again shortly or contact us before booking.";
+      return;
     }
     document.getElementById('est_amt').textContent = "$" + (price.totalCents / 100).toFixed(2);
     document.getElementById('est_note').textContent = "Discounted estimated total · " + depositNote(price.totalCents / 100);

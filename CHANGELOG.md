@@ -3,6 +3,16 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-21
+
+### Added - NERF20 discount code (20% off rentals)
+- Customers can enter **NERF20** in the booking form for 20% off rental charges. Same rules
+  as NERFTHANKS10 (rentals only; referees, setup, supply packs, delivery and taxes are not
+  discounted; 25+ players and custom packages still need a manual quote). No end date.
+- Codes now live in one table in `booking-pricing.js`, so adding a code is a one-line change.
+  The backend readiness version is now `promo-codes-v2`. NERFTHANKS10 keeps working while the
+  old backend is still deployed; NERF20 turns on once the Apps Script update is deployed.
+
 ## 2026-12-10
 
 ### Fixed - Booking form now says "Date not available"
