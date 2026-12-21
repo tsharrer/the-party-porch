@@ -216,7 +216,7 @@ test('promotion readiness requires installed pricing, and a missing helper fails
   function readiness() {
     return JSON.parse(h.context.doGet({parameter: {action: 'promotionStatus'}}).content);
   }
-  assert.equal(readiness().version, 'promo-codes-v2');
+  assert.equal(readiness().version, 'promo-codes-v3');
   h.context.partyPorchPromoPrice_ = undefined;
   assert.equal(readiness().version, null);
   assert.equal(h.post(promoBooking(h)).ok, false);

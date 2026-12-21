@@ -3,14 +3,14 @@
 | Code | Discount | Book by |
 |---|---|---|
 | NERFTHANKS10 | 10% off rentals | December 31, 2026, Houston time |
-| NERF20 | 20% off rentals | No end date |
+| NERF20 | $30 off rentals (e.g. 12-player Nerf $180 → $150) | No end date |
 
 Both codes follow the rules below (rental-only, same exclusions, same custom-quote
 limits). Codes live in `PARTY_PORCH_PROMO_CODES` in `booking-pricing.js`. To add or end
-a code, edit that table (`rate`, `expires`, `versions`), bump
+a code, edit that table (`rate` or flat `amountCents`, `expires`, `versions`), bump
 `PARTY_PORCH_PROMO_VERSION` if the backend must be redeployed, and add a test.
 
-The backend reports `promo-codes-v2` from `?action=promotionStatus`. The website accepts a
+The backend reports `promo-codes-v3` from `?action=promotionStatus`. The website accepts a
 code only when the deployed backend version is in that code's `versions` list, so
 NERFTHANKS10 keeps working on the old `nerfthanks10-v1` backend while NERF20 waits for
 the new deployment.
@@ -69,7 +69,7 @@ original invoice; discount expiry does not reprice an already-created booking.
    its `/exec` URL, Me/Anyone settings and current scopes. No new scope, Stripe
    coupon, trigger or installer is needed.
 5. Check the existing endpoint with `?action=promotionStatus`. It should return
-   `{"ok":true,"version":"promo-codes-v2"}`. Use a unique query parameter if a
+   `{"ok":true,"version":"promo-codes-v3"}`. Use a unique query parameter if a
    browser serves a cached response.
 6. Publish the matching website and `booking-pricing.js`. The form explicitly
    blocks code redemption until the deployed backend reports the matching version.
