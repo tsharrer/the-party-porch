@@ -109,7 +109,7 @@ function doGet(e) {
     return reply(availability(p.date), p.callback);
   }
   if (p.action === "promotionStatus") {
-    return reply({ok: true, version: typeof partyPorchPromoPrice_ === "function" ? "nerfthanks10-v1" : null}, p.callback);
+    return reply({ok: true, version: typeof partyPorchPromoPrice_ === "function" ? PARTY_PORCH_PROMO_VERSION : null}, p.callback);
   }
   if (p.action === "checkout") {
     if (!validBookingId(p.bookingId)) return reply({ ok: false, error: "missing_booking_id" }, p.callback);

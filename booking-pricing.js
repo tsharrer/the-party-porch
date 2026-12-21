@@ -1,10 +1,23 @@
 // Shared by the website and the booking Apps Script project's Pricing.gs.
+var PARTY_PORCH_PROMO_VERSION = "promo-codes-v2";
+// Codes are trimmed and case-insensitive. "expires" is the first moment a new
+// redemption is rejected; "versions" lists the backend versions that honor it.
+var PARTY_PORCH_PROMO_CODES = {
+  NERFTHANKS10: {
+    rate: 0.1, expires: Date.parse("2027-01-01T06:00:00Z"),
+    expiredMessage: "NERFTHANKS10 expired. Bookings had to be submitted by December 31, 2026, Houston time.",
+    versions: ["nerfthanks10-v1", "promo-codes-v2"]
+  },
+  NERF20: {rate: 0.2, expires: null, versions: ["promo-codes-v2"]}
+};
 function partyPorchPromoPrice_(selection, code, now) {
-  if (typeof code !== "string" || code.trim().toUpperCase() !== "NERFTHANKS10") {
+  var codeKey = typeof code === "string" ? code.trim().toUpperCase() : "";
+  if (!codeKey || !Object.prototype.hasOwnProperty.call(PARTY_PORCH_PROMO_CODES, codeKey)) {
     throw new Error("That discount code is not valid.");
   }
-  if (!Number.isFinite(now) || now >= Date.parse("2027-01-01T06:00:00Z")) {
-    throw new Error("NERFTHANKS10 expired. Bookings had to be submitted by December 31, 2026, Houston time.");
+  var promo = PARTY_PORCH_PROMO_CODES[codeKey];
+  if (!Number.isFinite(now) || (promo.expires !== null && now >= promo.expires)) {
+    throw new Error(promo.expiredMessage || codeKey + " has expired.");
   }
   var catalog = {
     nerf: [180, "Nerf Battles"], movie: [375, "Movie Night"], popcorn: [69, "Snack Bar"],
@@ -81,9 +94,9 @@ function partyPorchPromoPrice_(selection, code, now) {
   });
   if (!rental) throw new Error("Choose at least one rental before using the discount.");
   var rentalCents = rental * 100;
-  var discountCents = Math.round(rentalCents * 0.1);
+  var discountCents = Math.round(rentalCents * promo.rate);
   return {
-    code: "NERFTHANKS10", version: "nerfthanks10-v1",
+    code: codeKey, version: PARTY_PORCH_PROMO_VERSION, versions: promo.versions.slice(),
     rentalCents: rentalCents, excludedCents: excluded * 100,
     discountCents: discountCents, totalCents: rentalCents + excluded * 100 - discountCents,
     items: Object.keys(keys), players: players || "-", service: service,
