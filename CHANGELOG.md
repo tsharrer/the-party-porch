@@ -3,6 +3,13 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-21 (later)
+
+### Changed - NERF20 is now $30 off rentals
+- NERF20 takes a flat $30 off rental charges (a 12-player Nerf rental goes from $180 to $150),
+  instead of 20%. Codes can now be a percentage (`rate`) or a flat amount (`amountCents`).
+  Backend readiness version is now `promo-codes-v3`.
+
 ## 2026-12-21
 
 ### Added - NERF20 discount code (20% off rentals)
