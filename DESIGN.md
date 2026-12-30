@@ -17,7 +17,7 @@ Fun comes from real photos, bold color, round type and colorful emoji. Organized
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
 - **Playful hero (owner, 2026-12-30: "could be more fun"):** the real blaster, cut out of our own
-  photo, breaks out of a gold shape above our real bunkers, with foam darts floating around it.
+  photo, breaks out of a gold shape above our real bunkers, with one foam dart beside it.
   One headline and one button ("Book a party"). Tapping the blaster fires a dart. No badges, no
   paragraph, no second button, no carousel arrows. Details in section 10.
 - Secondary info (Oak Forest home base, overnight vs refereed, delivered and picked up) sits
@@ -155,7 +155,7 @@ When building or changing a page:
 
 1. Read this file and the shared rules file first. Change copy only where asked.
 2. Use the tokens above; don't add colors or fonts.
-3. Motion: the hero and the scroll story (section 10) are the two big moments. Everywhere else keep
+3. Motion: the hero (section 10) is the one motion moment. Everywhere else keep
    to small `transform` and `opacity` touches, about 300ms. Respect `prefers-reduced-motion`.
    No fade-in on every section.
 4. Impeccable (github.com/pbakaus/impeccable): `npx impeccable detect --no-advisory <url>` on
@@ -173,17 +173,14 @@ Example prompt: "Add a Movie Night photo to the experiences grid. Follow DESIGN.
 only, same card style as Nerf Battles, no badge, no emoji. Run Impeccable and screenshot at 390
 and 1280."
 
-## 10. Hero and scroll story (home page only)
+## 10. Hero (home page only)
 
 Files: `assets/fun/fun.css`, `assets/fun/fun.js`, and the cutouts in `assets/fun/`. No libraries.
 
 - **Cutouts** come from our own site photos (`nerf-battles-2` and `-3`): blasters, crate, sandbags,
   barrel. Gear only, never people, so the photo privacy rule is not in play.
-- **Scroll story:** three full-screen scenes pinned while the visitor scrolls. DROP (sky blue, gear
-  falls and bounces), BLAST (coral, darts knock the letters over), PARTY! (gold, confetti and
-  add-on cards that link to their pages, then "Book a party"). One giant word and one short line each.
-- **Still version first:** without JavaScript or with reduced motion the same scenes are plain
-  stacked pictures. `fun.js` adds `.anim` only when motion is allowed.
-- Animate only `transform`, `opacity` and `clip-path`. Never animate anything with a filter; the
-  out-of-focus darts are already blurred inside `dart-blur.svg`.
+- The blaster slides in once. Tapping it fires one dart. Nothing else moves by itself.
+- **Not too much:** a version with pinned full-screen scroll scenes (DROP, BLAST, PARTY), confetti and
+  falling gear was "a bit much" for the owner (2026-12-30). Don't bring back scroll-driven scenes,
+  giant words or confetti bursts.
 - Keep words clear of the "Chat with Porchy" button (bottom left) and the phone button bar.

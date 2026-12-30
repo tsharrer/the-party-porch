@@ -1,81 +1,32 @@
-/* Home page hero and scroll story. See DESIGN.md section 10.
-   The base styles are the finished, still picture. fun.js adds .anim to the story
-   only when the visitor allows motion, so reduced motion and no-JS get plain stacked scenes. */
-:root{--sky:#5cc8f2;--grass:#58b947;--grass-d:#3f9c3a}
+/* Home page hero. See DESIGN.md section 10. */
 .dart{display:block;background:url(dart.svg) center/contain no-repeat;aspect-ratio:4/1;width:90px;pointer-events:none}
-.dart.far{background-image:url(dart-blur.svg);aspect-ratio:208/88}
 
 /* ---------- Hero ---------- */
-.hero.fun{background:var(--cream);color:var(--navy);min-height:min(calc(100svh - 79px),860px);align-items:center;overflow:hidden}
+.hero.fun{background:var(--cream);color:var(--navy);min-height:min(calc(88svh - 79px),720px);align-items:center;overflow:hidden}
 .hero.fun:after{display:none}
 .hero.fun .blob{position:absolute;z-index:-3;right:0;top:0;width:60%;height:100%;color:var(--gold)}
 .hero.fun .hill{position:absolute;z-index:-1;left:0;bottom:-2px;width:100%;height:21%}
 .hero.fun .hero-copy{padding-bottom:19vh;padding-top:24px;animation:none}
 .hero.fun h1{color:var(--navy);max-width:9.6ch;font-size:clamp(3rem,5.6vw,5.1rem);line-height:.96;letter-spacing:-.025em;margin-bottom:28px}
 .hero.fun h1 em{display:block;color:var(--coral-d);font-size:.56em;line-height:1.05;margin-top:.35em;letter-spacing:-.01em;max-width:13ch}
-.hero.fun .gear{position:absolute;z-index:-1;bottom:7%;filter:none}
-.hero.fun .g-crate{width:clamp(150px,19vw,290px);right:34%;bottom:6%}
-.hero.fun .g-bags{width:clamp(140px,17vw,260px);right:16.5%;bottom:3%}
-.hero.fun .g-barrel{width:clamp(110px,13.5vw,205px);right:2.5%;bottom:6%}
-.blaster{position:absolute;z-index:1;right:1.5%;top:8%;width:min(53vw,840px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hero.fun .gear{position:absolute;z-index:-1;bottom:7%;height:auto}
+.hero.fun .g-crate{width:clamp(130px,15vw,220px);right:34%;bottom:6%}
+.hero.fun .g-bags{width:clamp(120px,13.5vw,200px);right:16.5%;bottom:3%}
+.hero.fun .g-barrel{width:clamp(90px,10.5vw,155px);right:2.5%;bottom:6%}
+.blaster{position:absolute;z-index:1;right:4%;top:9%;width:min(46vw,680px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .blaster img{width:100%;height:auto;transform:rotate(-9deg);filter:drop-shadow(0 26px 18px rgba(18,38,58,.22))}
 .blaster:focus-visible{outline-color:var(--navy)}
 .tap-hint{position:absolute;right:7%;top:5%;z-index:1;font:600 1.05rem Fredoka,sans-serif;color:var(--navy);transform:rotate(5deg)}
 .float{position:absolute;z-index:2}
 .shot{position:fixed;z-index:19;left:0;top:0;width:clamp(58px,7vw,104px)}
-.bit{position:fixed;z-index:19;left:0;top:0;width:12px;height:12px;border-radius:3px;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
-  .float{animation:bob 5s ease-in-out infinite alternate}
-  .float:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
-  .blaster{animation:popin .7s cubic-bezier(.2,1.4,.4,1) both}
-  .gear{animation:land .6s cubic-bezier(.2,1.3,.4,1) both}
-  .g-bags{animation-delay:.1s}.g-barrel{animation-delay:.2s}
+  .hero.fun .blaster{animation:slide .5s var(--ease-out) both}
 }
-@keyframes bob{from{translate:0 -9px}to{translate:0 12px}}
-@keyframes popin{from{transform:translateX(38%) rotate(10deg)}to{transform:none}}
-@keyframes land{from{transform:translateY(-46vh) rotate(-8deg)}to{transform:none}}
-
-/* ---------- Scroll story ---------- */
-.story{padding:0;position:relative;background:var(--sky)}
-.scene{position:relative;isolation:isolate;overflow:hidden;height:min(100svh,900px);min-height:560px;color:var(--navy)}
-.s-drop{background:var(--sky)}.s-blast{background:var(--coral)}.s-party{background:var(--gold)}
-.scene h2{position:absolute;left:0;right:0;top:15%;margin:0;text-align:center;font-weight:700;line-height:.8;font-size:clamp(6rem,27vw,27rem);letter-spacing:-.045em;color:#fff;white-space:nowrap}
-.scene h2 span{display:inline-block}
-.scene .say{position:absolute;z-index:4;left:max(24px,calc(50vw - 536px));bottom:9%;max-width:21ch;margin:0;font:600 clamp(1.35rem,2.5vw,2.1rem)/1.15 Fredoka,sans-serif;text-wrap:balance}
-.scene img,.scene .dart{position:absolute}
-.scene img,.hero.fun .gear{height:auto}
-.s-drop .hill{position:absolute;left:0;bottom:-2px;width:100%;height:32%}
-.s-drop .say{bottom:14%;max-width:15ch}
-.d-crate{width:min(27vw,390px);left:36%;bottom:19%}
-.d-bags{width:min(23vw,330px);left:57%;bottom:13%}
-.d-barrel{width:min(19vw,270px);left:77%;bottom:17%}
-.b-gun{width:min(64vw,940px);left:-3%;top:35%}
-.s-blast .say{left:auto;right:max(24px,calc(50vw - 536px));text-align:right}
-.s-blast .dart{width:clamp(80px,11vw,170px);left:62%;top:45%}
-.s-blast .dart:nth-of-type(2){left:76%;top:38%}.s-blast .dart:nth-of-type(3){left:88%;top:52%}
-.s-party h2{color:var(--coral-d);top:12%;font-size:clamp(5.4rem,24vw,23rem)}
-.s-party .say{left:0;right:0;margin:auto;text-align:center;max-width:26ch;bottom:calc(7% + 74px)}
-.s-party .btn{position:absolute;z-index:4;left:50%;bottom:6%;translate:-50% 0;white-space:nowrap}
-.adds{position:absolute;z-index:3;left:0;right:0;top:40%;display:flex;justify-content:center;gap:clamp(10px,1.8vw,24px);padding:0 16px}
-.adds a{width:clamp(96px,14vw,190px);padding:clamp(12px,1.6vw,22px) 10px;border-radius:22px;background:#fff;color:var(--navy);text-decoration:none;text-align:center;font:600 clamp(.95rem,1.35vw,1.2rem)/1.15 Fredoka,sans-serif;box-shadow:0 14px 30px rgba(18,38,58,.18)}
-.adds a b{display:block;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.15;font-weight:400}
-.adds a:nth-child(odd){rotate:-5deg}.adds a:nth-child(even){rotate:4deg;margin-top:26px}
-.confetto{position:absolute;left:50%;top:44%;width:16px;height:16px;border-radius:4px}
-
-.story.anim{height:460vh;background:var(--gold)}
-.anim .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.anim .scene{position:absolute;inset:0;height:auto;min-height:0}
-.anim .scene :is(img,h2 span,.dart,.say,.adds a,.confetto){will-change:transform}
+@keyframes slide{from{transform:translateX(24px)}to{transform:none}}
 
 /* ---------- Small touches further down ---------- */
 .included .mosaic{position:relative}
 .mosaic .popout{position:absolute;width:62%;left:-13%;bottom:-9%;height:auto;object-fit:contain;filter:drop-shadow(0 16px 12px rgba(18,38,58,.3))}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .exp:hover .emo,.benefit:hover .emo,.perfect li:hover .emo{animation:wiggle .5s var(--ease-out)}
-  .exp:hover{transform:translateY(-5px) rotate(-.8deg)}
-}
-@keyframes wiggle{30%{transform:rotate(-16deg) scale(1.3)}65%{transform:rotate(12deg) scale(1.2)}}
-
 @media(max-width:800px){
   .hero.fun{min-height:max(calc(100svh - 155px),610px);align-items:start}
   .hero.fun .blob{width:100%;height:62%;top:auto;bottom:0}
@@ -85,18 +36,7 @@
   .blaster{width:min(96vw,470px);right:-3%;top:auto;bottom:130px}
   .tap-hint{top:auto;bottom:112px;right:auto;left:24px;z-index:3;transform:rotate(-3deg);background:var(--cream);padding:2px 12px;border-radius:10px}
   .hero.fun .hill{height:15%}
-  .hero.fun .float.top{display:none}.hero.fun .far{width:120px!important}
+  .hero.fun .float.top{display:none}
   .hero.fun .g-crate{right:58%;bottom:3%;width:31vw;max-width:190px}.hero.fun .g-bags{right:30%;bottom:1%;width:28vw;max-width:170px}.hero.fun .g-barrel{right:4%;bottom:3%;width:21vw;max-width:130px}
-  .scene h2{top:14%;font-size:34vw}
-  .s-party h2{font-size:30vw;top:12%}
-  .scene .say{bottom:166px;font-size:1.5rem;max-width:17ch}
-  .s-drop .hill{height:40%;width:200%;left:-30%}
-  .s-drop h2{top:13%}.d-crate{width:56vw;left:1%;bottom:43%}.d-bags{width:50vw;left:48%;bottom:32%}.d-barrel{width:36vw;left:9%;bottom:30%}.s-drop .say{bottom:150px;max-width:22ch;font-size:1.35rem}
-  .b-gun{width:138vw;max-width:none;left:-49%;top:35%}
-  .s-blast .dart{top:42%}.s-blast .dart:nth-of-type(2){top:37%}.s-blast .dart:nth-of-type(3){top:45%}
-  .adds{flex-wrap:wrap;top:31%;gap:14px}
-  .adds a{width:30%;padding:16px 6px;margin-top:0!important}
-  .s-party .btn{bottom:152px}.s-party .say{bottom:216px;max-width:18ch}
-  .story.anim{height:400vh}
   .mosaic .popout{left:-4%;width:66%}
 }
