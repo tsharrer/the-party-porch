@@ -488,19 +488,17 @@
 
 <a id="top"></a>
 <main id="main">
-<section class="hero fun" aria-labelledby="heroTitle">
-  <svg class="blob" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M600 0H190C70 90 150 190 92 300S-10 470 80 600h520z"/></svg>
-  <img class="gear g-crate" src="assets/fun/crate.webp" alt="" width="600" height="510">
-  <img class="gear g-barrel" src="assets/fun/biohazard.webp" alt="" width="440" height="588">
-  <svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#58b947" d="M0 90C240 20 470 20 760 66s470 40 680-20V200H0z"/><path fill="#3f9c3a" d="M0 150c260-50 520-30 780-6s460 6 660-24v80H0z"/></svg>
-  <img class="gear g-bags" src="assets/fun/sandbags.webp" alt="" width="560" height="500">
-  <button class="blaster" id="blaster" type="button" aria-label="Fire a foam dart"><img src="assets/fun/disruptor.webp" alt="" fetchpriority="high" width="1200" height="651"></button>
-  <span class="tap-hint" aria-hidden="true">Tap the blaster!</span>
-  <div class="wrap hero-copy">
-    <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
-    <a class="btn big" href="#book">🎉 Book a party</a>
+<section class="hero fun confetti" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="heroTitle">Nerf parties in Houston, <em>delivered to your backyard.</em></h1>
+      <a class="btn big" href="#book">🎉 Book a party</a>
+    </div>
+    <figure class="hero-pic">
+      <img class="photo" src="assets/gallery/nerf-battles-3.jpg" alt="Inflatable barrels, bunkers and Nerf gear set up in a Houston backyard" fetchpriority="high" width="1200" height="900">
+      <img class="cut" src="assets/fun/disruptor.webp" alt="" width="1200" height="651">
+    </figure>
   </div>
-  <i class="float top" style="left:43%;top:8%"><i class="dart" style="width:84px;rotate:-28deg"></i></i>
 </section>
 
 <section class="intro">
@@ -534,7 +532,7 @@
     <div class="mosaic">
       <figure><img src="assets/gallery/nerf-battles-1.jpg" alt="A child in safety glasses running with a Nerf blaster at a Party Porch backyard battle" loading="lazy" decoding="async" width="900" height="1200" style="object-position:right 30%"></figure>
       <figure><img src="assets/gallery/nerf-battles-2.jpg" alt="A bin full of Nerf blasters ready for party guests" loading="lazy" decoding="async" width="1200" height="900"></figure>
-      <img class="popout" src="assets/fun/trailblazer.webp" alt="" loading="lazy" width="800" height="444">
+      <img class="cut" src="assets/fun/trailblazer.webp" alt="" loading="lazy" width="800" height="444">
     </div>
   </div>
 </section>
@@ -622,9 +620,12 @@
 
 <section class="alt-bg">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head with-cut">
+      <div>
       <h2>Booking your party in 3 easy steps</h2>
       <p>No shopping trips and no last-minute scrambling. We deliver everything you need, and you enjoy the party.</p>
+      </div>
+      <img class="cut cut-barrel" src="assets/fun/biohazard.webp" alt="" loading="lazy" width="440" height="588">
     </div>
     <div class="steps">
       <div class="step"><span class="num">1</span><h3>Book online</h3><p>Pick your date and what you'd like to rent: Nerf, snacks, a photo booth, a bounce house and more. Get an instant estimate.</p></div>
@@ -636,9 +637,12 @@
 
 <section class="sunny confetti">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head with-cut">
+      <div>
       <h2>More than just birthdays</h2>
       <p>A Nerf party is a hit at almost any event with a group and an open space.</p>
+      </div>
+      <img class="cut cut-crate" src="assets/fun/crate.webp" alt="" loading="lazy" width="600" height="510">
     </div>
     <ul class="perfect">
       <li><span class="emo" aria-hidden="true">🎂</span>Birthday parties</li>
@@ -893,7 +897,6 @@
   <small>Built by <a href="https://bettermondayservices.com" target="_blank" rel="noopener">Better Monday Services</a></small>
 </footer>
 
-<script src="assets/fun/fun.js" defer></script>
 <script src="booking-pricing.js"></script>
 <script>
 function initHeroCarousel(carousel){

@@ -16,10 +16,9 @@ Fun comes from real photos, bold color, round type and colorful emoji. Organized
 
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
-- **Playful hero (owner, 2026-12-30: "could be more fun"):** the real blaster, cut out of our own
-  photo, breaks out of a gold shape above our real bunkers, with one foam dart beside it.
-  One headline and one button ("Book a party"). Tapping the blaster fires a dart. No badges, no
-  paragraph, no second button, no carousel arrows. Details in section 10.
+- **Hero:** headline and one button ("Book a party") beside a rounded photo of our real battlefield,
+  with one cut-out blaster over its bottom edge, on cream with confetti. No badges, no paragraph,
+  no second button, no carousel arrows. Details in section 10.
 - Secondary info (Oak Forest home base, overnight vs refereed, delivered and picked up) sits
   directly below the hero.
 
@@ -155,8 +154,7 @@ When building or changing a page:
 
 1. Read this file and the shared rules file first. Change copy only where asked.
 2. Use the tokens above; don't add colors or fonts.
-3. Motion: the hero (section 10) is the one motion moment. Everywhere else keep
-   to small `transform` and `opacity` touches, about 300ms. Respect `prefers-reduced-motion`.
+3. Motion: keep to small `transform` and `opacity` touches, about 300ms. Respect `prefers-reduced-motion`.
    No fade-in on every section.
 4. Impeccable (github.com/pbakaus/impeccable): `npx impeccable detect --no-advisory <url>` on
    each changed page (`CHROME_PATH=/opt/pw-browsers/chromium` in a cloud container).
@@ -173,14 +171,16 @@ Example prompt: "Add a Movie Night photo to the experiences grid. Follow DESIGN.
 only, same card style as Nerf Battles, no badge, no emoji. Run Impeccable and screenshot at 390
 and 1280."
 
-## 10. Hero (home page only)
+## 10. Cutouts (home page)
 
-Files: `assets/fun/fun.css`, `assets/fun/fun.js`, and the cutouts in `assets/fun/`. No libraries.
+Files: `assets/fun/fun.css` and the cutouts in `assets/fun/`. No script, no animation.
 
-- **Cutouts** come from our own site photos (`nerf-battles-2` and `-3`): blasters, crate, sandbags,
-  barrel. Gear only, never people, so the photo privacy rule is not in play.
-- The blaster slides in once. Tapping it fires one dart. Nothing else moves by itself.
-- **Not too much:** a version with pinned full-screen scroll scenes (DROP, BLAST, PARTY), confetti and
-  falling gear was "a bit much" for the owner (2026-12-30). Don't bring back scroll-driven scenes,
-  giant words or confetti bursts.
-- Keep words clear of the "Chat with Porchy" button (bottom left) and the phone button bar.
+The owner's words (2026-12-30): "a few cut outs but nothing too crazy". The model is the "Everything
+for an epic Nerf battle" section: rounded photos, one cutout over the edge, light confetti behind.
+
+- **Four cutouts, one per section at most:** a blaster on the hero photo, a blaster on the two Nerf
+  photos, the barrel standing on the 3 steps, the crate beside "More than just birthdays".
+- Each one overlaps the edge of a photo or card, with a soft shadow and a slight tilt. Never over words.
+- They come from our own site photos (`nerf-battles-2` and `-3`). Gear only, never people.
+- **Tried and rejected as "a bit much":** full-screen scroll scenes, giant words, confetti bursts,
+  falling gear. Don't bring them back.

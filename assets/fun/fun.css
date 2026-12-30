@@ -1,42 +1,38 @@
-/* Home page hero. See DESIGN.md section 10. */
-.dart{display:block;background:url(dart.svg) center/contain no-repeat;aspect-ratio:4/1;width:90px;pointer-events:none}
+/* Cutouts of our own gear that overlap photos and cards. See DESIGN.md section 10. */
+.cut{height:auto;pointer-events:none;filter:drop-shadow(0 16px 12px rgba(18,38,58,.28))}
 
-/* ---------- Hero ---------- */
-.hero.fun{background:var(--cream);color:var(--navy);min-height:min(calc(88svh - 79px),720px);align-items:center;overflow:hidden}
+/* Hero: headline beside a rounded photo, one blaster over its bottom edge */
+.hero.fun{display:block;min-height:0;background-color:var(--cream);color:var(--navy);padding:56px 0 84px}
 .hero.fun:after{display:none}
-.hero.fun .blob{position:absolute;z-index:-3;right:0;top:0;width:60%;height:100%;color:var(--gold)}
-.hero.fun .hill{position:absolute;z-index:-1;left:0;bottom:-2px;width:100%;height:21%}
-.hero.fun .hero-copy{padding-bottom:19vh;padding-top:24px;animation:none}
-.hero.fun h1{color:var(--navy);max-width:9.6ch;font-size:clamp(3rem,5.6vw,5.1rem);line-height:.96;letter-spacing:-.025em;margin-bottom:28px}
-.hero.fun h1 em{display:block;color:var(--coral-d);font-size:.56em;line-height:1.05;margin-top:.35em;letter-spacing:-.01em;max-width:13ch}
-.hero.fun .gear{position:absolute;z-index:-1;bottom:7%;height:auto}
-.hero.fun .g-crate{width:clamp(130px,15vw,220px);right:34%;bottom:6%}
-.hero.fun .g-bags{width:clamp(120px,13.5vw,200px);right:16.5%;bottom:3%}
-.hero.fun .g-barrel{width:clamp(90px,10.5vw,155px);right:2.5%;bottom:6%}
-.blaster{position:absolute;z-index:1;right:4%;top:9%;width:min(46vw,680px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.blaster img{width:100%;height:auto;transform:rotate(-9deg);filter:drop-shadow(0 26px 18px rgba(18,38,58,.22))}
-.blaster:focus-visible{outline-color:var(--navy)}
-.tap-hint{position:absolute;right:7%;top:5%;z-index:1;font:600 1.05rem Fredoka,sans-serif;color:var(--navy);transform:rotate(5deg)}
-.float{position:absolute;z-index:2}
-.shot{position:fixed;z-index:19;left:0;top:0;width:clamp(58px,7vw,104px)}
-@media(prefers-reduced-motion:no-preference){
-  .hero.fun .blaster{animation:slide .5s var(--ease-out) both}
-}
-@keyframes slide{from{transform:translateX(24px)}to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.hero.fun h1{color:var(--navy);max-width:none;font-size:clamp(2.7rem,5.1vw,4.4rem);line-height:1;margin-bottom:28px}
+.hero.fun h1 em{display:block;font-style:normal;color:var(--coral-d)}
+.hero-pic{position:relative;margin:0}
+.hero-pic .photo{width:100%;height:clamp(380px,37vw,480px);object-fit:cover;object-position:center 62%;border-radius:24px}
+.hero-pic .cut{position:absolute;width:66%;left:-9%;bottom:-13%;transform:rotate(-7deg)}
 
-/* ---------- Small touches further down ---------- */
+/* Blaster over the two photos */
 .included .mosaic{position:relative}
-.mosaic .popout{position:absolute;width:62%;left:-13%;bottom:-9%;height:auto;object-fit:contain;filter:drop-shadow(0 16px 12px rgba(18,38,58,.3))}
+.mosaic .cut{position:absolute;width:62%;left:-13%;bottom:-9%;height:auto}
+
+/* Gear standing on the edge of the cards or list below a heading */
+.section-head.with-cut{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.with-cut>div{max-width:680px}
+.with-cut .cut{position:relative;z-index:1;flex:none;margin:-40px 4% -54px 0}
+.cut-barrel{width:142px;rotate:5deg}
+.cut-crate{width:230px;rotate:-3deg}
+.with-cut .cut-crate{margin-bottom:-30px}
+
 @media(max-width:800px){
-  .hero.fun{min-height:max(calc(100svh - 155px),610px);align-items:start}
-  .hero.fun .blob{width:100%;height:62%;top:auto;bottom:0}
-  .hero.fun .hero-copy{padding-top:30px;padding-bottom:calc(min(96vw,470px)*.62 + 128px)}
-  .hero.fun h1{font-size:clamp(2.9rem,14.5vw,4.4rem);margin-bottom:22px}
-  .hero.fun .btn{width:min(100%,420px)}
-  .blaster{width:min(96vw,470px);right:-3%;top:auto;bottom:130px}
-  .tap-hint{top:auto;bottom:112px;right:auto;left:24px;z-index:3;transform:rotate(-3deg);background:var(--cream);padding:2px 12px;border-radius:10px}
-  .hero.fun .hill{height:15%}
-  .hero.fun .float.top{display:none}
-  .hero.fun .g-crate{right:58%;bottom:3%;width:31vw;max-width:190px}.hero.fun .g-bags{right:30%;bottom:1%;width:28vw;max-width:170px}.hero.fun .g-barrel{right:4%;bottom:3%;width:21vw;max-width:130px}
-  .mosaic .popout{left:-4%;width:66%}
+  .hero.fun{padding:32px 0 60px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero.fun h1{font-size:clamp(2.4rem,11.4vw,3.6rem);margin-bottom:22px}
+  .hero.fun .btn{width:100%}
+  .hero-pic .photo{height:clamp(250px,68vw,440px)}
+  .hero-pic .cut{width:70%;left:-4%;bottom:-12%}
+  .mosaic .cut{left:-4%;width:66%}
+  .with-cut{gap:10px}
+  .cut-barrel{width:74px}.cut-crate{width:112px}
+  .with-cut .cut{margin:0 0 -48px}
+  .with-cut .cut-crate{margin-bottom:-26px}
 }
