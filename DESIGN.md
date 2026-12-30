@@ -16,8 +16,10 @@ Fun comes from real photos, bold color, round type and colorful emoji. Organized
 
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
-- **Hero:** headline and one button ("Book a party") beside a rounded photo of our real battlefield,
-  with one cut-out blaster over its bottom edge, on cream with confetti. No badges, no paragraph,
+- **Hero:** headline and one button ("Book a party") beside the rounded running-boy photo
+  (owner, 2026-12-30: it "should be the first thing we see", so on phones it sits above the headline).
+  Use `assets/fun/hero-runner.jpg`, cropped so the second child is out. Never caption who he is.
+  One cut-out blaster sits over its bottom corner, clear of him, on cream with confetti. No badges, no paragraph,
   no second button, no carousel arrows. Details in section 10.
 - Secondary info (Oak Forest home base, overnight vs refereed, delivered and picked up) sits
   directly below the hero.

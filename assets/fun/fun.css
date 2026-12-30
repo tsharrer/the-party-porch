@@ -8,8 +8,8 @@
 .hero.fun h1{color:var(--navy);max-width:none;font-size:clamp(2.7rem,5.1vw,4.4rem);line-height:1;margin-bottom:28px}
 .hero.fun h1 em{display:block;font-style:normal;color:var(--coral-d)}
 .hero-pic{position:relative;margin:0}
-.hero-pic .photo{width:100%;height:clamp(380px,37vw,480px);object-fit:cover;object-position:center 62%;border-radius:24px}
-.hero-pic .cut{position:absolute;width:66%;left:-9%;bottom:-13%;transform:rotate(-7deg)}
+.hero-pic .photo{width:100%;height:clamp(420px,44vw,560px);object-fit:cover;object-position:center 22%;border-radius:24px}
+.hero-pic .cut{position:absolute;width:50%;right:-5%;bottom:-8%;transform:rotate(-7deg)}
 
 /* Blaster over the two photos */
 .included .mosaic{position:relative}
@@ -24,12 +24,13 @@
 .with-cut .cut-crate{margin-bottom:-30px}
 
 @media(max-width:800px){
-  .hero.fun{padding:32px 0 60px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-  .hero.fun h1{font-size:clamp(2.4rem,11.4vw,3.6rem);margin-bottom:22px}
+  .hero.fun{padding:18px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-pic{order:-1}
+  .hero.fun h1{font-size:clamp(2.1rem,9.6vw,3.6rem);margin-bottom:18px}
   .hero.fun .btn{width:100%}
-  .hero-pic .photo{height:clamp(250px,68vw,440px)}
-  .hero-pic .cut{width:70%;left:-4%;bottom:-12%}
+  .hero-pic .photo{height:clamp(250px,42svh,460px);object-position:center 13%}
+  .hero-pic .cut{width:46%;right:-3%;bottom:-8%}
   .mosaic .cut{left:-4%;width:66%}
   .with-cut{gap:10px}
   .cut-barrel{width:74px}.cut-crate{width:112px}
