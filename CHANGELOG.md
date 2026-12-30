@@ -3,6 +3,14 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-30
+
+### Added - $10 referral program
+- Past customers get $10 for every new friend who books and has their party (replaces the old
+  "$30 off each" idea in the docs). No public page and no texts to past customers yet (owner's call).
+- Booking form asks "Who sent you?" when "Friend or family referral" is picked. The name goes into the
+  booking notes, so no Apps Script update is needed. Links with `?ref=Name` fill it in automatically.
+
 ## 2026-12-21 (later)
 
 ### Changed - NERF20 is now $30 off rentals

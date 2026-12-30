@@ -66,8 +66,10 @@ Once you have ~10 reviews + a content bank, the flywheel spins: content → inqu
 
 **Day-after review ask:**
 > Thank you so much for having us — [child] and the crew were awesome! 🙌 If you had a great
-> time, would you mind leaving us a quick Google review? It helps a ton: [link]. And if you
-> refer a friend who books, you BOTH get $30 off your next party! 🎉
+> time, would you mind leaving us a quick Google review? It helps a ton: [link].
+
+**Referral text (separate message, a few days later; never tie the $10 to a review):**
+see [referral-program.md](referral-program.md).
 
 ---
 
