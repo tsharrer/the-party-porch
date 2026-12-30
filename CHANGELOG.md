@@ -3,6 +3,13 @@
 All notable changes to the website, tracker, and booking backend are logged here.
 Newest entries first. Dates in America/Chicago.
 
+## 2026-12-30 (later)
+
+### Changed - After-party email offers $10 off and $10 per referral
+- The automatic after-party email now gives code **PARTY10** ($10 off rentals, no end date) instead of
+  NERFTHANKS10, and explains the $10 referral reward. Backend readiness version is now `promo-codes-v4`;
+  PARTY10 and the new email turn on once the Apps Script files are updated and deployed.
+
 ## 2026-12-30
 
 ### Added - $10 referral program

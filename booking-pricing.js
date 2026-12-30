@@ -1,5 +1,5 @@
 // Shared by the website and the booking Apps Script project's Pricing.gs.
-var PARTY_PORCH_PROMO_VERSION = "promo-codes-v3";
+var PARTY_PORCH_PROMO_VERSION = "promo-codes-v4";
 // Codes are trimmed and case-insensitive. "expires" is the first moment a new
 // redemption is rejected; "versions" lists the backend versions that honor it.
 // Use "rate" for a percentage off rentals or "amountCents" for a flat amount off.
@@ -7,9 +7,10 @@ var PARTY_PORCH_PROMO_CODES = {
   NERFTHANKS10: {
     rate: 0.1, expires: Date.parse("2027-01-01T06:00:00Z"),
     expiredMessage: "NERFTHANKS10 expired. Bookings had to be submitted by December 31, 2026, Houston time.",
-    versions: ["nerfthanks10-v1", "promo-codes-v2", "promo-codes-v3"]
+    versions: ["nerfthanks10-v1", "promo-codes-v2", "promo-codes-v3", "promo-codes-v4"]
   },
-  NERF20: {amountCents: 3000, expires: null, versions: ["promo-codes-v3"]}
+  NERF20: {amountCents: 3000, expires: null, versions: ["promo-codes-v3", "promo-codes-v4"]},
+  PARTY10: {amountCents: 1000, expires: null, versions: ["promo-codes-v4"]}
 };
 function partyPorchPromoPrice_(selection, code, now) {
   var codeKey = typeof code === "string" ? code.trim().toUpperCase() : "";
