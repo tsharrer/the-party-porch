@@ -40,7 +40,9 @@ inherently filmable — kids laughing, slow-mo dart hits, team wins. Lean into t
 ---
 
 ## 3. Referral & Repeat Engine
-- **Referral offer:** "Refer a friend who books — you BOTH get $30 off." Put it on every invoice.
+- **Referral offer:** a past customer gets **$10 sent to them** for every new friend who books and has their
+  party (replaced "$30 off each" on 2026-12-30: money off another rental isn't worth much to someone who just
+  had their party). Rules, message and steps: [referral-program.md](referral-program.md).
 - **Repeat discount:** returning families get 10% off (birthdays repeat yearly!).
 - **Party favors with your handle:** small card in each kid's goody bag: "Loved it? Have YOUR
   party with us → @yourpartyporch." Parents see it.

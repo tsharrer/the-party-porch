@@ -785,7 +785,7 @@
         <textarea name="notes" id="f_notes" placeholder="Turning 8, superhero theme, backyard is flat grass..."></textarea>
 
         <label class="f" for="f_source" style="margin-top:14px">How did you hear about us?</label>
-        <select id="f_source" name="source">
+        <select id="f_source" name="source" onchange="onSourceChange()">
           <option value="">Choose one (optional)</option>
           <option>Google search</option>
           <option>Google Maps / reviews</option>
@@ -798,6 +798,11 @@
           <option>School, church or venue</option>
           <option>Other</option>
         </select>
+        <div id="referrerWrap" style="display:none">
+          <label class="f" for="f_referrer">Who sent you?</label>
+          <input id="f_referrer" name="referredBy" maxlength="80" autocomplete="off" placeholder="Their first and last name">
+          <p class="form-note" style="text-align:left;margin-top:6px">We send them $10 after your party. <a href="refer.html" target="_blank" rel="noopener">How it works</a></p>
+        </div>
 
         <label class="f" for="f_promo">Discount code (optional)</label>
         <input id="f_promo" name="promoCode" maxlength="40" autocomplete="off" placeholder="Enter your code" oninput="calcEstimate()">
@@ -893,7 +898,7 @@
   <p>Nerf parties &amp; event rentals - Houston, TX and surrounding areas</p>
   <div class="socials">📸 <a href="https://instagram.com/yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a> &nbsp;·&nbsp; 🎵 <a href="https://tiktok.com/@yourpartyporch" target="_blank" rel="noopener">@yourpartyporch</a></div>
   <p class="footContact">📞 <a href="tel:+13466807603">(346) 680-7603</a> &nbsp;·&nbsp; ✉️ <a href="mailto:yourpartyporch@gmail.com">yourpartyporch@gmail.com</a></p>
-  <p><a href="#book">Book a party</a> &nbsp;·&nbsp; <a id="footEmail" href="#">Email us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Conditions</a></p>
+  <p><a href="#book">Book a party</a> &nbsp;·&nbsp; <a href="refer.html">Refer a friend, get $10</a> &nbsp;·&nbsp; <a id="footEmail" href="#">Email us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Conditions</a></p>
   <small>yourpartyporch.com · © <span id="yr"></span> The Party Porch. All rights reserved. · Serving Houston, Katy, Sugar Land, The Woodlands, Pearland &amp; beyond.</small>
   <small>Built by <a href="https://bettermondayservices.com" target="_blank" rel="noopener">Better Monday Services</a></small>
 </footer>
@@ -1362,11 +1367,17 @@ function calcEstimate(){
 }
 
 function val(id){ return document.getElementById(id).value.trim(); }
+function onSourceChange(){
+  document.getElementById('referrerWrap').style.display = val('f_source') === "Friend or family referral" ? "" : "none";
+}
+/* Only counts while "Friend or family referral" is picked, so a hidden name is never sent as a referral. */
+function referrerName(){ return val('f_source') === "Friend or family referral" ? val('f_referrer') : ""; }
 /* Folded into notes so the source lands on the calendar event without a backend redeploy. */
 function notesWithSource(){
   var src = val('f_source'), notes = val('f_notes');
   if(!src) return notes;
-  return "Heard about us: " + src + (notes ? "\n" + notes : "");
+  var referrer = referrerName();
+  return "Heard about us: " + src + (referrer ? "\nReferred by: " + referrer + " ($10 after the party)" : "") + (notes ? "\n" + notes : "");
 }
 function bookingSummary(){
   var r = currentRental();
@@ -1433,6 +1444,7 @@ function submitBooking(e){
   sendToCalendar(s);
   if(FORMSPREE_ID){
     var fd = new FormData(document.getElementById('bookForm'));
+    fd.set("referredBy", referrerName());
     fd.append("estimate", s.estimate);
     fd.append("cart", s.cart);
     fd.append("cart_total", s.cartTotal);
@@ -1641,6 +1653,12 @@ function enc(t){ return encodeURIComponent(t || "-"); }
 (function(){
   try{
     var params = new URLSearchParams(location.search);
+    var ref = (params.get("ref") || "").trim().slice(0, 80);
+    if(ref){
+      document.getElementById('f_source').value = "Friend or family referral";
+      document.getElementById('f_referrer').value = ref;
+      onSourceChange();
+    }
     /* Show the thank-you banner when a customer returns from a successful Stripe payment (?paid=1). */
     if(params.get('paid') === '1'){
       var pb = document.getElementById('paidBanner');
