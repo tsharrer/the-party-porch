@@ -16,10 +16,11 @@ Fun comes from real photos, bold color, round type and colorful emoji. Organized
 
 - **Real party photos sell.** Every major section leads with a real Party Porch photo or a
   simple drawn icon. We never show stock photos or placeholder graphics as if they were ours.
-- **Minimal hero, full bleed (owner's choice):** a real party photo fills the whole width behind
-  one headline and one button ("Book a party"). A navy scrim (darker at the bottom) keeps the
-  white and gold text readable. Nothing else in the hero: no badges, no paragraph, no second
-  button, no carousel arrows. It holds about 3/4 of the first screen; the next section peeks in.
+- **Hero:** headline and one button ("Book a party") beside the rounded running-boy photo
+  (owner, 2026-12-30: it "should be the first thing we see", so on phones it sits above the headline).
+  Use `assets/fun/hero-runner.jpg`, cropped so the second child is out. Never caption who he is.
+  One cut-out blaster sits over its bottom corner, clear of him, on cream with confetti. No badges, no paragraph,
+  no second button, no carousel arrows. Details in section 10.
 - Secondary info (Oak Forest home base, overnight vs refereed, delivered and picked up) sits
   directly below the hero.
 
@@ -155,9 +156,8 @@ When building or changing a page:
 
 1. Read this file and the shared rules file first. Change copy only where asked.
 2. Use the tokens above; don't add colors or fonts.
-3. Motion (Emil Kowalski, github.com/emilkowalski/skills): only `transform` and `opacity`,
-   ease-out, about 300ms, one motion moment (the hero enters once). Respect
-   `prefers-reduced-motion`. No fade-in on every section.
+3. Motion: keep to small `transform` and `opacity` touches, about 300ms. Respect `prefers-reduced-motion`.
+   No fade-in on every section.
 4. Impeccable (github.com/pbakaus/impeccable): `npx impeccable detect --no-advisory <url>` on
    each changed page (`CHROME_PATH=/opt/pw-browsers/chromium` in a cloud container).
    Known waiver: `cream-palette`, because cream `#FFF8F0` is The Party Porch's brand background.
@@ -172,3 +172,17 @@ When building or changing a page:
 Example prompt: "Add a Movie Night photo to the experiences grid. Follow DESIGN.md: real photo
 only, same card style as Nerf Battles, no badge, no emoji. Run Impeccable and screenshot at 390
 and 1280."
+
+## 10. Cutouts (home page)
+
+Files: `assets/fun/fun.css` and the cutouts in `assets/fun/`. No script, no animation.
+
+The owner's words (2026-12-30): "a few cut outs but nothing too crazy". The model is the "Everything
+for an epic Nerf battle" section: rounded photos, one cutout over the edge, light confetti behind.
+
+- **Four cutouts, one per section at most:** a blaster on the hero photo, a blaster on the two Nerf
+  photos, the barrel standing on the 3 steps, the crate beside "More than just birthdays".
+- Each one overlaps the edge of a photo or card, with a soft shadow and a slight tilt. Never over words.
+- They come from our own site photos (`nerf-battles-2` and `-3`). Gear only, never people.
+- **Tried and rejected as "a bit much":** full-screen scroll scenes, giant words, confetti bursts,
+  falling gear. Don't bring them back.

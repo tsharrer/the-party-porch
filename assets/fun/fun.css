@@ -1,0 +1,39 @@
+/* Cutouts of our own gear that overlap photos and cards. See DESIGN.md section 10. */
+.cut{height:auto;pointer-events:none;filter:drop-shadow(0 16px 12px rgba(18,38,58,.28))}
+
+/* Hero: headline beside a rounded photo, one blaster over its bottom edge */
+.hero.fun{display:block;min-height:0;background-color:var(--cream);color:var(--navy);padding:56px 0 84px}
+.hero.fun:after{display:none}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.hero.fun h1{color:var(--navy);max-width:none;font-size:clamp(2.7rem,5.1vw,4.4rem);line-height:1;margin-bottom:28px}
+.hero.fun h1 em{display:block;font-style:normal;color:var(--coral-d)}
+.hero-pic{position:relative;margin:0}
+.hero-pic .photo{width:100%;height:clamp(420px,44vw,560px);object-fit:cover;object-position:center 22%;border-radius:24px}
+.hero-pic .cut{position:absolute;width:50%;right:-5%;bottom:-8%;transform:rotate(-7deg)}
+
+/* Blaster over the two photos */
+.included .mosaic{position:relative}
+.mosaic .cut{position:absolute;width:62%;left:-13%;bottom:-9%;height:auto}
+
+/* Gear standing on the edge of the cards or list below a heading */
+.section-head.with-cut{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.with-cut>div{max-width:680px}
+.with-cut .cut{position:relative;z-index:1;flex:none;margin:-40px 4% -54px 0}
+.cut-barrel{width:142px;rotate:5deg}
+.cut-crate{width:230px;rotate:-3deg}
+.with-cut .cut-crate{margin-bottom:-30px}
+
+@media(max-width:800px){
+  .hero.fun{padding:18px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-pic{order:-1}
+  .hero.fun h1{font-size:clamp(2.1rem,9.6vw,3.6rem);margin-bottom:18px}
+  .hero.fun .btn{width:100%}
+  .hero-pic .photo{height:clamp(250px,42svh,460px);object-position:center 13%}
+  .hero-pic .cut{width:46%;right:-3%;bottom:-8%}
+  .mosaic .cut{left:-4%;width:66%}
+  .with-cut{gap:10px}
+  .cut-barrel{width:74px}.cut-crate{width:112px}
+  .with-cut .cut{margin:0 0 -48px}
+  .with-cut .cut-crate{margin-bottom:-26px}
+}
