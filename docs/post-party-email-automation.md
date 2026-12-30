@@ -23,9 +23,10 @@ Do not put the private address, recipients or signed records in the public repo.
 - Reuse the colorful thank-you style, booking link and independent honest Google
   review request. Use Nerf-specific wording for Nerf parties and neutral wording
   for other rentals.
-- Include NERFTHANKS10 only before its booking deadline ends. From January 1,
-  2027, 00:00 Houston time onward, omit the expired code and discount promise
-  from newly generated emails. The evergreen thank-you/review request continues.
+- Every email offers code **PARTY10** ($10 off rentals, no end date) and the $10 referral
+  reward (owner, 2026-12-30). NERFTHANKS10 is no longer mentioned. Neither offer depends
+  on leaving a review. Deploy the v4 Pricing.gs **before** saving the new email files, so
+  no one receives a code the booking form can't accept yet.
 
 The waiver forms and signature consents are unchanged. Waiver signing does not
 establish marketing opt-in; this is the owner's opt-out approach. Required sender

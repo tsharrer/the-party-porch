@@ -207,7 +207,11 @@ test('two-day follow-up deduplicates adult emails, ignores Contacts and does not
   assert.equal(email.bcc, undefined);
   assert.equal(email.replyTo, owner);
   assert.match(email.htmlBody, /Epic Nerf battles/);
-  assert.match(email.htmlBody, /NERFTHANKS10/);
+  for (const text of [email.htmlBody, email.body]) {
+    assert.match(text, /PARTY10/);
+    assert.match(text, /Send a friend, get \$10/);
+    assert.doesNotMatch(text, /NERFTHANKS10|10%/);
+  }
   assert.match(email.body, /supply packs/);
   assert.doesNotMatch(email.body + email.htmlBody, /Child name never mailed|Test Host/);
   assert.equal(h.context.sendDuePostPartyEmails().sent, 0);
@@ -381,7 +385,7 @@ test('quota exhaustion leaves recipients pending and reruns safely deliver when 
   assert.equal(h.run().sent, 1);
 });
 
-test('after expiry the evergreen thank-you continues without the expired code or discount promise', () => {
+test('non-Nerf thank-you keeps the PARTY10 offer after NERFTHANKS10 has expired', () => {
   const h = harness(); h.enable();
   h.properties.set('POST_PARTY_START_DATE', '2026-12-30');
   h.event({date: '2026-12-30', title: 'Photo Booth party', description: 'Items: photobooth'});
@@ -389,7 +393,8 @@ test('after expiry the evergreen thank-you continues without the expired code or
   h.setNow('2027-01-01T15:00:00Z');
   assert.equal(h.run().sent, 1);
   const email = h.attendeeEmails()[0];
-  assert.doesNotMatch(email.body + email.htmlBody, /NERFTHANKS10|10%|Nerf|does not affect your discount/);
+  assert.doesNotMatch(email.body + email.htmlBody, /NERFTHANKS10|10%|Nerf/);
+  assert.match(email.htmlBody, /PARTY10/);
   assert.match(email.htmlBody, /honest Google review/);
 });
 

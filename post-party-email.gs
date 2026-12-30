@@ -168,14 +168,16 @@ function postPartyMessage_(party, config, unsubscribeUrl) {
   template.nerf = party.nerf;
   template.address = config.address || "[Full business mailing address required before sending]";
   template.unsubscribeUrl = unsubscribeUrl;
-  template.offerActive = Date.now() < Date.parse("2027-01-01T06:00:00Z");
   var subject = party.nerf ? "Thanks for joining the Nerf fun!" : "Thanks for celebrating with The Party Porch!";
   var body = "Hey, party crew!\n\n" +
     (party.nerf ? "Thank you for joining the Nerf fun with The Party Porch!" : "Thank you for celebrating with The Party Porch!") +
     " We hope you and your family had a wonderful time.\n\nBook your next party: https://yourpartyporch.com/#book\n\n" +
-    (template.offerActive ? "Use NERFTHANKS10 for 10% off rental charges when you book by December 31, 2026, Houston time. " +
-      "Excludes staff/setup, delivery, supply packs and taxes. No review required.\n\n" : "") +
-    "An honest Google review is completely optional: https://g.page/r/CauEr6BR1sANEBM/review\n\n" +
+    "Use code PARTY10 for $10 off rental charges on your own party. One code per booking. " +
+    "Excludes staff/setup, delivery, supply packs and taxes.\n\n" +
+    "Send a friend, get $10: ask them to pick \"Friend or family referral\" on the booking form and type your name. " +
+    "After their party, we'll send you $10. For each new family from a different household, " +
+    "once their party has happened and is paid in full.\n\n" +
+    "An honest Google review is completely optional and does not affect your discount or referral money: https://g.page/r/CauEr6BR1sANEBM/review\n\n" +
     "Have a question? Reply to this email.\n\nThe Party Porch\n\n" +
     "Unsubscribe from future promotional emails: " + unsubscribeUrl +
     "\nOr reply unsubscribe. This is a promotional message.\n" + template.address;

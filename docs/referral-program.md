@@ -1,10 +1,10 @@
 # Referral program: $10 per friend
 
-A past customer gets $10 in real money for every new friend who books and has their party.
-There is no public page yet; the booking form is the only place it shows (owner, 2026-12-30).
+A past customer or party guest gets $10 in real money for every new friend who books and has their party.
+It shows on the booking form and in the [after-party email](post-party-email-automation.md). No public page (owner, 2026-12-30).
 
 ## Rules
-- The person referring has had a party or rental with us. No limit on referrals.
+- The person referring has rented from us or been to one of our parties. No limit on referrals.
 - The friend is new to us and in a different household. One $10 per booking.
 - We need the referrer's name before the party: on the booking form, or by text.
 - Pay within a week after the party, once it is paid in full. Cancelled bookings don't count.

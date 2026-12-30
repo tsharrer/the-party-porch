@@ -69,11 +69,18 @@ test('NERF20 takes $30 off rentals only, is case-insensitive and has no end date
   assert.equal(result.discountCents, 3000);
   assert.equal(result.totalCents, 36000);
   assert.equal(nerf20(selection(), Date.parse('2030-06-01T00:00:00Z')).totalCents, 15000);
-  assert.deepEqual(Array.from(result.versions), ['promo-codes-v3']);
-  assert.equal(result.version, 'promo-codes-v3');
+  assert.deepEqual(Array.from(result.versions), ['promo-codes-v3', 'promo-codes-v4']);
+  assert.equal(result.version, 'promo-codes-v4');
   assert.throws(() => nerf20(selection({players: '30'})), /custom quote/);
 });
 
 test('NERFTHANKS10 is still honored by the previous backend versions during rollout', () => {
-  assert.deepEqual(Array.from(price(selection()).versions), ['nerfthanks10-v1', 'promo-codes-v2', 'promo-codes-v3']);
+  assert.deepEqual(Array.from(price(selection()).versions), ['nerfthanks10-v1', 'promo-codes-v2', 'promo-codes-v3', 'promo-codes-v4']);
+});
+
+test('PARTY10 takes $10 off rentals only, has no end date and waits for the v4 backend', () => {
+  const result = price(selection({players: '18', service: 'referee'}), Date.parse('2030-06-01T00:00:00Z'), 'party10');
+  assert.equal(result.discountCents, 1000);
+  assert.equal(result.totalCents, 34000);
+  assert.deepEqual(Array.from(result.versions), ['promo-codes-v4']);
 });
