@@ -1,7 +1,7 @@
 # Referral program: $10 per friend
 
 A past customer gets $10 in real money for every new friend who books and has their party.
-Customer page: https://yourpartyporch.com/refer.html
+There is no public page yet; the booking form is the only place it shows (owner, 2026-12-30).
 
 ## Rules
 - The person referring has had a party or rental with us. No limit on referrals.
@@ -20,7 +20,6 @@ referral" and the name already filled in.
 2. After the party, text the referrer to ask how they'd like the $10, and send it.
 3. Log it as a $10 marketing cost on the budget sheet's Transactions tab, naming the referrer and the party.
 
-## Text to past customers
+## Text to past customers (not sent yet, owner will say when)
 > Hi [name], it's The Party Porch! Quick thank-you idea: if you send a friend our way and they have a party
 > with us, we'll send you $10. Every friend counts, no limit. Here's your link to share: [personal link].
-> Details: yourpartyporch.com/refer.html
